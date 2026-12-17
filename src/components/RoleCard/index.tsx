@@ -18,7 +18,7 @@ export default function RoleCard({ companyPath, role }: RoleCardProps) {
         <Link href={`/history/${companyPath}/role/${role.urlPath}`} className={`${ui.cardLink} ${isCurrent ? styles.current : ''}`}>
             {isCurrent && <span className={styles.badge}>Current role</span>}
             <p className={ui.eyebrow}>{role.dates}</p>
-            <h3 className={ui.cardTitle}>{role.name}</h3>
+            <h3 className={`${ui.cardTitle} ${styles.title}`} data-morph={`role-${companyPath}-${role.urlPath}`}>{role.name}</h3>
             <p className={ui.body}>{role.summary || role.resumeTasks[0]}</p>
             <Chips items={skills.slice(0, 6)} />
         </Link>

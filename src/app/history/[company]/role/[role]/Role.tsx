@@ -27,7 +27,7 @@ function CaseStudy({ project }: { project: WorkHistoryProject }) {
                     <p className={ui.body}>{summary}</p>
                     <Chips items={Array.from(new Set([...languages, ...tools]))} />
                 </div>
-                <div className={styles.media}>
+                <div className={styles.media} data-morph={`project-${id}`}>
                     <Image src={tileImg} alt={`${name} preview`} fill sizes="(max-width: 800px) 100vw, 420px" className={logoTile ? ui.logo : undefined} />
                 </div>
             </header>
@@ -71,12 +71,16 @@ export default function Role({ company, role }: { company: WorkHistoryItem, role
     return (
         <>
             <BreadCrumbs breadcrumbs={[
-                <Link key="1" href="/history">Experience</Link>,
+                <Link key="1" href={`/history#${company.urlPath}`}>Experience</Link>,
                 <Link key="2" href={`/history/${company.urlPath}`}>{company.name}</Link>,
                 <Typography key="3" component="span">{role.name}</Typography>,
             ]} />
             <Banner
                 title={role.name}
+                tile={company.logo}
+                logoMorph={`logo-${company.urlPath}`}
+                morph={`banner-${company.urlPath}`}
+                titleMorph={`role-${company.urlPath}-${role.urlPath}`}
                 image={images.largeBackground}
                 positionX={images.largePositionFocus}
                 logo={images.largeLogo}

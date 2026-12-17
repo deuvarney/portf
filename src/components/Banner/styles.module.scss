@@ -1,5 +1,5 @@
 .banner {
-    height: clamp(220px, 36vh, 320px);
+    min-height: clamp(220px, 36vh, 320px); // grows if a long title needs it
     overflow: hidden;
     display: flex;
     align-items: flex-end;
@@ -53,11 +53,12 @@
     max-width: 1120px;
     margin: auto;
     margin-bottom: 0;
-    padding: 0 20px 24px;
+    padding: 16px 20px 24px;
     color: #fff;
 }
 
 .title {
+    width: fit-content;
     font-family: var(--font-heading), sans-serif;
     font-size: clamp(1.8rem, 5vw, 3rem);
     line-height: 1.15;
@@ -67,4 +68,17 @@
     margin-top: 8px !important;
     opacity: .9;
     white-space: pre-wrap;
+}
+
+// matches the logo on the work history timeline
+.tile {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+
+    img { object-fit: contain; }
 }

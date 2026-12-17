@@ -93,7 +93,7 @@ export default function Home() {
                 <div className={ui.grid}>
                     {getFeaturedWork().map(({ company, project, url }) => (
                         <Link key={project.id} href={url} className={ui.cardLink} data-reveal>
-                            <div className={styles.tile}>
+                            <div className={styles.tile} data-morph={`project-${project.id}`}>
                                 <Image src={project.tileImg} alt="" fill sizes="(max-width: 700px) 100vw, 370px" className={project.logoTile ? ui.logo : undefined} />
                             </div>
                             <p className={ui.eyebrow}>{company.name}</p>

@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from 'next/font/google'
 import { cookies } from 'next/headers'
 import './globals.css'
 import AppHeaders from '@/components/AppHeaders'
+import PageTransitions from '@/components/PageTransitions'
 import ScrollReveal from '@/components/ScrollReveal'
 import { ThemeProvider } from '@/hooks/ThemeContext';
 import { Themes } from '@/constants/themes'
@@ -31,6 +32,7 @@ export default function RootLayout({
               {children}
             </AppHeaders>
             <ScrollReveal />
+            <PageTransitions />
         </ThemeProvider>
       </body>
     </html>

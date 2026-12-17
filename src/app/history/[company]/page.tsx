@@ -20,11 +20,15 @@ function Company({ params }) {
     return (
         <>
             <BreadCrumbs breadcrumbs={[
-                <Link key="1" href="/history">Experience</Link>,
+                <Link key="1" href={`/history#${company.urlPath}`}>Experience</Link>,
                 <Typography key="2" component="span">{company.name}</Typography>,
             ]} />
             <Banner
                 title={company.name}
+                tile={company.logo}
+                logoMorph={`logo-${company.urlPath}`}
+                morph={`banner-${company.urlPath}`}
+                titleMorph={`company-${company.urlPath}`}
                 image={images.largeBackground}
                 positionX={images.largePositionFocus}
                 logo={images.largeLogo}

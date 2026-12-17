@@ -4,6 +4,7 @@
 
 .company {
     position: relative;
+    scroll-margin-top: 88px; // clear the sticky header when linked to
     padding: 0 0 48px 88px !important;
 
     // the timeline rail

@@ -13,12 +13,12 @@ export default function WorkHistory() {
             <h1 className={`${ui.pageTitle} ${styles.heading}`} data-enter="1">Professional Experience</h1>
             <ol className={`${styles.timeline} ${ui.section}`}>
                 {workHistoryData.map((company) => (
-                    <li key={company.id} className={styles.company}>
-                        <div className={styles.marker} data-reveal>
+                    <li key={company.id} id={company.urlPath} className={styles.company}>
+                        <div className={styles.marker} data-reveal data-morph={`logo-${company.urlPath}`}>
                             <Image src={company.logo} alt="" fill sizes="56px" />
                         </div>
                         <Link href={`/history/${company.urlPath}`} className={styles.companyLink} data-reveal>
-                            <h2 className={`${ui.sectionTitle} ${styles.companyTitle}`}>{company.name} <span aria-hidden>→</span></h2>
+                            <h2 className={`${ui.sectionTitle} ${styles.companyTitle}`} data-morph={`company-${company.urlPath}`}>{company.name} <span aria-hidden>→</span></h2>
                         </Link>
                         <ol className={styles.roles}>
                             {company.roles.map((role) => (
