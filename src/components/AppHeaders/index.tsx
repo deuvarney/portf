@@ -9,17 +9,16 @@ import useBodyClass from '@/hooks/UseBodyClass';
 import { Themes } from '@/constants/themes';
 // import styles from './styles.module.scss';
 
-const darkTheme = createTheme({
+const buildTheme = (mode: 'light' | 'dark') => createTheme({
   palette: {
-    mode: 'dark',
+    mode,
+    primary: { main: mode === 'dark' ? '#6cc8ff' : '#1458c9' },
   },
+  typography: { fontFamily: 'var(--font-body), sans-serif' },
 });
 
-const lightTheme = createTheme({
-  palette: {
-    mode: 'light',
-  },
-});
+const darkTheme = buildTheme('dark');
+const lightTheme = buildTheme('light');
 
 
 function AppHeaders({children}) {

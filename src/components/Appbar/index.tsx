@@ -1,240 +1,100 @@
 import * as React from 'react';
-import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import Toolbar from '@mui/material/Toolbar';
 import IconButton from '@mui/material/IconButton';
-import Typography from '@mui/material/Typography';
 import Menu from '@mui/material/Menu';
-import MenuIcon from '@mui/icons-material/Menu';
-import Container from '@mui/material/Container';
-import Avatar from '@mui/material/Avatar';
-import Button from '@mui/material/Button';
-import Tooltip from '@mui/material/Tooltip';
 import MenuItem from '@mui/material/MenuItem';
-import AdbIcon from '@mui/icons-material/Adb';
-import { usePathname } from 'next/navigation';
-import Link from 'next/link';
-import { Settings } from '@mui/icons-material';
-
+import Tooltip from '@mui/material/Tooltip';
+import MenuIcon from '@mui/icons-material/Menu';
+import CloseIcon from '@mui/icons-material/Close';
+import HomeIcon from '@mui/icons-material/HomeOutlined';
+import WorkIcon from '@mui/icons-material/WorkOutline';
+import SchoolIcon from '@mui/icons-material/SchoolOutlined';
+import CodeIcon from '@mui/icons-material/Code';
+import MailIcon from '@mui/icons-material/MailOutline';
 import DarkModeIcon from '@mui/icons-material/DarkMode';
 import Brightness7Icon from '@mui/icons-material/Brightness7';
 import TwilightIcon from '@mui/icons-material/WbTwilight';
+import { usePathname } from 'next/navigation';
+import Link from 'next/link';
+
 import { LightThemeContext } from '@/hooks/ThemeContext';
 import { Themes } from '@/constants/themes';
+import styles from './styles.module.scss';
 
-const pages = [['Home', '/home'], ['Work History', '/history'], ['Education', '/education'], ['Projects', '/projects'], ['Contact', '/contact'],];
-const settings = ['(Dev) Go Todo Page', '(Dev)Font Size +/-', '(Dev)Light/Dark Mode', '(Dev)Language',];
+const pages = [
+  { name: 'Home', href: '/home', Icon: HomeIcon },
+  { name: 'Work History', href: '/history', Icon: WorkIcon },
+  { name: 'Education', href: '/education', Icon: SchoolIcon },
+  { name: 'Projects', href: '/projects', Icon: CodeIcon },
+  { name: 'Contact', href: '/contact', Icon: MailIcon },
+];
 
-function LightModeContainer() {
+const themeIcons = {
+  [Themes.LIGHT]: { Icon: Brightness7Icon, label: 'Light Mode' },
+  [Themes.TWILIGHT]: { Icon: TwilightIcon, label: 'Twilight Mode' },
+  [Themes.DARK]: { Icon: DarkModeIcon, label: 'Dark Mode' },
+};
 
+function ThemeToggle() {
   const { theme, toggleTheme } = React.useContext(LightThemeContext);
-
-  const onIconClick = () => {
-    toggleTheme();
-  }
-
-  const getIcon = React.useCallback(() => {
-    let ThemeComponentIcon;
-    let tooltipTitle;
-
-    switch (theme) {
-      case Themes.LIGHT:
-        ThemeComponentIcon = <Brightness7Icon />;
-        tooltipTitle = 'Light Mode';
-        break;
-      case Themes.TWILIGHT:
-        ThemeComponentIcon = <TwilightIcon />;
-        tooltipTitle = 'Twilight Mode';
-        break;
-      default:
-        ThemeComponentIcon = <DarkModeIcon />;
-        tooltipTitle = 'Dark Mode';
-    }
-    return [ThemeComponentIcon, tooltipTitle]
-  }, [theme]);
-
-  const [Icon, tooltipTitle] = getIcon();
+  const { Icon, label } = themeIcons[theme] || themeIcons[Themes.DARK];
 
   return (
-    <Tooltip title={tooltipTitle}>
-      <IconButton
-        onClick={onIconClick}
-        // size="small"
-        // sx={{ ml: 2 }}
-        style={{ color: 'white' }}
-        aria-label="switch theme"
-      >
-        {Icon}
+    <Tooltip title={label}>
+      <IconButton onClick={() => toggleTheme()} color="inherit" aria-label="switch theme">
+        <Icon key={theme} className={styles.themeIcon} />
       </IconButton>
     </Tooltip>
   )
-};
+}
 
 function ResponsiveAppBar() {
-  const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
-  const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(null);
-
-  const handleOpenNavMenu = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorElNav(event.currentTarget);
-  };
-  const handleOpenUserMenu = (event: React.MouseEvent<HTMLElement>) => {
-    setAnchorElUser(event.currentTarget);
-  };
-
-  const handleCloseNavMenu = () => {
-    setAnchorElNav(null);
-  };
-
-  const onPageClick = (page) => {
-    handleCloseNavMenu();
-  }
-
-  const handleCloseUserMenu = () => {
-    setAnchorElUser(null);
-  };
-
-  const pathname = usePathname();
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+  const pathname = usePathname() || '';
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const closeMenu = () => setAnchorEl(null);
 
   return (
-    <AppBar position="static">
-      <Container maxWidth="xl">
-        <Toolbar disableGutters>
-          <AdbIcon sx={{ display: { xs: 'none', md: 'flex' }, mr: 1 }} />
-          <Typography
-            variant="h6"
-            noWrap
-            component="a"
-            href="/home"
-            sx={{
-              mr: 2,
-              display: { xs: 'none', md: 'flex' },
-              fontFamily: 'monospace',
-              fontWeight: 700,
-              letterSpacing: '.3rem',
-              color: 'inherit',
-              textDecoration: 'none',
-            }}
-          >
-            D&apos;s Portfolio
-          </Typography>
+    <header className={styles.header}>
+      <div className={styles.inner}>
+        <Link href="/home" className={styles.wordmark}>
+          Deuvarney<span>.</span>
+        </Link>
 
-          <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' } }}>
-            <IconButton
-              size="large"
-              aria-label="account of current user"
-              aria-controls="menu-appbar"
-              aria-haspopup="true"
-              onClick={handleOpenNavMenu}
-              color="inherit"
-            >
-              <MenuIcon />
-            </IconButton>
-            <Menu
-              id="menu-appbar"
-              anchorEl={anchorElNav}
-              anchorOrigin={{
-                vertical: 'bottom',
-                horizontal: 'left',
-              }}
-              keepMounted
-              transformOrigin={{
-                vertical: 'top',
-                horizontal: 'left',
-              }}
-              open={Boolean(anchorElNav)}
-              onClose={handleCloseNavMenu}
-              sx={{
-                display: { xs: 'block', md: 'none' },
-              }}
-            >
-              {pages.map(([pageName, pathnamez]) => (
-                <MenuItem key={pageName} onClick={() => onPageClick(pathnamez)}>
-                  <Link key={pageName} href={pathnamez}>
-                    <Typography style={{
-                      textDecoration: pathnamez.includes(pathname) ? 'underline 4px' : '',
-                      fontWeight: pathnamez.includes(pathname) ? 'bolder' : '',
-                      textUnderlineOffset: pathnamez.includes(pathname) ? '6px' : '',
-                    }}
-                      textAlign="center">{pageName}</Typography>
-                  </Link>
-                </MenuItem>
-              ))}
-            </Menu>
-          </Box>
-          <AdbIcon sx={{ display: { xs: 'flex', md: 'none' }, mr: 1 }} />
-          <Typography
-            variant="h5"
-            noWrap
-            component="a"
-            href="/home"
-            sx={{
-              mr: 2,
-              display: { xs: 'flex', md: 'none' },
-              flexGrow: 1,
-              fontFamily: 'monospace',
-              fontWeight: 700,
-              letterSpacing: '.3rem',
-              color: 'inherit',
-              textDecoration: 'none',
-            }}
-          >
-            D&apos;s Portfolio
-          </Typography>
-          <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'flex' } }}>
-            {pages.map(([pageName, pathnamez]) => (
-              <Link key={pageName} href={pathnamez}>
-                <Button
-                  key={pageName}
-                  onClick={() => onPageClick(pathnamez)}
-                  sx={{ my: 2, color: 'white', display: 'block' }}
-                  style={{
-                    // color: pathnamez === pathname ? '#19B5FE': '',
-                    textDecoration: pathnamez === pathname ? 'underline 4px' : '',
-                    fontWeight: pathnamez === pathname ? 'bolder' : '',
-                    textUnderlineOffset: pathnamez === pathname ? '6px' : '',
-                  }}
-                >
-                  {pageName}
-                </Button>
-              </Link>
-            ))}
-          </Box>
+        <nav className={styles.nav} aria-label="Main">
+          {pages.map(({ name, href }) => (
+            <Link key={href} href={href} className={styles.navLink} aria-current={isActive(href) ? 'page' : undefined}>
+              {name}
+            </Link>
+          ))}
+        </nav>
 
-          <LightModeContainer />
+        <ThemeToggle />
 
-          <Box sx={{ flexGrow: 0 }}>
-            <Tooltip title="Open settings">
-              <IconButton onClick={handleOpenUserMenu} sx={{ p: 0 }}>
-                {/* <Avatar alt="Remy Sharp" src="/static/images/avatar/2.jpg" /> */}
-                <Settings />
-              </IconButton>
-            </Tooltip>
-            <Menu
-              sx={{ mt: '45px' }}
-              id="menu-appbar"
-              anchorEl={anchorElUser}
-              anchorOrigin={{
-                vertical: 'top',
-                horizontal: 'right',
-              }}
-              keepMounted
-              transformOrigin={{
-                vertical: 'top',
-                horizontal: 'right',
-              }}
-              open={Boolean(anchorElUser)}
-              onClose={handleCloseUserMenu}
-            >
-              {settings.map((setting) => (
-                <MenuItem key={setting} onClick={handleCloseUserMenu}>
-                  <Typography textAlign="center">{setting}</Typography>
-                </MenuItem>
-              ))}
-            </Menu>
-          </Box>
-        </Toolbar>
-      </Container>
-    </AppBar>
+        <div className={styles.menuButton}>
+          <IconButton color="inherit" aria-label="open menu" aria-expanded={Boolean(anchorEl)} onClick={(event) => setAnchorEl(event.currentTarget)}>
+            {anchorEl ? <CloseIcon /> : <MenuIcon />}
+          </IconButton>
+        </div>
+        {/* a full-width sheet under the header */}
+        <Menu
+          anchorReference="anchorPosition"
+          anchorPosition={{ top: 65, left: 0 }}
+          marginThreshold={0}
+          open={Boolean(anchorEl)}
+          onClose={closeMenu}
+          className={styles.menuRoot}
+          disableScrollLock // done in CSS, see .menuRoot
+          slotProps={{ paper: { className: styles.menuSheet } }}
+        >
+          {pages.map(({ name, href, Icon }) => (
+            <MenuItem key={href} component={Link} href={href} selected={isActive(href)} onClick={closeMenu} className={styles.menuItem}>
+              <Icon />
+              {name}
+            </MenuItem>
+          ))}
+        </Menu>
+      </div>
+    </header>
   );
 }
 export default ResponsiveAppBar;

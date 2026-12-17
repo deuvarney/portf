@@ -1,0 +1,199 @@
+// Shared building blocks: one card, one chip, one button style across pages
+.page {
+    max-width: 1120px;
+    margin: auto;
+    padding: 48px 20px 96px;
+}
+
+.pageTitle {
+    font-family: var(--font-heading), sans-serif;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.lead {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    max-width: 62ch;
+    margin-top: 12px;
+}
+
+.section { margin-top: 56px; }
+
+.sectionTitle {
+    font-family: var(--font-heading), sans-serif;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.muted { color: var(--muted); }
+
+.grid {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.cardLink {
+    composes: card;
+    display: block;
+    transition: transform .2s, border-color .2s;
+
+    &:hover, &:focus-visible {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+    }
+}
+
+.cardTitle {
+    font-family: var(--font-heading), sans-serif;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    margin: 4px 0 8px;
+}
+
+.body {
+    line-height: 1.65;
+    color: var(--muted);
+}
+
+.list {
+    padding-left: 18px;
+    list-style: disc;
+    line-height: 1.65;
+
+    li + li { margin-top: 8px; }
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin-top: 16px;
+
+    li {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 4px 12px;
+        font-size: 0.8rem;
+        cursor: default; // chips are labels, not controls
+    }
+}
+
+// award years: square, outlined in the accent color, to read differently from skill chips
+.yearChips {
+    composes: chips;
+
+    li {
+        background: color-mix(in srgb, var(--accent) 16%, transparent) !important;
+        border: 1.5px solid var(--accent) !important;
+        border-radius: 6px !important;
+        color: var(--accent);
+        font-family: var(--font-heading), sans-serif;
+        font-size: 0.9rem !important;
+        font-weight: 700;
+    }
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: translate .2s ease, scale .12s ease, box-shadow .25s ease, border-color .2s, filter .2s;
+
+    &:hover {
+        border-color: var(--accent);
+        translate: 0 -2px;
+        box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+    }
+
+    &:active {
+        translate: 0 0;
+        scale: .95;
+        box-shadow: none;
+    }
+
+    svg {
+        font-size: 1.15rem;
+        transition: scale .2s ease;
+    }
+
+    &:hover svg { scale: 1.2; }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &:hover, &:active { translate: none; scale: none; }
+        &:hover svg { scale: none; }
+    }
+}
+
+@keyframes pop {
+    50% { scale: 1.1; }
+}
+
+// brief confirmation, e.g. after copying
+.pop {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: pop .35s ease;
+    }
+}
+
+.buttonPrimary {
+    composes: button;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+
+    &:hover { filter: brightness(1.08); }
+}
+
+// for tile images that are logos
+.logo {
+    object-fit: contain !important;
+    background: #fff;
+    padding: 24px !important;
+}

@@ -1,85 +1,59 @@
 import type { Metadata } from 'next'
+
+import Banner from '@/components/Banner';
+import Chips from '@/components/Chips';
 import { schoolHistory } from '@/utils/workHistory';
-import Typography from '@mui/material/Typography';
-import styles from  './styles.module.scss';
-
-
-import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
-import LargeBackgroundWithLogo from '@/components/LargeBackgroundWithLogo';
-import SchoolAwards from '@/components/Awards';
-import { ContainerWithBetterName, MainContentContainerWithBetterName } from '@/components/SectionContainer';
-import HeaderTypography from '@/components/HeaderTypography';
-import { SchoolGroup, SchoolHistoryItem } from '@/types/types';
-
-
-function SchoolGroups({ groups }: { groups: SchoolGroup[] }) {
-    if (groups.length === 0) { return null; }
-
-    return (
-        <ContainerWithBetterName>
-            <HeaderTypography variant="h2">Groups</HeaderTypography>
-
-            {groups.map((group) => {
-                const { start, end } = group.dates || {};
-
-                return (
-                    <div className={styles.groupSection} key={group.name}>
-                        <HeaderTypography variant="h3" sizeLevel={5} className={styles.groupName}>
-                            {group.name}
-                        </HeaderTypography>
-                        <HeaderTypography variant="h4" sizeLevel={6}>
-                            {group.position}
-                        </HeaderTypography>
-                        <p className={styles.groupRoleDuration}>
-                            <CalendarMonthOutlinedIcon />
-                            <span className={styles.groupRoleDurationText}>{start} - {end}</span>
-                        </p>
-                        <Typography variant="body2" className={styles.groupSummary}>
-                            {group.summary}
-                        </Typography>
-                    </div>
-                );
-            })}
-        </ContainerWithBetterName>
-    );
-}
+import { SchoolHistoryItem } from '@/types/types';
+import ui from '@/styles/ui.module.scss';
 
 function School({ duration, name, location, awards, groups, images, degree }: SchoolHistoryItem) {
     return (
         <>
-            <LargeBackgroundWithLogo
-                name={name} location={location} duration={duration}
-                degree={degree}
-                largeLogo={images?.largeLogo}
-                largeBackgroundImg={images?.largeBackground}
-                backgroundPositionFocus={images?.largePositionFocus}
+            <Banner
+                title={name}
+                image={images.largeBackground}
+                positionX={images.largePositionFocus}
+                logo={images.largeLogo}
+                details={[degree, location, duration]}
             />
-            <MainContentContainerWithBetterName>
-                {awards && <SchoolAwards awards={awards} />}
-                {groups && <SchoolGroups groups={groups} />}
-            </MainContentContainerWithBetterName>
+            <div className={ui.page}>
+                <h2 className={ui.sectionTitle} data-reveal>Awards</h2>
+                <div className={ui.grid}>
+                    {awards.map((award) => (
+                        <div key={award.name} className={ui.card} data-reveal>
+                            <h3 className={ui.cardTitle}>{award.name}</h3>
+                            <p className={ui.body}>{award.summary}</p>
+                            <Chips items={award.yearsAwarded} variant="year" />
+                        </div>
+                    ))}
+                </div>
+
+                <section className={ui.section}>
+                    <h2 className={ui.sectionTitle} data-reveal>Groups</h2>
+                    <div className={ui.grid}>
+                        {groups.map((group) => (
+                            <div key={group.name} className={ui.card} data-reveal>
+                                <p className={ui.eyebrow}>{group.dates.start} - {group.dates.end}</p>
+                                <h3 className={ui.cardTitle}>{group.name}</h3>
+                                <p>{group.position}</p>
+                                {group.summary && <p className={ui.body}>{group.summary}</p>}
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            </div>
         </>
     );
 }
-  
 
-function Education(){
-
+export default function Education() {
     return (
         <main>
-            {
-                schoolHistory.map((school) => (
-                    <School 
-                        key={school.name}
-                        { ...school}
-                    />
-                ))
-            }   
+            {schoolHistory.map((school) => <School key={school.name} {...school} />)}
         </main>
     );
 }
 
-export default Education;
 export const metadata: Metadata = {
   title: 'Education',
   description: 'Education information for Deuvarney.',

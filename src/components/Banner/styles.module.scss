@@ -1,0 +1,84 @@
+.banner {
+    min-height: clamp(220px, 36vh, 320px); // grows if a long title needs it
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+
+    // keeps white text readable on any photo, in every theme
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background: linear-gradient(180deg, rgba(8, 9, 20, .15) 0%, rgba(8, 9, 20, .85) 100%);
+    }
+}
+
+// taller than the banner, so there is image to reveal as it lags behind the scroll
+.image {
+    position: absolute;
+    inset: -120px 0 0;
+    background-size: cover;
+    background-position-y: center;
+
+    // hidden until loaded, but only where scripts can reveal it
+    @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+        transition: opacity 1.2s ease;
+
+        &[data-loaded='false'] { opacity: 0; }
+    }
+}
+
+// in the flow, so it never overlaps the title on short screens
+.logoRow {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto auto;
+    padding: 20px 20px 0;
+}
+
+.logo {
+    width: clamp(110px, 18vw, 200px);
+    height: auto;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1120px;
+    margin: auto;
+    margin-bottom: 0;
+    padding: 16px 20px 24px;
+    color: #fff;
+}
+
+.title {
+    width: fit-content;
+    font-family: var(--font-heading), sans-serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    line-height: 1.15;
+}
+
+.details {
+    margin-top: 8px;
+    opacity: .9;
+    white-space: pre-wrap;
+}
+
+// matches the logo on the work history timeline
+.tile {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 12px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+
+    img { object-fit: contain; }
+}

@@ -1,99 +1,126 @@
-@import '../../styles/AppBase';
-
-.main {
-    max-width: 1200px;
-    margin: auto;
+.timeline {
+    list-style: none;
 }
 
-.mainHeading {
-    // copied from .section-container
-    margin: 16px 32px;
-    
-    @media (max-width: $tablet-breakpoint) {
-        // margin-left: 0;
-        // margin-right: 0;
-        // margin: auto;
-        text-align: center;
-        
-        // padding-left: 0;
-        // padding-right: 0;
-    }
-}
-
-.companyName {
-    font-size: clamp(1.75rem, -0.3333rem + 6.9444vw, 3rem);
-        // @media (max-width: $tablet-breakpoint) {
-    //     font-size: 36px;
-    // }
-    overflow: hidden;
-    text-overflow: ellipsis;
-    flex-grow: 1;
-}
-
-.companyLogo {
-    margin-right: 36px;
-    box-shadow: 1px 1px 10px darkgrey;
-    aspect-ratio: 16/11;
-    @include image-filter(&, 1, ('opacity .5s ease-in-out'));
-
-    @media (max-width: $tablet-breakpoint) {
-        width: 90px;
-        height: 60px;
-    }
-}
-
-
-.sectionTopHeader {
-    display: flex;
-    align-items: center;
-    // margin-bottom: 24px;
-
-    // @media (max-width: $tablet-breakpoint) {
-    //     margin-left: 32px;
-    // }
-}
-
-// TODO: Add this to a central functs file
-.roleCalendar {
-    margin-right: 6px;
-    margin-left: 12px;
-}
-
-
-.roleDetailsDivider {
+.company {
     position: relative;
-    bottom: 12px;
+    scroll-margin-top: 88px; // clear the sticky header when linked to
+    padding: 0 0 48px 88px;
+
+    // the timeline rail
+    &::before {
+        content: '';
+        position: absolute;
+        left: 27px;
+        top: 56px;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(var(--accent), var(--border));
+    }
+
+    &:last-child { padding-bottom: 0; }
+
+    @media (max-width: 600px) {
+        padding-left: 0;
+
+        &::before { display: none; }
+    }
 }
 
+.marker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--border);
+    transition: scale .3s;
 
-.roleDate {
-    display: flex;
-    align-items: center;
-    align-self: center;
-    font-size: 14px;
+    img { object-fit: contain; }
+
 }
 
-
-.toolName {
+.companyLink {
     display: inline-block;
+    min-height: 56px;
+    padding-top: 10px !important;
+
+    // on phones there is no rail, so only this row makes room for the logo
+    @media (max-width: 600px) {
+        display: flex;
+        align-items: center;
+        padding: 0 0 0 68px !important;
+
+        h2 {
+            margin: 0 !important;
+            font-size: clamp(1.2rem, 5.6vw, 1.5rem);
+        }
+    }
+
+    span {
+        display: inline-block;
+        color: var(--accent);
+        transition: translate .3s;
+    }
 }
 
-.toolDescriptionContainer {
-    padding: 0 24px;
+// company name: underline draws in, arrow steps forward, logo pops
+.companyTitle {
+    display: inline-block;
+    position: relative;
+    transition: color .3s;
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4px;
+        height: 3px;
+        border-radius: 2px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .35s ease;
+    }
 }
 
+.companyLink:hover,
+.companyLink:focus-visible {
+    .companyTitle {
+        color: var(--accent);
 
-.languageChip {
-    margin-right: 12px;
+        &::after { transform: scaleX(1); }
+        span { translate: 8px 0; }
+    }
 }
 
-.workHistoryLink {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    padding: 16px;
+.company:has(.companyLink:hover, .companyLink:focus-visible) .marker {
+    scale: 1.12;
+
+    img { filter: none !important; }
 }
 
-.sectionContainer {
-    padding-top: 0;
+// page title: a band of accent color sweeps across the letters
+.heading {
+    width: fit-content;
+    background: linear-gradient(100deg, var(--text) 40%, var(--accent) 50%, var(--text) 60%) 100% 0 / 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transition: background-position .9s ease;
+
+    &:hover { background-position: 0 0; }
+}
+
+.roles {
+    list-style: none;
+    display: grid;
+    gap: 16px;
+    margin-top: 8px !important;
+
+    @media (max-width: 600px) { margin-top: 16px !important; }
 }

@@ -1,4 +1,4 @@
-import type { SchoolHistory, WorkHistoryItem, WorkHistoryProject } from "@/types/types";
+import type { SchoolHistory, WorkHistoryItem, WorkHistoryProject, WorkHistoryRole } from "@/types/types";
 
 const MDAProject: WorkHistoryProject= {
     name: "MicroStrategy Desktop Application",
@@ -64,6 +64,7 @@ const PendoProject: WorkHistoryProject= {
     tools: ['Jenkins', 'Tomcat', 'Springboot', 'ESLint', 'Pendo Debugger', 'Pendo Scripts', 'Pendo Campaigns'],
     languages: ['AST', 'JavaScript', 'Java'],
     tileImg: '/projectImages/pendoProjectTile2.webp',
+    logoTile: true,
     detailedContributions: [
         {
             title: 'Analytics Development Excellence Framework',
@@ -457,6 +458,7 @@ export const workHistoryData: WorkHistoryItem[] = [
 
             ],
             tileImg: '/projectImages/aolAdsProjectTile.png',
+            logoTile: true,
             // links: [
             //     {
             //         title: 'Check It Out',
@@ -493,9 +495,9 @@ export const workHistoryData: WorkHistoryItem[] = [
     logo: '/lessard-design-logo.webp',
     id: 'less',
     urlPath: 'lessarddesign',
-    backgroundImage: 'May 2012 - February 2013',
+    backgroundImage: '',
     location: 'Leesburg, VA',
-    dates: 'March 2016 - Current',
+    dates: 'May 2012 - February 2013',
 
     images: {
         // largeLogo: '/StJohnsLogo.png',
@@ -566,7 +568,7 @@ export const schoolHistory: SchoolHistory = [
             },{
                 name: 'Global Politics Society',
                 position: 'Vice President',
-                summary: '',
+                summary: 'Helped lead a student society for discussing international affairs and current political events, supporting the planning of meetings and activities.',
                 dates: {
                     start: 2010,
                     end: 2013,
@@ -575,7 +577,7 @@ export const schoolHistory: SchoolHistory = [
             {
                 name: 'Asian-American Cultural Organization',
                 position: 'Parliamentarian',
-                summary: '',
+                summary: 'Helped keep meetings orderly and in line with the organization\'s rules, while supporting events that celebrated Asian and Asian-American culture.',
                 dates: {
                     start: 2010,
                     end: 2011,
@@ -584,7 +586,7 @@ export const schoolHistory: SchoolHistory = [
             {
                 name: 'Recreation Order of the Gameroom',
                 position: 'President',
-                summary: '',
+                summary: 'Led a student club built around games and recreation, organizing get-togethers that gave members a place to unwind and meet each other.',
                 dates: {
                     start: 2011,
                     end: 2013,
@@ -620,7 +622,7 @@ export const schoolHistory: SchoolHistory = [
             {
                 name: 'ESL Program',
                 position: 'Volunteer',
-                summary: '',
+                summary: 'Volunteered with English as a Second Language learners, helping them practice conversation and build confidence in English.',
                 dates: {
                     start: 2010,
                     end: 2013,
@@ -642,3 +644,11 @@ export const schoolHistory: SchoolHistory = [
         ]
     }
 ];
+export const findCompany = (companyPath: string) => workHistoryData.find((company) => company.urlPath === companyPath);
+
+export const findRole = (companyPath: string, rolePath: string) => findCompany(companyPath)?.roles.find((role) => role.urlPath === rolePath);
+
+export const isCurrentRole = (role: WorkHistoryRole) => role.dates.includes('Current');
+
+/** Languages and tools across the projects, without repeats */
+export const skillsOf = (projects: WorkHistoryProject[]) => Array.from(new Set(projects.flatMap((p) => [...p.languages, ...p.tools])));

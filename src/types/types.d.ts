@@ -15,8 +15,12 @@ export type WorkHistoryProject = {
     tools: string[];
     languages: string[];
     tileImg: string;
+    /** The tile image is a logo: show all of it on white instead of cropping */
+    logoTile?: boolean;
     detailedContributions?: WorkHistoryProjectEnhancedContributions;
     contributions?: string[];
+    /** Measurable results, shown on the role page when filled in */
+    outcomes?: string[];
     links?: ProjectLink[];
     id: string;
 };
@@ -58,11 +62,11 @@ type SchoolHistoryItem = {
 
 export type SchoolHistory = SchoolHistoryItem[];
 
-type WorkHistoryRole = {
+export type WorkHistoryRole = {
     name: string;
     dates: string;
     summary?: string;
-    urlPath?: string;
+    urlPath: string;
     projects: Project[];
     resumeTasks: string[];
 };

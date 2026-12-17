@@ -1,91 +1,48 @@
-@import '../../../../../styles/AppBase';
+.projects {
+    display: grid;
+    gap: 24px;
+}
 
+.caseStudy {
+    // clear the sticky header when linked to with #id
+    scroll-margin-top: 80px;
+}
 
-// TODO: much of the styles are copied from projectinfo.module.scss. Consolidate this later
-.roleDetailsDivider {
+.intro {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 24px;
+    align-items: start;
+
+    > * { min-width: 0; }
+
+    @media (max-width: 800px) {
+        grid-template-columns: 1fr;
+
+        > :last-child { order: -1; }
+    }
+}
+
+.media {
     position: relative;
-    bottom: 12px;
+    aspect-ratio: 16 / 10;
+    border-radius: 10px;
+    overflow: hidden;
+
+    img { object-fit: cover; }
 }
 
+.block {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
 
-.projectDescContainer {
-    position: relative;
-    width: 100%;;
+    ul, details:first-of-type { margin-top: 12px; }
 }
 
-.projectImgWrapper {
-    @media (max-width: $tablet-breakpoint) {
-        overflow-x: hidden;
-    }
-}
+.detail {
+    margin-top: 8px;
 
-.projectImg {
-    width: 60%;
-    height: auto;
-
-    @include image-filter(&);
-
-    @media (max-width: $tablet-breakpoint) {
-        width: auto;
-        height: 364px;
-    }
-}
-
-.projectImgOverlay {
-    position: absolute;
-    right: 0;
-    top: 0;
-    height: 100%;
-    width: 60%;
-    background: linear-gradient(to right, transparent 0%, #404040 30%, #101010 70%, black 100%);
-
-    @media (max-width: $tablet-breakpoint) {
-        width: 100%;
-        height: 20%;
-        bottom: 0;
-        top: auto;
-    }
-
-    @media (max-width: $tablet-breakpoint) {
-        background: linear-gradient(to bottom, transparent 0%, #404040 30%, #101010 70%, black 100%);
-    }
-
-    @include appThemeLightWrapper(&){
-        // background: linear-gradient(to right, transparent 0%, #404040 30%, #101010 70%, black 100%);
-        background: linear-gradient(to right, transparent 0%, #c1c1c1 30%, #989898 70%, #525252 100%);
-        
-        @media (max-width: $tablet-breakpoint) {
-            background: linear-gradient(to bottom, transparent 0%, #c1c1c1 30%, #989898 70%, #525252 100%);
-        }
-    }
-}
-
-.projectNameContainer {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    color: white;
-    width: 264px;
-
-    @media (max-width: $tablet-breakpoint) {
-       width: 100%;
-    }
-
-}
-
-
-.projectName {
-    font-size: 36px;
-    @media (max-width: $tablet-breakpoint) {
-        font-size: 1.5rem;
-        margin-left: 2%;
-        /* Ellipsis */
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-     }
-}
-
-.projectSummary {
-    margin-top: 12px;
+    summary { cursor: pointer; font-weight: 600; line-height: 1.6; }
+    p { margin: 8px 0 12px; }
 }

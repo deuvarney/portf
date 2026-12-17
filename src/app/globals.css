@@ -1,76 +1,6 @@
 :root {
-  --max-width: 1100px;
-  --border-radius: 12px;
-  --font-mono: ui-monospace, Menlo, Monaco, 'Cascadia Mono', 'Segoe UI Mono',
-    'Roboto Mono', 'Oxygen Mono', 'Ubuntu Monospace', 'Source Code Pro',
-    'Fira Mono', 'Droid Sans Mono', 'Courier New', monospace;
-
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
-
-  --primary-glow: conic-gradient(
-    from 180deg at 50% 50%,
-    #16abff33 0deg,
-    #0885ff33 55deg,
-    #54d6ff33 120deg,
-    #0071ff33 160deg,
-    transparent 360deg
-  );
-  --secondary-glow: radial-gradient(
-    rgba(255, 255, 255, 1),
-    rgba(255, 255, 255, 0)
-  );
-
-  --tile-start-rgb: 239, 245, 249;
-  --tile-end-rgb: 228, 232, 233;
-  --tile-border: conic-gradient(
-    #00000080,
-    #00000040,
-    #00000030,
-    #00000020,
-    #00000010,
-    #00000010,
-    #00000080
-  );
-
-  --callout-rgb: 238, 240, 241;
-  --callout-border-rgb: 172, 175, 176;
-  --card-rgb: 180, 185, 188;
-  --card-border-rgb: 131, 134, 135;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-
-    --primary-glow: radial-gradient(rgba(1, 65, 255, 0.4), rgba(1, 65, 255, 0));
-    --secondary-glow: linear-gradient(
-      to bottom right,
-      rgba(1, 65, 255, 0),
-      rgba(1, 65, 255, 0),
-      rgba(1, 65, 255, 0.3)
-    );
-
-    --tile-start-rgb: 2, 13, 46;
-    --tile-end-rgb: 2, 5, 19;
-    --tile-border: conic-gradient(
-      #ffffff80,
-      #ffffff40,
-      #ffffff30,
-      #ffffff20,
-      #ffffff10,
-      #ffffff10,
-      #ffffff80
-    );
-
-    --callout-rgb: 20, 20, 20;
-    --callout-border-rgb: 108, 108, 108;
-    --card-rgb: 100, 100, 100;
-    --card-border-rgb: 200, 200, 200;
-  }
+  /* shared by the entrance, scroll and page change animations */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 * {
@@ -82,28 +12,12 @@
 html,
 body {
   max-width: 100vw;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden stops sticky headers and scroll animations working */
+  overflow-x: clip;
 }
-/* 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-} */
-
 a {
   color: inherit;
   text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    /* color-scheme: dark; */
-  }
 }
 
 @import "tailwindcss";
@@ -114,3 +28,182 @@ a {
   --color-primary-500: oklch(0.84 0.18 117.33);
   --spacing: 0.25rem;
 }
+
+
+/* Tailwind `dark:` follows the app theme, not the OS setting */
+@custom-variant dark (&:where(.app-theme-dark *, .app-theme-twilight *));
+
+/* Registered so their colors can fade when the theme changes */
+@property --bg {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --surface {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --surface-2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --border {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --text {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --muted {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --on-accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --sky-1 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --sky-2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+@property --sky-3 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+body {
+  --sky: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 45%, var(--sky-3) 75%, var(--bg) 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    transition:
+      --bg 0.6s ease,
+      --surface 0.6s ease,
+      --surface-2 0.6s ease,
+      --border 0.6s ease,
+      --text 0.6s ease,
+      --muted 0.6s ease,
+      --accent 0.6s ease,
+      --on-accent 0.6s ease,
+      --sky-1 0.6s ease,
+      --sky-2 0.6s ease,
+      --sky-3 0.6s ease;
+  }
+}
+
+/* Theme tokens: each theme is a time of day */
+body,
+body.app-theme-twilight {
+  --bg: #12131f;
+  --surface: #1b1d2e;
+  --surface-2: #262940;
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #f3f2f8;
+  --muted: #b0b2c8;
+  --accent: #6cc8ff;
+  --on-accent: #04131f;
+  --sky-1: #14235a;
+  --sky-2: #273c8a;
+  --sky-3: #35589a;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body.app-theme-dark {
+  --bg: #0b0d12;
+  --surface: #141720;
+  --surface-2: #1f232e;
+  --sky-1: #0a1433;
+  --sky-2: #101a38;
+  --sky-3: #0e1429;
+}
+
+body.app-theme-light {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-2: #e8edf6;
+  --border: rgba(20, 20, 40, 0.11);
+  --text: #17182a;
+  --muted: #555870;
+  --accent: #1458c9;
+  --on-accent: #ffffff;
+  --sky-1: #b4dbfa;
+  --sky-2: #dbedfc;
+  --sky-3: #eaf3fc;
+}
+
+/* Night mode: images stay grayscale until hovered or their link is focused */
+body.app-theme-dark :is(img, [data-photo]) {
+  filter: grayscale(1);
+  transition: filter 0.3s ease-in;
+}
+
+body.app-theme-dark :is(img, [data-photo]):hover,
+body.app-theme-dark :is(a:hover, a:focus-visible, [data-photo]:hover) img {
+  filter: grayscale(0);
+}
+
+/* Scroll-in motion, driven by components/ScrollReveal */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal$='below'] { --reveal-offset: 40px; }
+  [data-reveal$='above'] { --reveal-offset: -40px; }
+  /* wait where the animation starts, so starting it can't push an item back off screen */
+  [data-reveal='above'], [data-reveal='below'] { opacity: 0; translate: 0 var(--reveal-offset); }
+  [data-reveal^='from-'] { animation: reveal 0.7s var(--ease-out) backwards; }
+
+  /* on load: intro content in order, then the marked items already on screen */
+  [data-enter], [data-reveal='true'] {
+    --reveal-offset: 24px;
+    animation: reveal 0.7s var(--ease-out) backwards;
+  }
+  [data-enter='2'] { animation-delay: 0.08s; }
+  [data-enter='3'] { animation-delay: 0.16s; }
+  [data-enter='4'] { animation-delay: 0.24s; }
+  [data-enter='5'] { animation-delay: 0.32s; }
+  [data-reveal='true'] { animation-delay: 0.2s; }
+  [data-reveal='true']:nth-child(2) { animation-delay: 0.28s; }
+  [data-reveal='true']:nth-child(3) { animation-delay: 0.36s; }
+  [data-reveal='true']:nth-child(n+4) { animation-delay: 0.44s; }
+  /* link targets only fade, so jumping to one lands in the right place */
+  [data-reveal='true'][id] { --reveal-offset: 0px; }
+}
+
+@keyframes reveal {
+  from { opacity: 0; translate: 0 var(--reveal-offset); }
+}
+
+/* Page changes, driven by components/PageTransitions */
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(*) { animation-duration: 0.2s; }
+::view-transition-new(*) { animation-duration: 0.35s; }
+/* don't swallow clicks while animating */
+::view-transition { pointer-events: none; }
+/* logos and titles pass over the banners; logos keep their shape */
+::view-transition-group(*.glide) { z-index: 5; }
+::view-transition-old(*.logo),
+::view-transition-new(*.logo) { width: 100%; height: 100%; object-fit: contain; }
+/* keep the top bar above anything gliding past it */
+::view-transition-group(site-header) { z-index: 10; }

@@ -1,0 +1,19 @@
+.current {
+    border: 2px solid var(--accent) !important;
+    background: color-mix(in srgb, var(--accent) 9%, var(--surface)) !important;
+    box-shadow: 0 10px 40px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.badge {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+// hug the text, so it keeps its shape when gliding to the role page
+.title { width: fit-content; }

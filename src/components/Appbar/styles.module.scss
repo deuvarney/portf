@@ -1,0 +1,141 @@
+.header {
+    view-transition-name: site-header; // stays put while pages change
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+}
+
+.inner {
+    max-width: 1120px;
+    margin: auto;
+    padding: 0 20px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.wordmark {
+    font-family: var(--font-heading), sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-right: auto;
+
+    span { color: var(--accent); }
+}
+
+.nav {
+    display: flex;
+    gap: 4px;
+}
+
+.navLink {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    color: var(--muted);
+    transition: color .2s, background-color .2s, scale .12s;
+
+    &:hover {
+        color: var(--text);
+        background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+    }
+
+    &:active { scale: .95; }
+
+    &[aria-current='page'] {
+        color: var(--text);
+        background: var(--surface-2);
+    }
+}
+
+// the theme icon spins in when the theme changes
+@keyframes spin-in {
+    from { rotate: -90deg; scale: .4; opacity: 0; }
+}
+
+.themeIcon {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: spin-in .4s ease;
+    }
+}
+
+.menuButton { display: none; }
+
+@media (max-width: 800px) {
+    .nav { display: none; }
+    .menuButton { display: block; }
+}
+
+// Mobile menu. The doubled selectors outrank MUI's own styles.
+
+// Lock the page while the menu is open. MUI's own lock is turned off: it locks
+// <body>, which doesn't stop the page here, and unsticks the header
+:global(html):has(.menuRoot) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+}
+
+// dim the page, but not the header, so the close button stays bright
+.menuRoot.menuRoot > :global(.MuiBackdrop-root) {
+    background: linear-gradient(transparent 65px, rgba(5, 6, 14, .55) 65px);
+}
+
+.menuSheet.menuSheet {
+    width: 100%;
+    max-width: 100%;
+    color: var(--text);
+    background: var(--surface);
+    background-image: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, .35);
+
+    ul { padding: 10px 12px 14px; }
+}
+
+@keyframes item-in {
+    from { opacity: 0; translate: 0 -10px; }
+}
+
+.menuItem.menuItem {
+    gap: 16px;
+    min-height: 56px;
+    padding: 0 16px;
+    border-radius: 14px;
+    font-family: var(--font-heading), sans-serif;
+    font-size: 1.15rem;
+
+    svg { color: var(--muted); }
+
+    &:global(.Mui-selected) {
+        background: color-mix(in srgb, var(--accent) 16%, transparent);
+        color: var(--accent);
+
+        svg { color: var(--accent); }
+
+        // marks the current page
+        &::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            margin-left: auto;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+    }
+
+    &:active { scale: .98; }
+
+    // rows drop in one after another
+    @media (prefers-reduced-motion: no-preference) {
+        animation: item-in .3s ease backwards;
+
+        @for $i from 2 through 5 {
+            &:nth-child(#{$i}) { animation-delay: #{($i - 1) * 45}ms; }
+        }
+    }
+}
