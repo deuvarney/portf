@@ -2,7 +2,8 @@
     min-height: clamp(220px, 36vh, 320px); // grows if a long title needs it
     overflow: hidden;
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
+    justify-content: flex-end;
     position: relative;
 
     // keeps white text readable on any photo, in every theme
@@ -30,15 +31,14 @@
     }
 }
 
+// in the flow, so it never overlaps the title on short screens
 .logoRow {
-    position: absolute;
+    position: relative;
     z-index: 2;
-    top: 20px;
-    left: 0;
-    right: 0;
+    width: 100%;
     max-width: 1120px;
-    margin: auto;
-    padding: 0 20px !important;
+    margin: 0 auto auto;
+    padding: 20px 20px 0 !important;
 }
 
 .logo {

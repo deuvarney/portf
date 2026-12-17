@@ -8,7 +8,7 @@ type BannerProps = {
     positionX?: string;
     details: string[];
     logo?: string;
-    // small square logo, shown above the title when there is no `logo`
+    // small square company logo, shown above the title
     tile?: string;
     logoMorph?: string;
     // data-morph values shared with the pages that lead here
@@ -22,11 +22,11 @@ export default function Banner({ title, image, positionX = '50', details, logo, 
             <ParallaxImage className={styles.image} src={image} positionX={positionX} />
             {logo && (
                 <div className={styles.logoRow} data-enter="1">
-                    <img className={styles.logo} data-morph={logoMorph} src={logo} alt={`${title} logo`} />
+                    <img className={styles.logo} src={logo} alt={`${title} logo`} />
                 </div>
             )}
             <div className={styles.content} data-enter="2">
-                {!logo && tile && (
+                {tile && (
                     <div className={styles.tile} data-morph={logoMorph}>
                         <Image src={tile} alt="" fill sizes="56px" />
                     </div>

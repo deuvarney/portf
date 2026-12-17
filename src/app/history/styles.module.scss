@@ -41,16 +41,24 @@
 
     img { object-fit: contain; }
 
-    @media (max-width: 600px) {
-        position: relative;
-        margin-bottom: 12px !important;
-    }
 }
 
 .companyLink {
     display: inline-block;
     min-height: 56px;
     padding-top: 10px !important;
+
+    // on phones there is no rail, so only this row makes room for the logo
+    @media (max-width: 600px) {
+        display: flex;
+        align-items: center;
+        padding: 0 0 0 68px !important;
+
+        h2 {
+            margin: 0 !important;
+            font-size: clamp(1.2rem, 5.6vw, 1.5rem);
+        }
+    }
 
     span {
         display: inline-block;
@@ -113,4 +121,6 @@
     display: grid;
     gap: 16px;
     margin-top: 8px !important;
+
+    @media (max-width: 600px) { margin-top: 16px !important; }
 }
