@@ -36,12 +36,29 @@
     border-radius: 999px;
     font-size: 0.92rem;
     color: var(--muted);
+    transition: color .2s, background-color .2s, scale .12s;
 
-    &:hover { color: var(--text); }
+    &:hover {
+        color: var(--text);
+        background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+    }
+
+    &:active { scale: .95; }
 
     &[aria-current='page'] {
         color: var(--text);
         background: var(--surface-2);
+    }
+}
+
+// the theme icon spins in when the theme changes
+@keyframes spin-in {
+    from { rotate: -90deg; scale: .4; opacity: 0; }
+}
+
+.themeIcon {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: spin-in .4s ease;
     }
 }
 

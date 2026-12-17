@@ -142,9 +142,49 @@
     font-weight: 600;
     cursor: pointer;
 
-    &:hover { border-color: var(--accent); }
+    transition: translate .2s ease, scale .12s ease, box-shadow .25s ease, border-color .2s, filter .2s;
 
-    svg { font-size: 1.15rem; }
+    &:hover {
+        border-color: var(--accent);
+        translate: 0 -2px;
+        box-shadow: 0 8px 20px color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+    }
+
+    &:active {
+        translate: 0 0;
+        scale: .95;
+        box-shadow: none;
+    }
+
+    svg {
+        font-size: 1.15rem;
+        transition: scale .2s ease;
+    }
+
+    &:hover svg { scale: 1.2; }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        &:hover, &:active { translate: none; scale: none; }
+        &:hover svg { scale: none; }
+    }
+}
+
+@keyframes pop {
+    50% { scale: 1.1; }
+}
+
+// brief confirmation, e.g. after copying
+.pop {
+    @media (prefers-reduced-motion: no-preference) {
+        animation: pop .35s ease;
+    }
 }
 
 .buttonPrimary {

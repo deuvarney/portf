@@ -49,7 +49,9 @@
     font: inherit;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color .25s, color .25s, border-radius .25s;
+    transition: background-color .25s, color .25s, border-radius .25s, scale .12s;
+
+    &:active { scale: .97; }
 
     &:hover { border-color: var(--accent); }
 

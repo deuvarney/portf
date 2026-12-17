@@ -29,7 +29,7 @@ function ThemeToggle() {
   return (
     <Tooltip title={label}>
       <IconButton onClick={() => toggleTheme()} color="inherit" aria-label="switch theme">
-        <Icon />
+        <Icon key={theme} className={styles.themeIcon} />
       </IconButton>
     </Tooltip>
   )

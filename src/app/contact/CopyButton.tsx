@@ -16,7 +16,7 @@ export default function CopyButton({ value, label }: { value: string, label: str
     };
 
     return (
-        <button type="button" className={ui.button} onClick={onClick} aria-label={`Copy ${label}`}>
+        <button type="button" className={`${ui.button} ${copied ? ui.pop : ''}`} onClick={onClick} aria-label={`Copy ${label}`}>
             {copied ? <Check /> : <ContentCopy />} <span aria-live="polite">{copied ? 'Copied' : 'Copy'}</span>
         </button>
     );
