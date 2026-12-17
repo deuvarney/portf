@@ -7,6 +7,7 @@ import { CardBody, CardContainer } from '@/components/ui/3d-card-efffect';
 import { BackgroundBeams } from '@/components/ui/background-beams';
 import { FlipWords } from '@/components/ui/flip-words';
 import { shuffleArray } from '@/utils/dataStrucUtils';
+import { morphKey } from '@/utils/morph';
 import { workHistoryData } from '@/utils/workHistory';
 import ui from '@/styles/ui.module.scss';
 import styles from './styles.module.scss';
@@ -93,7 +94,7 @@ export default function Home() {
                 <div className={ui.grid}>
                     {getFeaturedWork().map(({ company, project, url }) => (
                         <Link key={project.id} href={url} className={ui.cardLink} data-reveal>
-                            <div className={styles.tile} data-morph={`project-${project.id}`}>
+                            <div className={styles.tile} data-morph={morphKey.project(project.id)}>
                                 <Image src={project.tileImg} alt="" fill sizes="(max-width: 700px) 100vw, 370px" className={project.logoTile ? ui.logo : undefined} />
                             </div>
                             <p className={ui.eyebrow}>{company.name}</p>

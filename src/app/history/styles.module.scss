@@ -5,7 +5,7 @@
 .company {
     position: relative;
     scroll-margin-top: 88px; // clear the sticky header when linked to
-    padding: 0 0 48px 88px !important;
+    padding: 0 0 48px 88px;
 
     // the timeline rail
     &::before {
@@ -18,10 +18,10 @@
         background: linear-gradient(var(--accent), var(--border));
     }
 
-    &:last-child { padding-bottom: 0 !important; }
+    &:last-child { padding-bottom: 0; }
 
     @media (max-width: 600px) {
-        padding-left: 0 !important;
+        padding-left: 0;
 
         &::before { display: none; }
     }

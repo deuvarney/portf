@@ -3,19 +3,22 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next/types";
 import { Typography } from "@mui/material";
 
-import Banner from "@/components/Banner";
 import BreadCrumbs from "@/components/Breadcrumbs";
 import Chips from "@/components/Chips";
+import CompanyBanner from "@/components/CompanyBanner";
 import RoleCard from "@/components/RoleCard";
-import { workHistoryData } from "@/utils/workHistory";
+import { morphKey } from "@/utils/morph";
+import { findCompany, isCurrentRole } from "@/utils/workHistory";
 import ui from "@/styles/ui.module.scss";
 import styles from "./styles.module.scss";
 
-function Company({ params }) {
-    const company = workHistoryData.find(comp => comp.urlPath === params.company);
+type Props = { params: { company: string } };
+
+function Company({ params }: Props) {
+    const company = findCompany(params.company);
     if (!company) notFound();
 
-    const { images, awards } = company;
+    const { awards } = company;
 
     return (
         <>
@@ -23,15 +26,10 @@ function Company({ params }) {
                 <Link key="1" href={`/history#${company.urlPath}`}>Experience</Link>,
                 <Typography key="2" component="span">{company.name}</Typography>,
             ]} />
-            <Banner
+            <CompanyBanner
+                company={company}
                 title={company.name}
-                tile={company.logo}
-                logoMorph={`logo-${company.urlPath}`}
-                morph={`banner-${company.urlPath}`}
-                titleMorph={`company-${company.urlPath}`}
-                image={images.largeBackground}
-                positionX={images.largePositionFocus}
-                logo={images.largeLogo}
+                titleMorph={morphKey.company(company.urlPath)}
                 details={[company.location, company.dates]}
             />
             <main className={ui.page}>
@@ -44,7 +42,7 @@ function Company({ params }) {
                     <h2 className={ui.sectionTitle} data-reveal>My roles</h2>
                     <ol className={styles.timeline}>
                         {company.roles.map(role => (
-                            <li key={role.urlPath} className={role.dates.includes('Current') ? styles.current : undefined} data-reveal>
+                            <li key={role.urlPath} className={isCurrentRole(role) ? styles.current : undefined} data-reveal>
                                 <RoleCard companyPath={company.urlPath} role={role} />
                             </li>
                         ))}
@@ -72,8 +70,8 @@ function Company({ params }) {
 
 export default Company;
 
-export async function generateMetadata({ params }): Promise<Metadata> {
-    const company = workHistoryData.find((comp) => comp.urlPath === params.company);
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    const company = findCompany(params.company);
     if (company) {
         return {
             title: `${company.name} - Work History`,

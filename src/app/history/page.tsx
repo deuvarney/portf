@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 import RoleCard from '@/components/RoleCard';
+import { morphKey } from '@/utils/morph';
 import { workHistoryData } from '@/utils/workHistory';
 import ui from '@/styles/ui.module.scss';
 import styles from './styles.module.scss';
@@ -14,11 +15,11 @@ export default function WorkHistory() {
             <ol className={`${styles.timeline} ${ui.section}`}>
                 {workHistoryData.map((company) => (
                     <li key={company.id} id={company.urlPath} className={styles.company}>
-                        <div className={styles.marker} data-reveal data-morph={`logo-${company.urlPath}`}>
+                        <div className={styles.marker} data-reveal data-morph={morphKey.logo(company.urlPath)}>
                             <Image src={company.logo} alt="" fill sizes="56px" />
                         </div>
                         <Link href={`/history/${company.urlPath}`} className={styles.companyLink} data-reveal>
-                            <h2 className={`${ui.sectionTitle} ${styles.companyTitle}`} data-morph={`company-${company.urlPath}`}>{company.name} <span aria-hidden>→</span></h2>
+                            <h2 className={`${ui.sectionTitle} ${styles.companyTitle}`} data-morph={morphKey.company(company.urlPath)}>{company.name} <span aria-hidden>→</span></h2>
                         </Link>
                         <ol className={styles.roles}>
                             {company.roles.map((role) => (

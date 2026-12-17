@@ -3,6 +3,9 @@
 import { useEffect, useRef } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 
+import { prefersReducedMotion } from '@/utils/browserUtils';
+import { morphKey } from '@/utils/morph';
+
 // Animates page changes with the View Transitions API, for links and for the
 // browser's back and forward buttons. Elements sharing a `data-morph` value on
 // both pages glide from one to the other.
@@ -13,9 +16,12 @@ type TransitionDocument = Document & {
 };
 
 const morphs = (root: ParentNode) => Array.from(root.querySelectorAll<HTMLElement>('[data-morph]'));
-const isLogo = (element: HTMLElement) => element.dataset.morph!.startsWith('logo-');
-const isBanner = (element: HTMLElement) => element.dataset.morph!.startsWith('banner-');
+const isLogo = (element: HTMLElement) => element.dataset.morph!.startsWith(morphKey.logo(''));
+const isBanner = (element: HTMLElement) => element.dataset.morph!.startsWith(morphKey.banner(''));
 const companyOf = (path: string) => path.match(/^\/history\/([^/]+)/)?.[1];
+
+// a company's logo travels with you even from a couple of screens away
+const reach = (element: HTMLElement) => (isLogo(element) ? 2 : 0);
 
 // on screen, or within `margin` screen heights of it
 const inView = (element: Element, margin = 0) => {
@@ -70,21 +76,20 @@ export default function PageTransitions() {
         const doc = document as TransitionDocument;
         if (!doc.startViewTransition) return;
 
-        const motionOk = () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const positions = new Map<string, number>(); // where each page was left
         let replaying = false;
 
         // Runs `navigate` inside a view transition. `onArrive` runs once the new page is up.
         function animate(to: string, link: Element | null, navigate: () => void, onArrive?: () => void) {
             const from = shown.current;
-            const onScreen = morphs(document).filter((element) => inView(element));
+            const all = morphs(document);
+            const onScreen = all.filter((element) => inView(element));
             const goingUp = from.startsWith(`${to}/`);
             // glide what was clicked; going up or back and forward, whatever is on screen.
             // Banners are always offered, so a company's photo stays put between its pages
             const chosen = !link || goingUp ? onScreen : [...morphs(link), ...onScreen.filter(isBanner)];
-            // the company's logo travels with you, even from a couple of screens away
             const company = companyOf(to) ?? companyOf(from);
-            const logo = morphs(document).find((element) => element.dataset.morph === `logo-${company}` && inView(element, 2));
+            const logo = company && all.find((element) => element.dataset.morph === morphKey.logo(company) && inView(element, reach(element)));
 
             const sources = Array.from(new Set(logo ? [...chosen, logo] : chosen));
             sources.forEach(name);
@@ -99,7 +104,7 @@ export default function PageTransitions() {
                     sources.forEach(unname);
                     if (shown.current !== from) {
                         onArrive?.();
-                        targets = morphs(document).filter((element) => keys.has(element.dataset.morph) && inView(element, isLogo(element) ? 2 : 0));
+                        targets = morphs(document).filter((element) => keys.has(element.dataset.morph) && inView(element, reach(element)));
                         targets.forEach((element) => {
                             name(element);
                             skipEntrance(element);
@@ -129,7 +134,7 @@ export default function PageTransitions() {
             if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
 
             positions.set(shown.current, window.scrollY);
-            if (!motionOk()) return;
+            if (prefersReducedMotion()) return;
 
             // next/link leaves the click alone once it is prevented
             event.preventDefault();
@@ -147,7 +152,7 @@ export default function PageTransitions() {
             const restoreScroll = () => window.scrollTo({ top: positions.get(to) ?? 0, behavior: 'instant' });
 
             // Safari's swipe gesture already animates
-            if (!motionOk() || (event as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition) {
+            if (prefersReducedMotion() || (event as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition) {
                 arrived.current = () => { arrived.current = undefined; restoreScroll(); };
                 return;
             }

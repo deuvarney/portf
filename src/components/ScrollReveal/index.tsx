@@ -2,11 +2,13 @@
 
 import { useEffect } from 'react';
 
+import { prefersReducedMotion } from '@/utils/browserUtils';
+
 // Fades and slides in any element marked `data-reveal` as it scrolls into view.
 // The animation itself is in globals.css.
 export default function ScrollReveal() {
     useEffect(() => {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (prefersReducedMotion()) return;
 
         const observer = new IntersectionObserver((entries) => {
             let order = 0;

@@ -6,3 +6,5 @@
 export function saveToClipboard(text: string): void {
     navigator.clipboard.writeText(text);
 }
+
+export const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;

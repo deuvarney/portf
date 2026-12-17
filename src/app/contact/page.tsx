@@ -6,6 +6,7 @@ import CopyButton from './CopyButton';
 import styles from './styles.module.scss';
 
 const email = 'deuvarneysanderson@gmail.com';
+const [emailUser, emailDomain] = email.split('@');
 // a stand-in number on purpose
 const phone = { display: '+1 (123) 456-7890', href: 'tel:11234567890' };
 
@@ -22,7 +23,7 @@ export default function ContactPage() {
 
             <div className={`${ui.card} ${styles.emailCard}`} data-reveal>
                 <p className={ui.eyebrow}>Email</p>
-                <a href={`mailto:${email}`} className={styles.email}>{email.split('@')[0]}<wbr />@{email.split('@')[1]}</a>
+                <a href={`mailto:${email}`} className={styles.email}>{emailUser}<wbr />@{emailDomain}</a>
                 <div className={ui.actions}>
                     <a href={`mailto:${email}`} className={ui.buttonPrimary}><Email /> Send email</a>
                     <CopyButton value={email} label="email address" />

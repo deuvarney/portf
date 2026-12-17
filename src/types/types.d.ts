@@ -62,11 +62,11 @@ type SchoolHistoryItem = {
 
 export type SchoolHistory = SchoolHistoryItem[];
 
-type WorkHistoryRole = {
+export type WorkHistoryRole = {
     name: string;
     dates: string;
     summary?: string;
-    urlPath?: string;
+    urlPath: string;
     projects: Project[];
     resumeTasks: string[];
 };

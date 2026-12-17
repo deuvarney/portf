@@ -1,4 +1,4 @@
-import type { SchoolHistory, WorkHistoryItem, WorkHistoryProject } from "@/types/types";
+import type { SchoolHistory, WorkHistoryItem, WorkHistoryProject, WorkHistoryRole } from "@/types/types";
 
 const MDAProject: WorkHistoryProject= {
     name: "MicroStrategy Desktop Application",
@@ -644,3 +644,11 @@ export const schoolHistory: SchoolHistory = [
         ]
     }
 ];
+export const findCompany = (companyPath: string) => workHistoryData.find((company) => company.urlPath === companyPath);
+
+export const findRole = (companyPath: string, rolePath: string) => findCompany(companyPath)?.roles.find((role) => role.urlPath === rolePath);
+
+export const isCurrentRole = (role: WorkHistoryRole) => role.dates.includes('Current');
+
+/** Languages and tools across the projects, without repeats */
+export const skillsOf = (projects: WorkHistoryProject[]) => Array.from(new Set(projects.flatMap((p) => [...p.languages, ...p.tools])));

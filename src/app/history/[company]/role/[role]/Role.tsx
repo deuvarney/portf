@@ -3,10 +3,12 @@ import Link from 'next/link';
 import { Typography } from '@mui/material';
 import { OpenInNew } from '@mui/icons-material';
 
-import Banner from '@/components/Banner';
 import BreadCrumbs from '@/components/Breadcrumbs';
 import Chips from '@/components/Chips';
-import { WorkHistoryItem, WorkHistoryProject } from '@/types/types';
+import CompanyBanner from '@/components/CompanyBanner';
+import { WorkHistoryItem, WorkHistoryProject, WorkHistoryRole } from '@/types/types';
+import { morphKey } from '@/utils/morph';
+import { skillsOf } from '@/utils/workHistory';
 import ui from '@/styles/ui.module.scss';
 import styles from './styles.module.scss';
 
@@ -16,7 +18,7 @@ function List({ items }: { items: string[] }) {
 
 // Each project reads as a short case study: overview, my work, results
 function CaseStudy({ project }: { project: WorkHistoryProject }) {
-    const { id, name, summary, tileImg, contributions = [], detailedContributions = [], outcomes = [], tools, languages, links = [], logoTile } = project;
+    const { id, name, summary, tileImg, contributions = [], detailedContributions = [], outcomes = [], links = [], logoTile } = project;
     const hasWork = contributions.length > 0 || detailedContributions.length > 0;
 
     return (
@@ -25,9 +27,9 @@ function CaseStudy({ project }: { project: WorkHistoryProject }) {
                 <div>
                     <h3 className={ui.cardTitle}>{name}</h3>
                     <p className={ui.body}>{summary}</p>
-                    <Chips items={Array.from(new Set([...languages, ...tools]))} />
+                    <Chips items={skillsOf([project])} />
                 </div>
-                <div className={styles.media} data-morph={`project-${id}`}>
+                <div className={styles.media} data-morph={morphKey.project(id)}>
                     <Image src={tileImg} alt={`${name} preview`} fill sizes="(max-width: 800px) 100vw, 420px" className={logoTile ? ui.logo : undefined} />
                 </div>
             </header>
@@ -65,9 +67,7 @@ function CaseStudy({ project }: { project: WorkHistoryProject }) {
     );
 }
 
-export default function Role({ company, role }: { company: WorkHistoryItem, role: WorkHistoryItem['roles'][number] }) {
-    const { images } = company;
-
+export default function Role({ company, role }: { company: WorkHistoryItem, role: WorkHistoryRole }) {
     return (
         <>
             <BreadCrumbs breadcrumbs={[
@@ -75,15 +75,10 @@ export default function Role({ company, role }: { company: WorkHistoryItem, role
                 <Link key="2" href={`/history/${company.urlPath}`}>{company.name}</Link>,
                 <Typography key="3" component="span">{role.name}</Typography>,
             ]} />
-            <Banner
+            <CompanyBanner
+                company={company}
                 title={role.name}
-                tile={company.logo}
-                logoMorph={`logo-${company.urlPath}`}
-                morph={`banner-${company.urlPath}`}
-                titleMorph={`role-${company.urlPath}-${role.urlPath}`}
-                image={images.largeBackground}
-                positionX={images.largePositionFocus}
-                logo={images.largeLogo}
+                titleMorph={morphKey.role(company.urlPath, role.urlPath)}
                 details={[company.name, company.location, role.dates]}
             />
             <main className={ui.page}>

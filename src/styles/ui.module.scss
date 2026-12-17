@@ -76,11 +76,11 @@
 }
 
 .list {
-    padding-left: 18px !important;
+    padding-left: 18px;
     list-style: disc;
     line-height: 1.65;
 
-    li + li { margin-top: 8px !important; }
+    li + li { margin-top: 8px; }
 }
 
 .chips {
@@ -88,21 +88,16 @@
     flex-wrap: wrap;
     gap: 8px;
     list-style: none;
-    margin-top: 16px !important;
+    margin-top: 16px;
 
     li {
         background: var(--surface-2);
         border: 1px solid var(--border);
         border-radius: 999px;
-        padding: 4px 12px !important;
+        padding: 4px 12px;
         font-size: 0.8rem;
+        cursor: default; // chips are labels, not controls
     }
-}
-
-// chips are labels, not controls
-.chips li,
-.yearChips li {
-    cursor: default;
 }
 
 // award years: square, outlined in the accent color, to read differently from skill chips
@@ -132,7 +127,7 @@
     align-items: center;
     gap: 8px;
     min-height: 44px;
-    padding: 10px 20px !important;
+    padding: 10px 20px;
     border-radius: 999px;
     border: 1px solid var(--border);
     background: var(--surface);
