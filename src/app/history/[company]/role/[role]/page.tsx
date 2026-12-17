@@ -2,28 +2,16 @@
 
 import { workHistoryData } from "@/utils/workHistory";
 import Role from './Role';
+import { notFound } from "next/navigation";
 import { Metadata } from "next/types";
 
-function Page({ params, searchParams, }){
+function Page({ params }) {
+    const company = workHistoryData.find((comp) => comp.urlPath === params.company);
+    const role = company?.roles.find((item) => item.urlPath === params.role);
 
-    let company;
-    let role;
-    // TODO: This needs to be memoized or utilize state?
-    for (const comp of workHistoryData) {
-        if (comp.urlPath === params.company) {
-            company = comp;
-            role = comp.roles.find(role => role.urlPath === params.role);
-            break;
-        }
-    }
-    const { projectId } = searchParams || {};
+    if (!company || !role) notFound();
 
-    if (!company || !role) {
-        // Dev purposes, replace with an actual 404 page
-        return (<p>Todo: render 404 page For Role</p>)
-    }
-
-    return (<Role role={role} company={company} projectId={projectId}/>)
+    return (<Role role={role} company={company} />)
 }
 
 export default Page;

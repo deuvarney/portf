@@ -1,17 +1,18 @@
-
-
 import type { Metadata } from 'next'
-import Grid from '@mui/material/Unstable_Grid2'; // Grid version 2
 import Image from 'next/image';
-import HeaderTypography from '@/components/HeaderTypography';
+import Link from 'next/link';
 
-import styles from './styles.module.scss';
-import CustomSpeedDial from '@/components/SpeedDial';
+import Chips from '@/components/Chips';
+import { CardBody, CardContainer } from '@/components/ui/3d-card-efffect';
 import { BackgroundBeams } from '@/components/ui/background-beams';
 import { FlipWords } from '@/components/ui/flip-words';
 import { shuffleArray } from '@/utils/dataStrucUtils';
-import { CardBody, CardContainer } from '@/components/ui/3d-card-efffect';
-import { FadeInImage } from '@/components/FadeInImg';
+import { workHistoryData } from '@/utils/workHistory';
+import ui from '@/styles/ui.module.scss';
+import styles from './styles.module.scss';
+
+const stack = ['TypeScript', 'React', 'Electron', 'Next.js', 'Node.js', 'Python', 'Java'];
+const featuredIds = ['mda', 'mai', 'pendo'];
 
 const attributes = [
     "Innovative", "Analytical", "Methodical", "Versatile", "Efficient",
@@ -21,63 +22,86 @@ const attributes = [
     "Dedicated", "Focused", "Agile", "Disciplined", "Driven"
 ];
 
-let dotsCount = 1;
-function addTexToEveryNth(words: string[], name = "Deuvarney", count = 0) {
+// Puts the name back in the rotation after every few words, with one more dot each time
+function addTextToEveryNth(words: string[], name: string, count: number) {
     const result: string[] = [name];
+    let dots = 1;
 
-    for (let i = 0; i < words.length; i++) {
-        result.push(words[i]);
-
-        // Check if current position is a multiple of count (every nth item)
+    words.forEach((word, i) => {
+        result.push(word);
         if ((i + 1) % count === 0) {
-            const val = name + ".".repeat(dotsCount)
-            result.push(val);
-            dotsCount += 1;
+            result.push(name + '.'.repeat(dots));
+            dots += 1;
         }
-    }
+    });
 
     return result;
 }
 
+function getFeaturedWork() {
+    return featuredIds.flatMap((id) => {
+        for (const company of workHistoryData) {
+            for (const role of company.roles) {
+                const project = role.projects.find((item) => item.id === id);
+                if (project) {
+                    return [{ company, project, url: `/history/${company.urlPath}/role/${role.urlPath}#${id}` }];
+                }
+            }
+        }
+        return [];
+    });
+}
 
 export default function Home() {
-    const flippedwords = addTexToEveryNth(shuffleArray(attributes), 'Deuvarney', 5);
+    const current = workHistoryData[0];
+    const flipWords = addTextToEveryNth(shuffleArray([...attributes]), 'Deuvarney', 5);
 
     return (
-        <>
-            <BackgroundBeams />
-            <div className={styles.mainContent}>
-                <Grid container>
-                    <Grid xs={12} md={8}
-                        className={styles.introCont}
-                    >
-                        <HeaderTypography variant="h1" sizeLevel={2}>
-                            Hi There, I am <wbr /><FlipWords words={flippedwords} />
-                        </HeaderTypography>
-                        <p className={styles.aboutMe}>I am a results-driven developer with a focus on Building Tomorrow&apos;s Solutions, Today.</p>
-                    </Grid>
-                    <Grid xs={12} md={4}
-                        className={styles.avatarImgCont}
-                    >
-                        <CardContainer rotationStrength={10}>
-                            <CardBody>
-                                <FadeInImage
-                                    className={styles.avatarImg}
-                                    alt="Deuvarney's Avatar Profile Picture"
-                                    src="/avatarPic1.jpeg"
-                                    width={512}
-                                    height={512}
-                                />
-                            </CardBody>
-                        </CardContainer>
-
-                    </Grid>
-                </Grid>
-                <div className={styles.speedDialCont}>
-                    <CustomSpeedDial />
+        <main>
+            <section className={styles.hero}>
+                <BackgroundBeams />
+                <div className={styles.heroInner}>
+                    <div>
+                        <p className={ui.eyebrow}>{current.roles[0].name} · {current.name}</p>
+                        <h1 className={styles.name} aria-label="Hi there, I am Deuvarney">
+                            <span aria-hidden="true">Hi There, I am</span>
+                            <span className={styles.words} aria-hidden="true">
+                                <FlipWords words={flipWords} />
+                            </span>
+                        </h1>
+                        <p className={styles.intro}>
+                            I design and build scalable web and desktop applications, lead architecture across teams and mentor engineers.
+                        </p>
+                        <div className={ui.actions}>
+                            <Link href="/history" className={ui.buttonPrimary}>View my work</Link>
+                            <Link href="/contact" className={ui.button}>Get in touch</Link>
+                        </div>
+                        <Chips items={stack} />
+                    </div>
+                    <CardContainer rotationStrength={10} containerClassName={styles.avatarContainer}>
+                        <CardBody className={styles.avatarBody}>
+                            <Image className={styles.avatar} src="/avatarPic1.jpeg" alt="Illustrated portrait of Deuvarney" width={512} height={512} priority />
+                        </CardBody>
+                    </CardContainer>
                 </div>
-            </div>
-        </>
+            </section>
+
+            <section className={`${ui.page} ${styles.featured}`}>
+                <h2 className={ui.sectionTitle}>Featured work</h2>
+                <div className={ui.grid}>
+                    {getFeaturedWork().map(({ company, project, url }) => (
+                        <Link key={project.id} href={url} className={`${ui.cardLink} ${ui.reveal}`}>
+                            <div className={styles.tile}>
+                                <Image src={project.tileImg} alt="" fill sizes="(max-width: 700px) 100vw, 370px" className={project.logoTile ? ui.logo : undefined} />
+                            </div>
+                            <p className={ui.eyebrow}>{company.name}</p>
+                            <h3 className={ui.cardTitle}>{project.name}</h3>
+                            <p className={`${ui.body} ${styles.clamp}`}>{project.summary}</p>
+                        </Link>
+                    ))}
+                </div>
+            </section>
+        </main>
     );
 }
 

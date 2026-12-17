@@ -1,99 +1,83 @@
-import SchoolAwards from "@/components/Awards";
-import BreadCrumbs from "@/components/Breadcrumbs";
-import DescAndResponsibilites from "@/components/DescAndResponsibilities";
-import HeaderTypography from "@/components/HeaderTypography";
-import LargeBackgroundWithLogo from "@/components/LargeBackgroundWithLogo";
-import { ContainerWithBetterName, MainContentContainerWithBetterName } from "@/components/SectionContainer";
-import { workHistoryData } from "@/utils/workHistory";
-import { Typography } from "@mui/material";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Metadata } from "next/types";
+import { Typography } from "@mui/material";
 
+import Banner from "@/components/Banner";
+import BreadCrumbs from "@/components/Breadcrumbs";
+import Chips from "@/components/Chips";
+import RoleCard from "@/components/RoleCard";
+import { workHistoryData } from "@/utils/workHistory";
+import ui from "@/styles/ui.module.scss";
+import styles from "./styles.module.scss";
 
-
-function Company({params, searchParams}) {
-    console.log('params', params, searchParams)
+function Company({ params }) {
     const company = workHistoryData.find(comp => comp.urlPath === params.company);
+    if (!company) notFound();
 
-    if(company){
-        const {images, awards} = company;
+    const { images, awards } = company;
 
-        const items = company.roles.map(role => {
-            return {
-                url: `/history/${params.company}/role/${role.urlPath}`,
-                name: role.name,
-                date: role.dates,
-            }
-        })
-        const breadcrumbs = [
-            <Link 
-                // underline="hover"
-                key="1"
-                color="inherit"
-                href="/history"
-                // onClick={handleClick}
-            >
-              Experience
-            </Link>,
-            // <Link
-            //   underline="hover"
-            //   key="2"
-            //   color="inherit"
-            //   href="/material-ui/getting-started/installation/"
-            // //   onClick={handleClick}
-            // >
-            //   Core
-            // </Link>,
-            <Typography key="3" color="text.primary">
-              {company.name}
-            </Typography>,
-          ];
-        return (
-            <>
-                <BreadCrumbs breadcrumbs={breadcrumbs}/>
-                <LargeBackgroundWithLogo
-                    name={company.name} l
-                    location={company.location}
-                    role={company?.roles[0]?.name}
-                    duration={company.dates}
-                    largeLogo={images?.largeLogo}
-                    backgroundPositionFocus={images?.largePositionFocus}
-                    largeBackgroundImg={images?.largeBackground}
-                />
-                <MainContentContainerWithBetterName>
-                    <ContainerWithBetterName>
-                        <HeaderTypography variant="h2" sizeLevel={2} addBottomMargin={true}>About the Company</HeaderTypography>
-                        <p>{company.summary}</p>
-                    </ContainerWithBetterName>
-                    <DescAndResponsibilites 
-                        listHeader="Roles"
-                        listHeaderVariant="h2"
-                        listHeaderSizeLevel={2}
-                        resumeTasks={items}
-                    />
-                    {
-                        !!awards?.length && ( <SchoolAwards awards={awards}/> )
-                    }
-                </MainContentContainerWithBetterName>
-            </>
-        );
+    return (
+        <>
+            <BreadCrumbs breadcrumbs={[
+                <Link key="1" href="/history">Experience</Link>,
+                <Typography key="2" component="span">{company.name}</Typography>,
+            ]} />
+            <Banner
+                title={company.name}
+                image={images.largeBackground}
+                positionX={images.largePositionFocus}
+                logo={images.largeLogo}
+                details={[company.location, company.dates]}
+            />
+            <main className={ui.page}>
+                <section>
+                    <h2 className={ui.sectionTitle}>About the company</h2>
+                    <p className={ui.lead}>{company.summary}</p>
+                </section>
 
-    }
-    return (<p>Todo: render 404 page</p>)
+                <section className={ui.section}>
+                    <h2 className={ui.sectionTitle}>My roles</h2>
+                    <ol className={styles.timeline}>
+                        {company.roles.map(role => (
+                            <li key={role.urlPath} className={`${role.dates.includes('Current') ? styles.current : ''} ${ui.reveal}`}>
+                                <RoleCard companyPath={company.urlPath} role={role} />
+                            </li>
+                        ))}
+                    </ol>
+                </section>
+
+                {!!awards?.length && (
+                    <section className={ui.section}>
+                        <h2 className={ui.sectionTitle}>Awards</h2>
+                        <div className={ui.grid}>
+                            {awards.map(award => (
+                                <div key={award.name} className={ui.card}>
+                                    <h3 className={ui.cardTitle}>{award.name}</h3>
+                                    <p className={ui.body}>{award.summary}</p>
+                                    <Chips items={award.yearsAwarded} variant="year" />
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+                )}
+            </main>
+        </>
+    );
 }
 
 export default Company;
 
 export async function generateMetadata({ params }): Promise<Metadata> {
-const company = workHistoryData.find((comp) => comp.urlPath === params.company);
-  if (company) {
+    const company = workHistoryData.find((comp) => comp.urlPath === params.company);
+    if (company) {
+        return {
+            title: `${company.name} - Work History`,
+            description: company.summary,
+        };
+    }
     return {
-      title: `${company.name} - Work History`,
-      description: company.summary,
+        title: 'Work History Company',
+        description: 'Work history company information for Deuvarney\'s portfolio.',
     };
-  }
-  return {
-    title: 'Work History Company',
-    description: 'Work history company information for Deuvarney\'s portfolio.',
-  };
 }

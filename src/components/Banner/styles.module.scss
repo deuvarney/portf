@@ -1,0 +1,53 @@
+.banner {
+    height: clamp(220px, 36vh, 320px);
+    background-size: cover;
+    background-position-y: center;
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+
+    // keeps white text readable on any photo, in every theme
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(8, 9, 20, .15) 0%, rgba(8, 9, 20, .85) 100%);
+    }
+}
+
+.logoRow {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    max-width: 1120px;
+    margin: auto;
+    padding: 0 20px !important;
+}
+
+.logo {
+    width: clamp(110px, 18vw, 200px);
+    height: auto;
+}
+
+.content {
+    position: relative;
+    width: 100%;
+    max-width: 1120px;
+    margin: auto;
+    margin-bottom: 0;
+    padding: 0 20px 24px;
+    color: #fff;
+}
+
+.title {
+    font-family: var(--font-heading), sans-serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    line-height: 1.15;
+}
+
+.details {
+    margin-top: 8px !important;
+    opacity: .9;
+    white-space: pre-wrap;
+}

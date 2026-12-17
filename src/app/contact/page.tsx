@@ -1,56 +1,58 @@
-import EmailIcon from '@mui/icons-material/Email';
-import PhoneIcon from '@mui/icons-material/Phone';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import GitHubIcon from '@mui/icons-material/GitHub';
-import { Grid } from '@mui/material';
+import type { Metadata } from 'next';
+import { Email, GitHub, LinkedIn, Phone } from '@mui/icons-material';
 
+import ui from '@/styles/ui.module.scss';
+import CopyButton from './CopyButton';
 import styles from './styles.module.scss';
-import { Metadata } from 'next';
-import { ContactCard } from './ContactCard';
-import { StickyBanner } from '@/components/ui/sticky-banner';
-import Link from 'next/link';
 
-function ContactPage() {
+const email = 'deuvarneysanderson@gmail.com';
+// a stand-in number on purpose
+const phone = { display: '+1 (123) 456-7890', href: 'tel:11234567890' };
+
+const links = [
+    { name: 'LinkedIn', handle: 'in/deuvarney', description: 'My career history, and the easiest way to connect professionally.', url: 'https://www.linkedin.com/in/deuvarney', Icon: LinkedIn },
+    { name: 'GitHub', handle: '@deuvarney', description: 'The code behind my personal projects, including this site.', url: 'https://github.com/deuvarney', Icon: GitHub },
+];
+
+export default function ContactPage() {
     return (
-        <main>
-            <StickyBanner className="bg-gradient-to-b from-blue-500 to-blue-600">
-                <Link href="/contactBeta"><p>Click here to check out the upcoming/beta version of this page!</p></Link>
-            </StickyBanner>
-            <Grid container spacing={4} justifyContent={'center'} sx={{ marginTop: 6, marginBottom: 6 }}>
-                <ContactCard
-                    text="+1 (123) 456-7890"
-                    icon={<PhoneIcon sx={{ fontSize: 128 }} className={`${styles.phone} ${styles.contactCard}`} />}
-                    value="tel:11234567890"
-                    openText="Call"
-                    copyValue="+1 (123) 456-7890"
-                />
+        <main className={`${ui.page} ${styles.page}`}>
+            <h1 className={ui.pageTitle}>Let&apos;s talk</h1>
+            <p className={ui.lead}>Email is the best way to reach me.</p>
 
-                <ContactCard
-                    text="Email Deuvarneysanderson@gmail.com"
-                    icon={<EmailIcon sx={{ fontSize: 128 }} className={`${styles.email} ${styles.contactCard}`} />}
-                    value="mailto:deuvarneysanderson@gmail.com"
-                    openText="Email"
-                    copyValue="deuvarneysanderson@gmail.com"
-                />
+            <div className={`${ui.card} ${styles.emailCard}`}>
+                <p className={ui.eyebrow}>Email</p>
+                <a href={`mailto:${email}`} className={styles.email}>{email.split('@')[0]}<wbr />@{email.split('@')[1]}</a>
+                <div className={ui.actions}>
+                    <a href={`mailto:${email}`} className={ui.buttonPrimary}><Email /> Send email</a>
+                    <CopyButton value={email} label="email address" />
+                </div>
+            </div>
 
-                <ContactCard
-                    text="Deuvarney @ LinkedIn"
-                    icon={<LinkedInIcon sx={{ fontSize: 128 }} className={`${styles.linkedin} ${styles.contactCard}`} />}
-                    value="https://www.linkedin.com/in/deuvarney"
-                    openText="Open"
-                />
+            <div className={`${ui.card} ${styles.phoneCard}`}>
+                <p className={ui.eyebrow}>Phone</p>
+                <a href={phone.href} className={styles.email}>{phone.display}</a>
+                <div className={ui.actions}>
+                    <a href={phone.href} className={ui.button}><Phone /> Call</a>
+                    <CopyButton value={phone.display} label="phone number" />
+                </div>
+            </div>
 
-                <ContactCard
-                    text="Deuvarney @ GitHub"
-                    icon={<GitHubIcon sx={{ fontSize: 128 }} className={`${styles.github} ${styles.contactCard}`} />}
-                    value="https://github.com/deuvarney"
-                />
-            </Grid>
+            <ul className={styles.links}>
+                {links.map(({ name, handle, description, url, Icon }) => (
+                    <li key={name}>
+                        <a href={url} target="_blank" rel="noopener noreferrer" className={ui.cardLink}>
+                            <Icon />
+                            <h2 className={ui.cardTitle}>{name}</h2>
+                            <p className={ui.muted}>{handle}</p>
+                            <p className={`${ui.body} ${styles.linkDescription}`}>{description}</p>
+                        </a>
+                    </li>
+                ))}
+            </ul>
         </main>
     );
 }
-
-export default ContactPage;
 
 export const metadata: Metadata = {
     title: 'Contact Me',

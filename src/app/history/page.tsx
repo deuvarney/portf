@@ -1,108 +1,35 @@
 import type { Metadata } from 'next'
-
-import Grid from '@mui/material/Unstable_Grid2'; // Grid version 2
-import { ArrowForwardIos } from "@mui/icons-material";
-import React from 'react';
-
-import styles from './styles.module.scss';
-
-import {workHistoryData} from '../../utils/workHistory';
-import { Chip } from "@mui/material";
-import Image from "next/image";
+import Image from 'next/image';
 import Link from 'next/link';
 
-import HeaderTypography from '@/components/HeaderTypography';
-import { getProgramLangInfo, getToolInfo } from '@/utils/toolsUtil';
-import SectionContainer from '@/components/SectionContainer';
-import { FadeInImage } from '@/components/FadeInImg';
-import WorkHistoryItem from './WorkHistoryItem';
+import RoleCard from '@/components/RoleCard';
+import { workHistoryData } from '@/utils/workHistory';
+import ui from '@/styles/ui.module.scss';
+import styles from './styles.module.scss';
 
-function ToolItem({tool, flipped}) {
-
-    const {image, description} = getToolInfo(tool);
-
-    const imageItem = (
-    <Grid xs={12}>
-        <Image 
-            src={image || ''}
-            alt={`${tool} logo`}
-            width={200}
-            height={100}/>
-    </Grid>);
-    const descItem = (<Grid xs={12} display="flex" alignItems="center">
-        <div className={styles.toolDescriptionContainer}>
-            <HeaderTypography className={styles.toolName} variant="h5">{tool}</HeaderTypography>
-            <Image src="/32.svg"
-            width={32}
-            height={32}
-            alt={`${tool} thumbnail`}
-            />
-            <p>{description}</p>
-        </div>
-        {/* <Item>xs=4</Item> */}
-    </Grid>)
-    return ( flipped ? (
-        <>
-            {imageItem}
-            {descItem}
-        </>) : (
-         <>
-            {descItem}
-            {imageItem}
-        </> 
-        )   
-    );
-}
-
-function LanguageChip({language}: {language: string;}) {
-
-    // todo: move this logic to a util function
-    const {image, color, color2} = getProgramLangInfo(language);
-    const icon = image && (<Image 
-        src={image}
-        alt={`${language} Logo`}
-        width={16}
-        height={16}/>) || undefined;
-    return (<Chip className={styles.languageChip} icon={icon} label={language} style={{border: `2px solid ${color}`}}></Chip>);
-}
-
-
-export default async function WorkHistory(){
-
+export default function WorkHistory() {
     return (
-        <main className={styles.main}>
-            <HeaderTypography variant='h1' className={styles.mainHeading} centerText={true} sizeLevel={2}>Professional Experience</HeaderTypography>
-            {
-                workHistoryData.map((workCompany, idx) => (
-                    <SectionContainer key={idx} className={styles.sectionContainer}>
-                        <div className={styles.sectionTopHeader}>
-                            <Link
-                                href={`history/${workCompany.urlPath}`}
-                                className={styles.workHistoryLink}
-                            >
-                                <FadeInImage 
-                                    className={styles.companyLogo}
-                                    src={workCompany.logo}
-                                    alt={`${workCompany.name} Logo`}
-                                    width={120}
-                                    height={90}/>
-                                <HeaderTypography variant="h2" className={styles.companyName}>{workCompany.name}</HeaderTypography>
-                                <ArrowForwardIos/>
-                            </Link>
+        <main className={ui.page}>
+            <h1 className={`${ui.pageTitle} ${styles.heading}`}>Professional Experience</h1>
+            <ol className={`${styles.timeline} ${ui.section}`}>
+                {workHistoryData.map((company) => (
+                    <li key={company.id} className={styles.company}>
+                        <div className={styles.marker}>
+                            <Image src={company.logo} alt="" fill sizes="56px" />
                         </div>
-                        
-                        {workCompany.roles?.map(role => {
-                            const projects = role.projects.map(project => {
-                                return {
-                                    ...project,
-                                    url: `history/${workCompany.urlPath}/role/${role.urlPath}?projectId=${project.id}`,
-                                }
-                            })
-                            return (<WorkHistoryItem key={role.name} name={role.name} dates={role.dates} projects={projects} resumeTasks={role.resumeTasks}/>);
-                        })}
-                    </SectionContainer>
-                ))
-            }
+                        <Link href={`/history/${company.urlPath}`} className={styles.companyLink}>
+                            <h2 className={`${ui.sectionTitle} ${styles.companyTitle}`}>{company.name} <span aria-hidden>→</span></h2>
+                        </Link>
+                        <ol className={styles.roles}>
+                            {company.roles.map((role) => (
+                                <li key={role.urlPath} className={ui.reveal}>
+                                    <RoleCard companyPath={company.urlPath} role={role} />
+                                </li>
+                            ))}
+                        </ol>
+                    </li>
+                ))}
+            </ol>
         </main>
     );
 }

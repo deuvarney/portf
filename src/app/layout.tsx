@@ -1,17 +1,13 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Inter, Space_Grotesk } from 'next/font/google'
 import { cookies } from 'next/headers'
 import './globals.css'
 import AppHeaders from '@/components/AppHeaders'
 import { ThemeProvider } from '@/hooks/ThemeContext';
 import { Themes } from '@/constants/themes'
 
-// import '@fontsource/roboto/300.css';
-// import '@fontsource/roboto/400.css';
-// import '@fontsource/roboto/500.css';
-// import '@fontsource/roboto/700.css';
-
-const inter = Inter({ subsets: ['latin'] })
+const inter = Inter({ subsets: ['latin'], variable: '--font-body' })
+const heading = Space_Grotesk({ subsets: ['latin'], variable: '--font-heading' })
 
 export const metadata: Metadata = {
   title: 'Create Next App',
@@ -28,13 +24,13 @@ export default function RootLayout({
 
   return (
     <html lang="en">
-      <body className={`${inter.className}`}>
+      <body className={`${inter.className} ${inter.variable} ${heading.variable} app-theme-${theme}`}>
         <ThemeProvider serverTheme={theme}>
             <AppHeaders>
               {children}
             </AppHeaders>
         </ThemeProvider>
-        </body>
+      </body>
     </html>
   )
 }

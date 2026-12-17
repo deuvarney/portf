@@ -1,217 +1,100 @@
-'use client'
+import Image from 'next/image';
+import Link from 'next/link';
+import { Typography } from '@mui/material';
+import { OpenInNew } from '@mui/icons-material';
 
-import Grid from '@mui/material/Unstable_Grid2'; // Grid version 2
-
-import DescAndResponsibilites from "@/components/DescAndResponsibilities";
-import LargeBackgroundWithLogo from "@/components/LargeBackgroundWithLogo";
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-
-import { Accordion, AccordionDetails, AccordionSummary, Divider, Link, Typography } from "@mui/material";
-import HeaderTypography from '@/components/HeaderTypography';
-import SectionContainer, { ContainerWithBetterName, MainContentContainerWithBetterName, SectionTitleContainer } from '@/components/SectionContainer';
+import Banner from '@/components/Banner';
 import BreadCrumbs from '@/components/Breadcrumbs';
-
-// import Accordion from '@mui/material/Accordion';
-// import AccordionActions from '@mui/material/AccordionActions';
-// import AccordionSummary from '@mui/material/AccordionSummary';
-// import AccordionDetails from '@mui/material/AccordionDetails';
-
+import Chips from '@/components/Chips';
+import { WorkHistoryItem, WorkHistoryProject } from '@/types/types';
+import ui from '@/styles/ui.module.scss';
 import styles from './styles.module.scss';
-import { useCallback, useEffect, useMemo, useRef, } from 'react';
-import { scrollElementIntoView } from '@/utils/domUtils';
-import ResourceCard from '@/components/SharedCard';
-import ProjectInfo from './ProjectInfo';
 
+function List({ items }: { items: string[] }) {
+    return <ul className={ui.list}>{items.map((item) => <li key={item}>{item}</li>)}</ul>;
+}
 
-export default function Role({ company, role, projectId}) {
+// Each project reads as a short case study: overview, my work, results
+function CaseStudy({ project }: { project: WorkHistoryProject }) {
+    const { id, name, summary, tileImg, contributions = [], detailedContributions = [], outcomes = [], tools, languages, links = [], logoTile } = project;
+    const hasWork = contributions.length > 0 || detailedContributions.length > 0;
 
+    return (
+        <article id={id} className={`${ui.card} ${styles.caseStudy}`}>
+            <header className={styles.intro}>
+                <div>
+                    <h3 className={ui.cardTitle}>{name}</h3>
+                    <p className={ui.body}>{summary}</p>
+                    <Chips items={Array.from(new Set([...languages, ...tools]))} />
+                </div>
+                <div className={styles.media}>
+                    <Image src={tileImg} alt={`${name} preview`} fill sizes="(max-width: 800px) 100vw, 420px" className={logoTile ? ui.logo : undefined} />
+                </div>
+            </header>
 
-    const projectContainerRef = useRef<HTMLDivElement>(null);
+            {hasWork && (
+                <div className={styles.block}>
+                    <p className={ui.eyebrow}>My work</p>
+                    {!!contributions.length && <List items={contributions} />}
+                    {detailedContributions.map((item) => (
+                        <details key={item.title} className={styles.detail}>
+                            <summary>{item.title}</summary>
+                            <p className={ui.body}>{item.summary}</p>
+                        </details>
+                    ))}
+                </div>
+            )}
 
-    useEffect(() => {
-        if (!projectId || !company || !role) { return; }
-        projectContainerRef.current && scrollElementIntoView(projectContainerRef.current);
-    }, []); // eslint-disable-line react-hooks/exhaustive-deps
+            {!!outcomes.length && (
+                <div className={styles.block}>
+                    <p className={ui.eyebrow}>Results</p>
+                    <List items={outcomes} />
+                </div>
+            )}
 
-    const onAccordionOpenChange = useCallback((event: React.SyntheticEvent, isExpanded: boolean) => {
-        if (isExpanded) {
-            event.currentTarget && scrollElementIntoView(event.currentTarget);
-        }
-    }, []); // eslint-disable-line react-hooks/exhaustive-deps
+            {!!links.length && (
+                <div className={ui.actions}>
+                    {links.map((link) => (
+                        <a key={link.id} className={ui.button} href={link.link} target="_blank" rel="noopener noreferrer" title={link.summary}>
+                            {link.linkText || link.title} <OpenInNew />
+                        </a>
+                    ))}
+                </div>
+            )}
+        </article>
+    );
+}
 
-    const breadcrumbs = useMemo(() => {
-        return [
-            <Link
-                underline="hover"
-                key="1"
-                color="inherit"
-                href="/history"
-            >
-                Experience
-            </Link>,
-            <Link
-                underline="hover"
-                key="2"
-                color="inherit"
-                href={`/history/${company?.urlPath}`}
-            >
-                {company?.name}
-            </Link>,
-            <Typography key="3" color="text.primary">
-                {role?.urlPath?.toUpperCase()}
-            </Typography>,
-        ];
-    }, [company, role]);
-
-
+export default function Role({ company, role }: { company: WorkHistoryItem, role: WorkHistoryItem['roles'][number] }) {
     const { images } = company;
-    const { resumeTasks } = role;
 
     return (
         <>
-            <BreadCrumbs breadcrumbs={breadcrumbs} />
-            <LargeBackgroundWithLogo
-                name={role.name} l
-                location={company.location}
-                company={company.name}
-                duration={role.dates}
-                largeLogo={images?.largeLogo}
-                backgroundPositionFocus={images?.largePositionFocus}
-                largeBackgroundImg={images?.largeBackground}
+            <BreadCrumbs breadcrumbs={[
+                <Link key="1" href="/history">Experience</Link>,
+                <Link key="2" href={`/history/${company.urlPath}`}>{company.name}</Link>,
+                <Typography key="3" component="span">{role.name}</Typography>,
+            ]} />
+            <Banner
+                title={role.name}
+                image={images.largeBackground}
+                positionX={images.largePositionFocus}
+                logo={images.largeLogo}
+                details={[company.name, company.location, role.dates]}
             />
-            <MainContentContainerWithBetterName>
-                <SectionContainer>
-                    <DescAndResponsibilites
-                        resumeTasks={resumeTasks}
-                    />
-                </SectionContainer>
+            <main className={ui.page}>
+                <h2 className={ui.sectionTitle}>Responsibilities</h2>
+                <div className={ui.card}>
+                    <List items={role.resumeTasks} />
+                </div>
 
-                <SectionContainer ref={projectContainerRef}> {/* TODO: Look into using a component for handling ids */}
-                    <SectionTitleContainer>
-                        <HeaderTypography variant="h3" addBottomMargin={true}>Projects</HeaderTypography>
-                    </SectionTitleContainer>
-
-                    {
-                        role.projects.map(project => (
-                            <Accordion key={project.name} // update this
-                                defaultExpanded={projectId === project.id}
-                                onChange={onAccordionOpenChange}
-                            // expanded={true} //dev
-                            >
-                                <AccordionSummary
-                                    style={{ alignItems: 'center' }}
-                                    expandIcon={<ExpandMoreIcon />}
-                                //   aria-controls="panel1bh-content"
-                                //   id="panel1bh-header"
-                                >
-                                    <Typography sx={{ width: '100%', flexShrink: 0 }}>
-                                        {project.name}
-                                    </Typography>
-
-                                </AccordionSummary>
-                                <AccordionDetails>
-                                    <>
-                                        <Divider className={styles.roleDetailsDivider} />
-                                        {
-                                            !!project.summary && (
-                                               <ProjectInfo name={project.name} summary={project.summary} tileImgSrc={project.tileImg} />
-                                            )
-                                        }
-                                        <Grid container spacing={2}>
-                                            {
-                                                !!project.contributions?.length && (
-                                                    <Grid xs={12} md={12} lg={6}>
-                                                        <DescAndResponsibilites
-                                                            listHeader={'Contributions'}
-                                                            resumeTasks={project.contributions}
-                                                        />
-                                                    </Grid>
-                                                )
-                                            }
-                                            {
-                                                !!project.detailedContributions?.length && (
-                                                    <Grid xs={12} md={12} lg={6}>
-                                                        <DescAndResponsibilites
-                                                            listHeader={'Contributions'}
-                                                        >
-                                                            <>
-                                                                {
-                                                                    project.detailedContributions.map((contribution, index) => (
-                                                                        <Accordion key={index}>
-                                                                            <AccordionSummary expandIcon={<ExpandMoreIcon />}>
-                                                                                <Typography component="span">{contribution.title}</Typography>
-                                                                            </AccordionSummary>
-                                                                            <AccordionDetails>
-                                                                                <Typography component={'p'}>{contribution.summary}</Typography>
-                                                                            </AccordionDetails>
-                                                                        </Accordion>
-                                                                    ))
-                                                                }
-                                                            </>
-                                                        </DescAndResponsibilites>
-                                                    </Grid>
-                                                )
-                                            }
-                                            {
-                                                !!project.tools?.length && (
-                                                    <Grid xs={12} md={6} lg={3}>
-                                                        <DescAndResponsibilites
-                                                            listHeader={'Tools'}
-                                                            resumeTasks={project.tools}
-                                                        />
-                                                    </Grid>
-                                                )
-                                            }
-
-                                            {
-                                                !!project.languages?.length && (
-                                                    <Grid xs={12} md={6} lg={3}>
-                                                        <DescAndResponsibilites
-                                                            listHeader={'Languages'}
-                                                            resumeTasks={project.languages}
-                                                        />
-                                                    </Grid>
-
-                                                )
-                                            }
-                                        </Grid>
-
-                                        {
-                                            !!project.links?.length && (
-                                                <ContainerWithBetterName>
-                                                    <HeaderTypography
-                                                        variant="h3"
-                                                        addBottomMargin={true}
-                                                        className={styles.projectName}>Resources</HeaderTypography>
-                                                    <Grid container spacing={2}>
-                                                        {
-                                                            project.links.map(projectLink => (
-                                                                <Grid key={projectLink.id} xs={12} md={6} lg={4}>
-                                                                    <ResourceCard
-                                                                        key={projectLink.id}
-                                                                        name={projectLink.title}
-                                                                        summary={projectLink.summary}
-                                                                        projectTileImg={projectLink.img || '/backgrounds/newspaper-background-torn-paper.webp'}
-                                                                        url={projectLink.link}
-                                                                        linkText={projectLink.linkText}
-                                                                    />
-                                                                </Grid>
-                                                            ))
-                                                        }
-                                                    </Grid>
-                                                </ContainerWithBetterName>
-                                            )
-                                        }
-
-
-                                    </>
-
-                                </AccordionDetails>
-                            </Accordion>
-                        ))
-                    }
-                </SectionContainer>
-            </MainContentContainerWithBetterName>
+                <section className={ui.section}>
+                    <h2 className={ui.sectionTitle}>Projects</h2>
+                    <div className={styles.projects}>
+                        {role.projects.map((project) => <CaseStudy key={project.id} project={project} />)}
+                    </div>
+                </section>
+            </main>
         </>
-    )
+    );
 }

@@ -1,95 +1,82 @@
-@import "../../styles/AppBase";
-
-.mainHeading {
-    margin: 16px 32px;
-}
-
-.mainContainer {
-    max-width: 1024px;
-    margin: auto;
-}
-
-.projectContentContainer {
-    background-color: $section-background-color-dark2 !important; // TODO: Temporary workaround. Remove this
-    margin-top: 12px;
-
-    @include appThemeLightWrapper(&){
-        background-color: $section-background-color-light2 !important; // TODO: Temporary workaround. Remove this
-    }
-
-}
-
-.projectSection1Container {
-    display: flex;
-
-    @media screen and (max-width: $tablet-breakpoint) {
-        flex-direction: column;
-    }
-}
-
-.projectShortDescription {
-    margin-left: 12px;
-    margin-top: 12px;
-    margin-bottom: 12px;
-}
-
-.projectSection2Container {
+.card {
+    padding: 0 !important;
+    // clip, not hidden: hidden would stop the featured artwork from sticking
+    overflow: clip;
     display: flex;
     flex-direction: column;
+    align-self: start;
 }
 
-.projectLogo,
-.projectSection {
-    flex-basis: 50%;;
+.media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+
+    img { object-fit: cover; }
 }
 
-.projectLogo {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+.content {
+    padding: 20px 24px 24px !important;
 }
 
-.projectSection {
-    flex-basis: 50%;
+.featured {
+    grid-column: 1 / -1;
 
-    @media screen and (max-width: $tablet-breakpoint) {
-        // flex-basis: 100%;
+    @media (min-width: 800px) {
+        display: grid;
+        grid-template-columns: 1.3fr 1fr;
+
+        // the artwork keeps its shape and follows along while long details are read
+        .media { align-self: start; position: sticky; top: 80px; }
     }
 }
 
-.projectButtonsContainer {
+.details {
+    margin-top: 16px !important;
+    font-size: .92rem;
+}
+
+.toggle {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: right;
-    gap: 16px;
-    padding-top: 8px;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 14px !important;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color .25s, color .25s, border-radius .25s;
 
+    &:hover { border-color: var(--accent); }
 
-    @media screen and (max-width: $tablet-breakpoint) {
-        padding-top: 12px;
+    svg { transition: rotate .3s; }
+
+    &[aria-expanded='true'] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--on-accent);
+        border-radius: 10px 10px 0 0;
+
+        svg { rotate: 180deg; }
     }
-
-     @media screen and (max-width: $mobile-breakpoint) {
-        flex-direction: column;
-    }
-
 }
 
-.projectButton {
-    border-radius: 0;
-     @media screen and (max-width: $mobile-breakpoint) {
-        width: 100%;
-    }
+// the open section is framed and tinted, and so is the card holding it
+.panel {
+    padding: 4px 14px 16px !important;
+    border: 1px solid var(--accent);
+    border-top: 0;
+    border-radius: 0 0 10px 10px;
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
+
+    p { margin-top: 12px !important; }
+    h3 { font-size: .95rem; margin: 20px 0 8px !important; }
 }
 
-.fullSummary {
-    margin: 16px 0
-}
-
-.roleDetailsGrid {
-    flex-wrap: nowrap;
-    
-    @media screen and (max-width: $tablet-breakpoint) {
-        flex-wrap: wrap;
-    }
+.card:has(.toggle[aria-expanded='true']) {
+    border-color: var(--accent);
 }

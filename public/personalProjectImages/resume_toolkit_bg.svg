@@ -1,0 +1,100 @@
+<svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="75%">
+      <stop offset="0%" stop-color="#17244a"/>
+      <stop offset="100%" stop-color="#080b18"/>
+    </radialGradient>
+    <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6cc8ff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#6cc8ff" stop-opacity="0.45"/>
+    </linearGradient>
+    <clipPath id="page">
+      <rect x="120" y="120" width="340" height="560" rx="10"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#bg)"/>
+
+  <!-- Resume page, being written line by line -->
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 0; 0 -12; 0 0" dur="6s" repeatCount="indefinite"/>
+    <rect x="120" y="120" width="340" height="560" rx="10" fill="#f5f7fb"/>
+    <rect x="152" y="156" width="180" height="22" rx="4" fill="#1b2748"/>
+    <rect x="152" y="190" width="120" height="10" rx="4" fill="#8791ad"/>
+    <rect x="152" y="236" width="90" height="12" rx="4" fill="#1458c9"/>
+    <g fill="#b7bed3">
+      <rect x="152" y="264" height="10" rx="4" width="270"><animate attributeName="width" values="0;270;270" keyTimes="0;0.2;1" dur="7s" repeatCount="indefinite"/></rect>
+      <rect x="152" y="286" height="10" rx="4" width="240"><animate attributeName="width" values="0;0;240;240" keyTimes="0;0.15;0.35;1" dur="7s" repeatCount="indefinite"/></rect>
+      <rect x="152" y="308" height="10" rx="4" width="260"><animate attributeName="width" values="0;0;260;260" keyTimes="0;0.3;0.5;1" dur="7s" repeatCount="indefinite"/></rect>
+    </g>
+    <rect x="152" y="354" width="110" height="12" rx="4" fill="#1458c9"/>
+    <g fill="#b7bed3">
+      <rect x="152" y="382" height="10" rx="4" width="255"><animate attributeName="width" values="0;0;255;255" keyTimes="0;0.4;0.6;1" dur="7s" repeatCount="indefinite"/></rect>
+      <rect x="152" y="404" height="10" rx="4" width="275"><animate attributeName="width" values="0;0;275;275" keyTimes="0;0.5;0.7;1" dur="7s" repeatCount="indefinite"/></rect>
+      <rect x="152" y="426" height="10" rx="4" width="210"><animate attributeName="width" values="0;0;210;210" keyTimes="0;0.6;0.8;1" dur="7s" repeatCount="indefinite"/></rect>
+    </g>
+    <rect x="152" y="472" width="70" height="12" rx="4" fill="#1458c9"/>
+    <g fill="#dbe3f5">
+      <rect x="152" y="500" width="78" height="26" rx="13"/>
+      <rect x="240" y="500" width="94" height="26" rx="13"/>
+      <rect x="344" y="500" width="66" height="26" rx="13"/>
+      <rect x="152" y="536" width="102" height="26" rx="13"/>
+      <rect x="264" y="536" width="72" height="26" rx="13"/>
+    </g>
+    <!-- checker pass over the page -->
+    <g clip-path="url(#page)">
+      <rect x="120" y="40" width="340" height="80" fill="url(#scan)">
+        <animate attributeName="y" values="40;680" dur="3.5s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+  </g>
+
+  <!-- Plugin pipeline -->
+  <g fill="none" stroke="#6cc8ff" stroke-width="3" stroke-dasharray="10 10" opacity="0.7">
+    <path d="M470 300 C540 300 550 200 630 200"/>
+    <path d="M470 400 L630 400"/>
+    <path d="M470 500 C540 500 550 600 630 600"/>
+    <animate attributeName="stroke-dashoffset" values="0;-40" dur="1.2s" repeatCount="indefinite"/>
+  </g>
+  <circle r="7" fill="#6cc8ff"><animateMotion path="M470 300 C540 300 550 200 630 200" dur="2.4s" repeatCount="indefinite"/></circle>
+  <circle r="7" fill="#bba6ff"><animateMotion path="M470 400 L630 400" dur="2s" repeatCount="indefinite"/></circle>
+  <circle r="7" fill="#5fe0c6"><animateMotion path="M470 500 C540 500 550 600 630 600" dur="2.8s" repeatCount="indefinite"/></circle>
+
+  <!-- Job listings being scored -->
+  <g fill="#141c36" stroke="#2f3d66" stroke-width="2">
+    <rect x="630" y="140" width="450" height="120" rx="12"/>
+    <rect x="630" y="340" width="450" height="120" rx="12"/>
+    <rect x="630" y="540" width="450" height="120" rx="12"/>
+  </g>
+  <g fill="#e8edf8">
+    <rect x="660" y="166" width="190" height="14" rx="5"/>
+    <rect x="660" y="366" width="230" height="14" rx="5"/>
+    <rect x="660" y="566" width="160" height="14" rx="5"/>
+  </g>
+  <g fill="#6d7898">
+    <rect x="660" y="190" width="130" height="9" rx="4"/>
+    <rect x="660" y="390" width="150" height="9" rx="4"/>
+    <rect x="660" y="590" width="120" height="9" rx="4"/>
+  </g>
+  <g fill="#27325a">
+    <rect x="660" y="222" width="300" height="12" rx="6"/>
+    <rect x="660" y="422" width="300" height="12" rx="6"/>
+    <rect x="660" y="622" width="300" height="12" rx="6"/>
+  </g>
+  <rect x="660" y="222" width="264" height="12" rx="6" fill="#5fe0c6"><animate attributeName="width" values="0;264;264" keyTimes="0;0.4;1" dur="5s" repeatCount="indefinite"/></rect>
+  <rect x="660" y="422" width="201" height="12" rx="6" fill="#6cc8ff"><animate attributeName="width" values="0;0;201;201" keyTimes="0;0.15;0.55;1" dur="5s" repeatCount="indefinite"/></rect>
+  <rect x="660" y="622" width="126" height="12" rx="6" fill="#bba6ff"><animate attributeName="width" values="0;0;126;126" keyTimes="0;0.3;0.7;1" dur="5s" repeatCount="indefinite"/></rect>
+
+  <!-- Verdicts -->
+  <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1012 198 l14 16 l28 -30" stroke="#5fe0c6" stroke-dasharray="64" stroke-dashoffset="0">
+      <animate attributeName="stroke-dashoffset" values="64;64;0;0" keyTimes="0;0.4;0.52;1" dur="5s" repeatCount="indefinite"/>
+    </path>
+    <path d="M1012 398 l14 16 l28 -30" stroke="#6cc8ff" stroke-dasharray="64" stroke-dashoffset="0">
+      <animate attributeName="stroke-dashoffset" values="64;64;0;0" keyTimes="0;0.55;0.67;1" dur="5s" repeatCount="indefinite"/>
+    </path>
+    <path d="M1018 586 l30 30 M1048 586 l-30 30" stroke="#8791ad" opacity="0.8">
+      <animate attributeName="opacity" values="0;0;0.8;0.8" keyTimes="0;0.7;0.8;1" dur="5s" repeatCount="indefinite"/>
+    </path>
+  </g>
+</svg>

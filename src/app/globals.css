@@ -82,7 +82,8 @@
 html,
 body {
   max-width: 100vw;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden stops sticky headers and scroll animations working */
+  overflow-x: clip;
 }
 /* 
 body {
@@ -113,4 +114,54 @@ a {
   --font-display: "Inter", "sans-serif";
   --color-primary-500: oklch(0.84 0.18 117.33);
   --spacing: 0.25rem;
+}
+
+
+/* Tailwind `dark:` follows the app theme, not the OS setting */
+@custom-variant dark (&:where(.app-theme-dark *, .app-theme-twilight *));
+
+/* Theme tokens: each theme is a time of day */
+body,
+body.app-theme-twilight {
+  --bg: #12131f;
+  --surface: #1b1d2e;
+  --surface-2: #262940;
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #f3f2f8;
+  --muted: #b0b2c8;
+  --accent: #6cc8ff;
+  --on-accent: #04131f;
+  --sky: linear-gradient(180deg, #14235a 0%, #273c8a 45%, #35589a 75%, #12131f 100%);
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body.app-theme-dark {
+  --bg: #0b0d12;
+  --surface: #141720;
+  --surface-2: #1f232e;
+  --sky: linear-gradient(180deg, #0a1433 0%, #111b3a 55%, #0b0d12 100%);
+}
+
+body.app-theme-light {
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-2: #e8edf6;
+  --border: rgba(20, 20, 40, 0.11);
+  --text: #17182a;
+  --muted: #555870;
+  --accent: #1458c9;
+  --on-accent: #ffffff;
+  --sky: linear-gradient(180deg, #b4dbfa 0%, #dceefc 50%, #f5f7fb 100%);
+}
+
+/* Night mode: images stay grayscale until hovered or their link is focused */
+body.app-theme-dark :is(img, [data-photo]) {
+  filter: grayscale(1);
+  transition: filter 0.3s ease-in;
+}
+
+body.app-theme-dark :is(img, [data-photo]):hover,
+body.app-theme-dark :is(a:hover, a:focus-visible, [data-photo]:hover) img {
+  filter: grayscale(0);
 }
