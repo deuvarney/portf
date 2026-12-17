@@ -20,7 +20,7 @@ function CaseStudy({ project }: { project: WorkHistoryProject }) {
     const hasWork = contributions.length > 0 || detailedContributions.length > 0;
 
     return (
-        <article id={id} className={`${ui.card} ${styles.caseStudy}`}>
+        <article id={id} className={`${ui.card} ${styles.caseStudy}`} data-reveal>
             <header className={styles.intro}>
                 <div>
                     <h3 className={ui.cardTitle}>{name}</h3>
@@ -83,13 +83,13 @@ export default function Role({ company, role }: { company: WorkHistoryItem, role
                 details={[company.name, company.location, role.dates]}
             />
             <main className={ui.page}>
-                <h2 className={ui.sectionTitle}>Responsibilities</h2>
-                <div className={ui.card}>
+                <h2 className={ui.sectionTitle} data-reveal>Responsibilities</h2>
+                <div className={ui.card} data-reveal>
                     <List items={role.resumeTasks} />
                 </div>
 
                 <section className={ui.section}>
-                    <h2 className={ui.sectionTitle}>Projects</h2>
+                    <h2 className={ui.sectionTitle} data-reveal>Projects</h2>
                     <div className={styles.projects}>
                         {role.projects.map((project) => <CaseStudy key={project.id} project={project} />)}
                     </div>

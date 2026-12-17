@@ -17,10 +17,10 @@ const links = [
 export default function ContactPage() {
     return (
         <main className={`${ui.page} ${styles.page}`}>
-            <h1 className={ui.pageTitle}>Let&apos;s talk</h1>
-            <p className={ui.lead}>Email is the best way to reach me.</p>
+            <h1 className={ui.pageTitle} data-enter="1">Let&apos;s talk</h1>
+            <p className={ui.lead} data-enter="2">Email is the best way to reach me.</p>
 
-            <div className={`${ui.card} ${styles.emailCard}`}>
+            <div className={`${ui.card} ${styles.emailCard}`} data-reveal>
                 <p className={ui.eyebrow}>Email</p>
                 <a href={`mailto:${email}`} className={styles.email}>{email.split('@')[0]}<wbr />@{email.split('@')[1]}</a>
                 <div className={ui.actions}>
@@ -29,18 +29,18 @@ export default function ContactPage() {
                 </div>
             </div>
 
-            <div className={`${ui.card} ${styles.phoneCard}`}>
+            <div className={`${ui.card} ${styles.phoneCard}`} data-reveal>
                 <p className={ui.eyebrow}>Phone</p>
                 <a href={phone.href} className={styles.email}>{phone.display}</a>
                 <div className={ui.actions}>
-                    <a href={phone.href} className={ui.button}><Phone /> Call</a>
+                    <a href={phone.href} className={ui.buttonPrimary}><Phone /> Call</a>
                     <CopyButton value={phone.display} label="phone number" />
                 </div>
             </div>
 
             <ul className={styles.links}>
                 {links.map(({ name, handle, description, url, Icon }) => (
-                    <li key={name}>
+                    <li key={name} data-reveal>
                         <a href={url} target="_blank" rel="noopener noreferrer" className={ui.cardLink}>
                             <Icon />
                             <h2 className={ui.cardTitle}>{name}</h2>

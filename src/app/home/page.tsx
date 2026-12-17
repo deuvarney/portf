@@ -62,35 +62,37 @@ export default function Home() {
                 <BackgroundBeams />
                 <div className={styles.heroInner}>
                     <div>
-                        <p className={ui.eyebrow}>{current.roles[0].name} · {current.name}</p>
-                        <h1 className={styles.name} aria-label="Hi there, I am Deuvarney">
+                        <p className={ui.eyebrow} data-enter="1">{current.roles[0].name} · {current.name}</p>
+                        <h1 className={styles.name} data-enter="2" aria-label="Hi there, I am Deuvarney">
                             <span aria-hidden="true">Hi There, I am</span>
                             <span className={styles.words} aria-hidden="true">
                                 <FlipWords words={flipWords} />
                             </span>
                         </h1>
-                        <p className={styles.intro}>
+                        <p className={styles.intro} data-enter="3">
                             I design and build scalable web and desktop applications, lead architecture across teams and mentor engineers.
                         </p>
-                        <div className={ui.actions}>
+                        <div className={ui.actions} data-enter="4">
                             <Link href="/history" className={ui.buttonPrimary}>View my work</Link>
                             <Link href="/contact" className={ui.button}>Get in touch</Link>
                         </div>
-                        <Chips items={stack} />
+                        <div data-enter="5">
+                            <Chips items={stack} />
+                        </div>
                     </div>
                     <CardContainer rotationStrength={10} containerClassName={styles.avatarContainer}>
                         <CardBody className={styles.avatarBody}>
-                            <Image className={styles.avatar} src="/avatarPic1.jpeg" alt="Illustrated portrait of Deuvarney" width={512} height={512} priority />
+                            <Image data-enter="3" className={styles.avatar} src="/avatarPic1.jpeg" alt="Illustrated portrait of Deuvarney" width={512} height={512} priority />
                         </CardBody>
                     </CardContainer>
                 </div>
             </section>
 
             <section className={`${ui.page} ${styles.featured}`}>
-                <h2 className={ui.sectionTitle}>Featured work</h2>
+                <h2 className={ui.sectionTitle} data-reveal>Featured work</h2>
                 <div className={ui.grid}>
                     {getFeaturedWork().map(({ company, project, url }) => (
-                        <Link key={project.id} href={url} className={`${ui.cardLink} ${ui.reveal}`}>
+                        <Link key={project.id} href={url} className={ui.cardLink} data-reveal>
                             <div className={styles.tile}>
                                 <Image src={project.tileImg} alt="" fill sizes="(max-width: 700px) 100vw, 370px" className={project.logoTile ? ui.logo : undefined} />
                             </div>

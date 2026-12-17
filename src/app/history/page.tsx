@@ -10,19 +10,19 @@ import styles from './styles.module.scss';
 export default function WorkHistory() {
     return (
         <main className={ui.page}>
-            <h1 className={`${ui.pageTitle} ${styles.heading}`}>Professional Experience</h1>
+            <h1 className={`${ui.pageTitle} ${styles.heading}`} data-enter="1">Professional Experience</h1>
             <ol className={`${styles.timeline} ${ui.section}`}>
                 {workHistoryData.map((company) => (
                     <li key={company.id} className={styles.company}>
-                        <div className={styles.marker}>
+                        <div className={styles.marker} data-reveal>
                             <Image src={company.logo} alt="" fill sizes="56px" />
                         </div>
-                        <Link href={`/history/${company.urlPath}`} className={styles.companyLink}>
+                        <Link href={`/history/${company.urlPath}`} className={styles.companyLink} data-reveal>
                             <h2 className={`${ui.sectionTitle} ${styles.companyTitle}`}>{company.name} <span aria-hidden>→</span></h2>
                         </Link>
                         <ol className={styles.roles}>
                             {company.roles.map((role) => (
-                                <li key={role.urlPath} className={ui.reveal}>
+                                <li key={role.urlPath} data-reveal>
                                     <RoleCard companyPath={company.urlPath} role={role} />
                                 </li>
                             ))}

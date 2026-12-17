@@ -31,16 +31,16 @@ function Company({ params }) {
                 details={[company.location, company.dates]}
             />
             <main className={ui.page}>
-                <section>
+                <section data-reveal>
                     <h2 className={ui.sectionTitle}>About the company</h2>
                     <p className={ui.lead}>{company.summary}</p>
                 </section>
 
                 <section className={ui.section}>
-                    <h2 className={ui.sectionTitle}>My roles</h2>
+                    <h2 className={ui.sectionTitle} data-reveal>My roles</h2>
                     <ol className={styles.timeline}>
                         {company.roles.map(role => (
-                            <li key={role.urlPath} className={`${role.dates.includes('Current') ? styles.current : ''} ${ui.reveal}`}>
+                            <li key={role.urlPath} className={role.dates.includes('Current') ? styles.current : undefined} data-reveal>
                                 <RoleCard companyPath={company.urlPath} role={role} />
                             </li>
                         ))}
@@ -49,10 +49,10 @@ function Company({ params }) {
 
                 {!!awards?.length && (
                     <section className={ui.section}>
-                        <h2 className={ui.sectionTitle}>Awards</h2>
+                        <h2 className={ui.sectionTitle} data-reveal>Awards</h2>
                         <div className={ui.grid}>
                             {awards.map(award => (
-                                <div key={award.name} className={ui.card}>
+                                <div key={award.name} className={ui.card} data-reveal>
                                     <h3 className={ui.cardTitle}>{award.name}</h3>
                                     <p className={ui.body}>{award.summary}</p>
                                     <Chips items={award.yearsAwarded} variant="year" />

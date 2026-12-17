@@ -21,6 +21,13 @@
     inset: -120px 0 0;
     background-size: cover;
     background-position-y: center;
+
+    // hidden until loaded, but only where scripts can reveal it
+    @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+        transition: opacity 1.2s ease;
+
+        &[data-loaded='false'] { opacity: 0; }
+    }
 }
 
 .logoRow {

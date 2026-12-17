@@ -17,10 +17,10 @@ function School({ duration, name, location, awards, groups, images, degree }: Sc
                 details={[degree, location, duration]}
             />
             <div className={ui.page}>
-                <h2 className={ui.sectionTitle}>Awards</h2>
+                <h2 className={ui.sectionTitle} data-reveal>Awards</h2>
                 <div className={ui.grid}>
                     {awards.map((award) => (
-                        <div key={award.name} className={`${ui.card} ${ui.reveal}`}>
+                        <div key={award.name} className={ui.card} data-reveal>
                             <h3 className={ui.cardTitle}>{award.name}</h3>
                             <p className={ui.body}>{award.summary}</p>
                             <Chips items={award.yearsAwarded} variant="year" />
@@ -29,10 +29,10 @@ function School({ duration, name, location, awards, groups, images, degree }: Sc
                 </div>
 
                 <section className={ui.section}>
-                    <h2 className={ui.sectionTitle}>Groups</h2>
+                    <h2 className={ui.sectionTitle} data-reveal>Groups</h2>
                     <div className={ui.grid}>
                         {groups.map((group) => (
-                            <div key={group.name} className={`${ui.card} ${ui.reveal}`}>
+                            <div key={group.name} className={ui.card} data-reveal>
                                 <p className={ui.eyebrow}>{group.dates.start} - {group.dates.end}</p>
                                 <h3 className={ui.cardTitle}>{group.name}</h3>
                                 <p>{group.position}</p>

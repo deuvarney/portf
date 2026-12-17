@@ -249,3 +249,34 @@ body.app-theme-dark :is(img, [data-photo]):hover,
 body.app-theme-dark :is(a:hover, a:focus-visible, [data-photo]:hover) img {
   filter: grayscale(0);
 }
+
+/* Scroll-in motion, driven by components/ScrollReveal */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal$='below'] { --reveal-offset: 40px; }
+  [data-reveal$='above'] { --reveal-offset: -40px; }
+  /* wait where the animation starts, so starting it can't push an item back off screen */
+  [data-reveal='above'], [data-reveal='below'] { opacity: 0; translate: 0 var(--reveal-offset); }
+  [data-reveal^='from-'] { animation: reveal 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+}
+
+/* Entrance on load: intro content in order, then the marked items already on screen */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-enter], [data-reveal='true'] {
+    --reveal-offset: 24px;
+    animation: reveal 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  }
+  [data-enter='2'] { animation-delay: 0.08s; }
+  [data-enter='3'] { animation-delay: 0.16s; }
+  [data-enter='4'] { animation-delay: 0.24s; }
+  [data-enter='5'] { animation-delay: 0.32s; }
+  [data-reveal='true'] { animation-delay: 0.2s; }
+  [data-reveal='true']:nth-child(2) { animation-delay: 0.28s; }
+  [data-reveal='true']:nth-child(3) { animation-delay: 0.36s; }
+  [data-reveal='true']:nth-child(n+4) { animation-delay: 0.44s; }
+  /* link targets only fade, so jumping to one lands in the right place */
+  [data-reveal='true'][id] { --reveal-offset: 0px; }
+}
+
+@keyframes reveal {
+  from { opacity: 0; translate: 0 var(--reveal-offset); }
+}

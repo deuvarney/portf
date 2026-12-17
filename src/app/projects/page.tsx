@@ -12,7 +12,7 @@ function ProjectCard({ project }: { project: PersonalProject }) {
 	const { name, description, fullSummary, tools, upcommingChanges = [], githubLink, externalLink, imageLink, featured } = project;
 
 	return (
-		<article className={`${ui.card} ${styles.card} ${featured ? styles.featured : ''} ${ui.reveal}`}>
+		<article className={`${ui.card} ${styles.card} ${featured ? styles.featured : ''}`} data-reveal>
 			<div className={styles.media}>
 				<Image src={imageLink} alt={`${name} preview`} fill unoptimized />
 			</div>
@@ -48,8 +48,8 @@ export default function Page() {
 
 	return (
 		<main className={ui.page}>
-			<h1 className={ui.pageTitle}>Personal Projects</h1>
-			<p className={ui.lead}>Things I build outside of work, from full-stack apps to arcade classics.</p>
+			<h1 className={ui.pageTitle} data-enter="1">Personal Projects</h1>
+			<p className={ui.lead} data-enter="2">Things I build outside of work, from full-stack apps to arcade classics.</p>
 			<div className={`${ui.grid} ${ui.section}`}>
 				{ordered.map((project) => <ProjectCard key={project.name} project={project} />)}
 			</div>
