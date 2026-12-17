@@ -1,0 +1,410 @@
+// The open panel's animated pictures. The styles outside the motion query are
+// the still frame shown to people who ask for reduced motion.
+
+.hero {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: 320px;
+    pointer-events: none;
+}
+
+// speech bubbles are positioned against this box
+.stage {
+    position: relative;
+    height: 100%;
+    max-width: 380px;
+    margin: auto;
+
+    svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+}
+
+.bubble {
+    position: absolute;
+    padding: 6px 14px;
+    border-radius: 16px 16px 16px 4px;
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--accent);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+    font-family: var(--font-heading), sans-serif;
+    font-size: clamp(.85rem, 3.6vw, 1.1rem);
+    font-weight: 700;
+    width: max-content;
+    max-width: 46%;
+    line-height: 1.25;
+    opacity: 0;
+    left: 2%;
+    top: 6%;
+
+    &:nth-of-type(even) {
+        left: auto;
+        right: 2%;
+        top: 30%;
+        border-radius: 16px 16px 4px 16px;
+    }
+}
+
+// without motion, one bubble of each pair stays up
+.bubble:nth-of-type(-n+2) { opacity: 1; }
+
+/* Email */
+
+.envelopeBack { fill: color-mix(in srgb, var(--accent) 55%, #000); }
+.pocket { fill: var(--accent); }
+.openFlap,
+.closedFlap {
+    fill: color-mix(in srgb, var(--accent) 72%, #fff);
+    stroke: color-mix(in srgb, var(--accent) 55%, #000);
+    stroke-width: 3;
+    stroke-linejoin: round;
+}
+.openFlap { transform-origin: 120px 102px; }
+.closedFlap { transform-origin: 120px 100px; transform: scaleY(0); }
+
+.letter {
+    transform: translateY(-58px);
+
+    rect { fill: #fff; stroke: #c9d3e6; stroke-width: 2; }
+    path { stroke: #8fa0c2; stroke-width: 5; stroke-linecap: round; }
+}
+
+.seal {
+    fill: #ff6b8a;
+    transform-origin: 120px 156px;
+    opacity: 0;
+}
+
+.flight { height: 100%; }
+
+// delivery updates, centred above the envelope; only seen while it is in motion
+.bubble.caption {
+    left: 0;
+    right: 0;
+    top: 4%;
+    margin: auto;
+    max-width: 92%;
+    text-align: center;
+    border-radius: 999px;
+    opacity: 0;
+}
+
+/* Phone */
+
+.phoneCase { fill: var(--surface); stroke: var(--accent); stroke-width: 6; }
+.speaker { stroke: var(--muted); stroke-width: 6; stroke-linecap: round; }
+.callCircle { fill: #2fbf71; }
+.callIcon { fill: #fff; }
+.handset { transform-origin: 120px 110px; }
+
+.waves path {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 6;
+    stroke-linecap: round;
+}
+
+/* LinkedIn */
+
+.avatar { fill: #e4eefc; stroke: var(--accent); stroke-width: 4; }
+.eyes { fill: #23202b; transform-box: fill-box; transform-origin: center; }
+.brows { fill: none; stroke: #23202b; stroke-width: 2; stroke-linecap: round; opacity: .7; }
+.glasses { fill: none; stroke: #23202b; stroke-width: 2.2; }
+.smile { fill: #fff; stroke: #7a2e2e; stroke-width: 2.5; stroke-linejoin: round; }
+.talk {
+    fill: #7a2e2e;
+    opacity: 0;
+
+    ellipse { transform-box: fill-box; transform-origin: center; }
+}
+
+.linkedin .bubble { top: 0; }
+.linkedin .bubble:nth-of-type(even) { top: 9%; }
+
+.link {
+    stroke: var(--accent);
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+}
+
+.spark { stroke: #ffc857; stroke-width: 6; stroke-linecap: round; fill: none; }
+
+/* GitHub */
+
+.trunk,
+.branch {
+    fill: none;
+    stroke-width: 7;
+    stroke-linecap: round;
+}
+.trunk { stroke: var(--muted); }
+.branch { stroke: var(--accent); stroke-dasharray: 1; }
+
+.commit {
+    fill: var(--surface);
+    stroke: var(--accent);
+    stroke-width: 5;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.merged {
+    transform-origin: 196px 160px;
+
+    circle { fill: #8957e5; }
+    path { fill: none; stroke: #fff; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    // the envelope's parts share one 9s loop
+    .openFlap { animation: open-flap 9s infinite; }
+    .closedFlap { animation: closed-flap 9s infinite; }
+    .letter { animation: letter 9s infinite; }
+    .seal { animation: seal 9s infinite; }
+    .flight { animation: flight 9s ease-in-out infinite; }
+    .envelope { animation: bob 3s ease-in-out infinite; }
+    .email .bubble { animation: on-the-way 9s infinite; }
+    .email .bubble:nth-of-type(2) { animation-name: meanwhile; }
+
+    .handset { animation: shake 2.4s infinite; }
+    .waves path { animation: wave 2.4s infinite; }
+    .waves path:nth-child(even) { animation-delay: .15s; }
+    .acting .handset { animation-duration: 1.2s; }
+
+    // the phone's four bubbles take turns
+    .phone .bubble { animation: speak 8s infinite; }
+    .phone .bubble:nth-of-type(2) { animation-delay: 2s; }
+    .phone .bubble:nth-of-type(3) { animation-delay: 4s; }
+    .phone .bubble:nth-of-type(4) { animation-delay: 6s; }
+
+    // two people: arrive, connect, one talks, the other answers, leave
+    .you { animation: come-right 7s infinite; }
+    .me { animation: come-left 7s infinite; }
+    .link { animation: draw-link 7s infinite; }
+    .spark { animation: spark 7s infinite; }
+    .eyes { animation: blink 3.5s infinite; }
+    .linkedin .bubble { animation: asks 7s infinite; }
+    .linkedin .bubble:nth-of-type(2) { animation-name: answers; }
+    .talk ellipse { animation: chatter .28s ease-in-out infinite alternate; }
+    .you .talk { animation: first-talks 7s infinite; }
+    .you .smile { animation: first-quiet 7s infinite; }
+    .me .talk { animation: second-talks 7s infinite; }
+    .me .smile { animation: second-quiet 7s infinite; }
+
+    .github .bubble { animation: hello 5s infinite; }
+    .github .bubble:nth-of-type(2) { animation-name: connected; }
+    .branch { animation: draw-branch 5s infinite; }
+    .commit { animation: commit 5s backwards infinite; }
+    .commit:nth-of-type(3) { animation-name: commit-third; }
+    .commit:nth-of-type(4) { animation-name: commit-fourth; }
+    .merged { animation: merged 5s infinite; }
+}
+
+@keyframes bob {
+    50% { translate: 0 -8px; }
+}
+
+// wind up, leave by the right edge, come back in from the left.
+// cqw is the width of the panel, so it clears the edge at any size
+@keyframes flight {
+    0%, 66% { translate: 0 0; rotate: 0deg; opacity: 1; }
+    69% { translate: -18px 6px; rotate: 6deg; }
+    78% { translate: calc(50cqw + 200px) -50px; rotate: -12deg; opacity: 1; }
+    78.5% { translate: calc(50cqw + 200px) -50px; opacity: 0; }
+    79% { translate: calc(-50cqw - 200px) 30px; rotate: -8deg; opacity: 0; }
+    80% { translate: calc(-50cqw - 200px) 30px; opacity: 1; }
+    93% { translate: 10px 0; rotate: 3deg; }
+    97%, 100% { translate: 0 0; rotate: 0deg; }
+}
+
+// open the flap, post the letter, close it up, seal it
+@keyframes open-flap {
+    0%, 8% { transform: scaleY(0); }
+    14%, 44% { transform: scaleY(1); }
+    50%, 100% { transform: scaleY(0); }
+}
+
+@keyframes closed-flap {
+    0%, 4% { transform: scaleY(1); }
+    8%, 50% { transform: scaleY(0); }
+    56%, 100% { transform: scaleY(1); }
+}
+
+// the letter and seal are reset while the envelope is out of sight
+@keyframes letter {
+    0%, 11% { transform: translateY(-100px); opacity: 0; }
+    17%, 22% { transform: translateY(-92px); opacity: 1; }
+    40%, 78% { transform: translateY(0); opacity: 1; }
+    78.5%, 100% { transform: translateY(0); opacity: 0; }
+}
+
+@keyframes seal {
+    0%, 57% { opacity: 0; transform: scale(0); }
+    61% { opacity: 1; transform: scale(1.35); }
+    64%, 78% { opacity: 1; transform: scale(1); }
+    78.5%, 100% { opacity: 0; transform: scale(0); }
+}
+
+@keyframes on-the-way {
+    0%, 55% { opacity: 0; scale: .4; }
+    59% { opacity: 1; scale: 1.12; }
+    62%, 76% { opacity: 1; scale: 1; }
+    79%, 100% { opacity: 0; scale: .9; }
+}
+
+@keyframes meanwhile {
+    0%, 79% { opacity: 0; scale: .4; }
+    82% { opacity: 1; scale: 1.12; }
+    84%, 97% { opacity: 1; scale: 1; }
+    100% { opacity: 0; scale: .9; }
+}
+
+// two short rings, then quiet
+@keyframes shake {
+    0%, 22%, 30%, 52%, 100% { rotate: 0deg; }
+    3%, 11%, 19%, 33%, 41%, 49% { rotate: -5deg; }
+    7%, 15%, 37%, 45% { rotate: 5deg; }
+}
+
+@keyframes wave {
+    0%, 55%, 100% { opacity: 0; }
+    8%, 40% { opacity: 1; }
+}
+
+@keyframes speak {
+    0% { opacity: 0; scale: .4; }
+    4% { opacity: 1; scale: 1.12; }
+    7%, 22% { opacity: 1; scale: 1; }
+    25%, 100% { opacity: 0; scale: .9; }
+}
+
+@keyframes come-right {
+    0% { translate: -44px 0; opacity: 0; }
+    12%, 90% { translate: 0 0; opacity: 1; }
+    97%, 100% { translate: -44px 0; opacity: 0; }
+}
+
+@keyframes come-left {
+    0% { translate: 44px 0; opacity: 0; }
+    12%, 90% { translate: 0 0; opacity: 1; }
+    97%, 100% { translate: 44px 0; opacity: 0; }
+}
+
+@keyframes draw-link {
+    0%, 12% { stroke-dashoffset: 1; opacity: 0; }
+    13% { opacity: 1; }
+    19%, 90% { stroke-dashoffset: 0; opacity: 1; }
+    94%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes spark {
+    0%, 18%, 30%, 100% { opacity: 0; }
+    21%, 26% { opacity: 1; }
+}
+
+@keyframes asks {
+    0%, 22% { opacity: 0; scale: .4; }
+    26% { opacity: 1; scale: 1.12; }
+    29%, 50% { opacity: 1; scale: 1; }
+    54%, 100% { opacity: 0; scale: .9; }
+}
+
+@keyframes answers {
+    0%, 52% { opacity: 0; scale: .4; }
+    56% { opacity: 1; scale: 1.12; }
+    59%, 86% { opacity: 1; scale: 1; }
+    90%, 100% { opacity: 0; scale: .9; }
+}
+
+// mouths: talking while their own bubble is up, smiling otherwise
+@keyframes first-talks {
+    0%, 25%, 46%, 100% { opacity: 0; }
+    26%, 45% { opacity: 1; }
+}
+
+@keyframes first-quiet {
+    0%, 25%, 46%, 100% { opacity: 1; }
+    26%, 45% { opacity: 0; }
+}
+
+@keyframes second-talks {
+    0%, 55%, 79%, 100% { opacity: 0; }
+    56%, 78% { opacity: 1; }
+}
+
+@keyframes second-quiet {
+    0%, 55%, 79%, 100% { opacity: 1; }
+    56%, 78% { opacity: 0; }
+}
+
+@keyframes chatter {
+    from { scale: 1 .25; }
+}
+
+@keyframes blink {
+    0%, 92%, 100% { scale: 1; }
+    96% { scale: 1 .1; }
+}
+
+@keyframes hello {
+    0%, 8% { opacity: 0; scale: .4; }
+    14% { opacity: 1; scale: 1.12; }
+    18%, 42% { opacity: 1; scale: 1; }
+    48%, 100% { opacity: 0; scale: .9; }
+}
+
+@keyframes connected {
+    0%, 46% { opacity: 0; scale: .4; }
+    52% { opacity: 1; scale: 1.12; }
+    56%, 86% { opacity: 1; scale: 1; }
+    92%, 100% { opacity: 0; scale: .9; }
+}
+
+@keyframes draw-branch {
+    0%, 14% { stroke-dashoffset: 1; opacity: 0; }
+    15% { opacity: 1; }
+    64%, 90% { stroke-dashoffset: 0; opacity: 1; }
+    100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes commit {
+    0% { scale: 0; }
+    10%, 92% { scale: 1; }
+    100% { scale: 0; }
+}
+
+@keyframes commit-third {
+    0%, 32% { scale: 0; }
+    38% { scale: 1.4; }
+    42%, 92% { scale: 1; }
+    100% { scale: 0; }
+}
+
+@keyframes commit-fourth {
+    0%, 42% { scale: 0; }
+    48% { scale: 1.4; }
+    52%, 92% { scale: 1; }
+    100% { scale: 0; }
+}
+
+@keyframes merged {
+    0%, 64% { scale: 0; }
+    72% { scale: 1.35; }
+    78%, 92% { scale: 1; }
+    100% { scale: 0; }
+}
+
+// short phones have little room, so smaller bubbles and larger people
+@media (max-width: 700px) and (max-height: 640px) {
+    .bubble {
+        padding: 3px 9px;
+        font-size: .75rem;
+    }
+
+    .linkedin svg { scale: 1.45; }
+}

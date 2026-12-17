@@ -1,0 +1,173 @@
+# Test cases to implement (#24)
+
+The repo has no automated tests yet. These cases describe how the site behaves after the UI refresh, so they can be turned into tests when that work starts.
+
+**Status:** ✓ checked by hand or script in Chrome · ○ not checked yet · ✗ fails today
+
+## Suggested setup
+
+- **Unit:** Vitest or Jest for the data and helpers.
+- **End to end:** Playwright against `yarn build && yarn start`, not the dev server. Add WebKit and Firefox projects, plus phone viewports.
+- **Widths:** 1440 or 1200 (desktop), 390 and 320 (phone). The mobile menu replaces the nav at 800px and below.
+- **Theme:** set the `theme` cookie (`light`, `twilight`, `dark`) before loading.
+- **Stable runs:** use `reducedMotion: 'reduce'` except in motion tests. The home page's rotating words and background beams and the project artwork never stop, so don't screenshot-compare them.
+- **Waiting:** wait for states (attributes, computed styles, URL), not fixed delays. Running many browsers at once made timing samples unreliable.
+- **Every test** fails on a page error, a console error or a hydration warning (ignore the expected 404 message on not-found pages).
+
+## A. Data and helpers (unit)
+
+| ID | Case | Expected | Status |
+| --- | --- | --- | --- |
+| A1 | Company `urlPath` and `id` values | All present and unique | ○ |
+| A2 | Role `urlPath` within each company | Present and unique | ○ |
+| A3 | `findCompany` / `findRole` | Return the match; `undefined` for unknown values | ○ |
+| A4 | `isCurrentRole` | True only when `dates` includes "Current" | ○ |
+| A5 | `skillsOf` | Languages and tools of all projects, no repeats, first-seen order | ○ |
+| A6 | Featured project ids on the home page (`mda`, `mai`, `pendo`) | Each resolves to a project; a missing id would silently drop a card | ○ |
+| A7 | Every image path in the data | File exists under `public/` | ✓ (by crawling) |
+| A8 | `morphKey` values | Valid CSS identifiers, unique on each rendered page | ✓ (uniqueness) |
+
+## B. Routes and content
+
+| ID | Case | Expected | Status |
+| --- | --- | --- | --- |
+| B1 | Crawl every internal link from the top pages | 18 pages, all 200 | ✓ |
+| B2 | `GET /` | 307 to `/home` | ✓ |
+| B3 | `/nope`, `/history/nope`, `/history/aol/role/nope` | 404 with the styled page and both buttons | ✓ |
+| B4 | Page titles | "Home", "Work History", "`<Company>` - Work History", "`<Company>` - `<Role>` Role", "Education", "Personal Projects", "Contact Me" | ✓ |
+| B5 | Company page order | "About the company", "My roles", then "Awards" if any | ✓ |
+| B6 | Current role | Exactly one "Current role" badge, on MicroStrategy's Principal role | ✓ |
+| B7 | Lessard Design dates | "May 2012 - February 2013" | ✓ |
+| B8 | Lessard Design banner | Long and square logos (change if #27 removes the long one) | ✓ |
+| B9 | Role page "Results" block | Shown only when a project has `outcomes` | ○ |
+| B10 | External links | New tab with `rel="noopener noreferrer"` | ✓ |
+| B11 | Home name in the rotating words | Dot count is the same on repeated requests (regression, #5) | ✓ |
+
+## C. Header and navigation
+
+| ID | Case | Expected | Status |
+| --- | --- | --- | --- |
+| C1 | Current section | Its nav link has `aria-current="page"`, including on company and role pages | ✓ |
+| C2 | Scroll a long page | Header stays at the top (regression: `overflow-x: hidden` broke this) | ✓ |
+| C3 | Theme button | Cycles Twilight → Dark → Light → Twilight | ✓ |
+| C4 | Reload after choosing a theme | Same theme, rendered by the server with no flash | ✓ (theme kept) / ○ (flash) |
+| C5 | First visit, no cookie | Twilight | ✓ |
+| C6 | Name on the home page with the OS in light mode | Visible in every theme (regression, #6) | ○ |
+
+## D. Mobile menu (≤800px)
+
+| ID | Case | Expected | Status |
+| --- | --- | --- | --- |
+| D1 | Open | Full-width sheet under the header, five items with icons, current page highlighted | ✓ |
+| D2 | Button while open | Shows a close icon, `aria-expanded="true"` | ✓ |
+| D3 | Close with the button, Escape, or a tap outside | Menu closes; focus returns to the button | ✓ |
+| D4 | Close after scrolling down | Scroll position unchanged (regression: it jumped to the top) | ✓ |
+| D5 | Wheel and touch scroll while open | Page does not move | ✓ |
+| D6 | Header while open on a scrolled page | Still visible (regression) | ✓ |
+| D7 | After closing, and after choosing an item | Page scrolls normally | ✓ |
+| D8 | Keyboard only | Arrow keys move between items, Enter follows | ○ |
+| D9 | Browser back while open | Menu closes with the page change | ✗ page changes, menu stays open (#28) |
+| D10 | Widen past 800px while open | Menu closes or remains usable | ○ |
+
+## E. Home
+
+| ID | Case | Expected | Status |
+| --- | --- | --- | --- |
+| E1 | Heading | Accessible name "Hi there, I am Deuvarney" | ○ |
+| E2 | Rotating words and beams | Both animate | ✓ |
+| E3 | Avatar | Tilts with the pointer | ○ |
+| E4 | Each featured card | Opens its role page with the project about 80px from the top, both by click and direct URL. The last project may stop lower if the page runs out of scroll | ✓ |
+
+## F. Work history, education, contact, projects
+
+| ID | Case | Expected | Status |
+| --- | --- | --- | --- |
+| F1 | History at 320 and 390px | Each company name is beside its logo, vertically centered | ✓ |
+| F2 | "Experience" breadcrumb | Lands on `/history#<company>` with the company near the top (88px; lower for the last one) | ✓ |
+| F3 | Hover a company name | Underline draws, arrow steps forward, logo grows | ✓ |
+| F4 | Chips | Default cursor; year chips look different from skill chips | ✓ (cursor) |
+| F5 | Education banner at 320px | School logo does not overlap the title | ✓ |
+| F6 | Copy email or phone | Clipboard holds the value; label reads "Copied" for 2s, then "Copy" | ✓ |
+| F7 | Email and phone links | `mailto:` and `tel:`; "Send email" and "Call" are filled, "Copy" outlined | ✓ |
+| F8 | Phone number | The stand-in `+1 (123) 456-7890` | ✓ |
+| F9 | Projects list | 8 projects, Asteroids featured first | ✓ |
+| F10 | "More about this project" | Height animates open and closed; `aria-expanded` follows; open card gets an accent border | ✓ |
+| F11 | Scroll with featured details open (desktop) | Artwork sticks 80px from the top | ✓ |
+| F12 | Project artwork | SVGs animate | ✓ |
+
+## G. Motion
+
+| ID | Case | Expected | Status |
+| --- | --- | --- | --- |
+| G1 | Load any page | `data-enter` and on-screen `data-reveal` items fade up, ending fully visible | ✓ |
+| G2 | Scroll down a long page | Items below slide up into place | ✓ |
+| G3 | Scroll back up | Items above slide down into place | ✓ |
+| G4 | Scroll every page down and up in steps | Nothing on screen is ever left invisible | ✓ |
+| G5 | Park items 20 and 60px inside the screen edges | State settles; no flicker (regression) | ✓ |
+| G6 | Navigate client-side, then scroll | New items animate too | ✓ |
+| G7 | Dev server (effects run twice) | Entrance not interrupted, nothing stuck | ✓ |
+| G8 | Switch theme | Colors fade over 0.6s, including the sky | ✓ |
+| G9 | Night mode | Images grayscale; color on hover and on keyboard focus of their card | ✓ |
+| G10 | Button hover, press, focus | Lifts 2px; shrinks to 0.95; visible focus outline | ✓ (hover, press) / ○ (outline) |
+| G11 | Banner image | Hidden until downloaded, then fades in; no fade when already seen | ✓ |
+| G12 | Scroll a banner page | Image moves down up to 120px over 500px of scrolling | ✓ |
+| G13 | Reduced motion | No entrance, scroll, parallax, fade or button movement; everything visible | ✓ |
+| G14 | JavaScript off | Content and banner photos visible | ✓ (banner) / ○ (content) |
+
+## H. Page transitions
+
+Record `document.startViewTransition` calls, and read the `::view-transition-old/new` animations to see which names paired.
+
+| ID | From → to | Expected to glide | Status |
+| --- | --- | --- | --- |
+| H1 | History → company | Logo, company title | ✓ |
+| H2 | History → role | Logo, role title | ✓ |
+| H3 | Company → role | Logo (same position on desktop), role title, banner photo if on screen | ✓ |
+| H4 | Role → company breadcrumb | Logo, banner photo | ✓ |
+| H5 | Company → history breadcrumb | Logo, company title | ✓ |
+| H6 | Home featured card → role | Project image | ✓ |
+| H7 | Lessard Design, both directions | Square logo, like the others | ✓ |
+| H8 | Any other nav link | Cross-fade; header stays put | ✓ |
+
+| ID | Case | Expected | Status |
+| --- | --- | --- | --- |
+| H9 | Back and forward through several pages | Same pairs reversed; scroll position restored | ✓ |
+| H10 | Several quick back or forward presses | Ends on the right page with its content | ✓ |
+| H11 | Reload, then back | Scroll kept on reload; back still works | ✓ |
+| H12 | Modified click, current page, external link, hash-only | Not intercepted | ✓ (modified, current) / ○ (external, hash) |
+| H13 | Server takes over 1.5s | Screen is not frozen; page arrives fully visible | ✓ |
+| H14 | Second click while the next page is loading | Currently ignored. Decide whether that is acceptable | ✓ (behaves as described) |
+| H15 | Reduced motion, or no View Transitions API | Navigates and restores scroll with no animation | ✓ |
+| H16 | After every transition | No `view-transition-name` left on elements (except the header); nothing hidden | ✓ |
+| H17 | Safari swipe back | No double animation | ○ |
+
+## I. Layout and browsers
+
+| ID | Case | Expected | Status |
+| --- | --- | --- | --- |
+| I1 | Every page at 1440, 390 and 320px | No sideways scrolling | ✓ |
+| I2 | Long role titles on a 320px phone | Banner grows; logo and title not clipped | ✓ |
+| I3 | All three themes, every page | Text readable | ○ (spot checked only) |
+| I4 | Safari, Firefox, a real iPhone and Android phone | Sections C to H behave | ○ |
+
+## J. Contact page versions
+
+| ID | Case | Expected | Status |
+| --- | --- | --- | --- |
+| J1 | `/contact` with no `contact-version` cookie | Classic page with "Try it" | ✓ |
+| J2 | "Try it", then reload, nav links and back | New page each time, with "Switch back to classic" | ✓ |
+| J3 | "Switch back to classic", then back | Classic page; cookie removed | ✓ |
+| J4 | `/contactBeta` | New page, no switch, not indexed | ✓ (page, switch) |
+| J5 | New page at 1200, 390 and 320px | No sideways scrolling; on phones the panels fill the screen | ✓ |
+| J6 | Tab through the panels; rest the mouse on a closed one | It opens | ✓ |
+| J7 | Reduced motion | Artwork and pictures hold still; no flights or rings; "Copied!" still shows | ✓ |
+| J8 | "Send email" | The envelope takes off | ✓ |
+| J9 | Leave a panel open | Bubble lines and LinkedIn's people change each round | ✓ |
+
+Section F's email and phone cases apply to both versions.
+
+## Where to start
+
+1. B1 to B3, I1 and the console-error check: cheap, and they cover every page.
+2. D3 to D6, G4, G5 and H9: these guard bugs that actually happened.
+3. I4 in CI for WebKit and Firefox: the biggest untested area.

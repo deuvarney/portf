@@ -6,12 +6,13 @@ import { Check, ContentCopy } from '@mui/icons-material';
 import { saveToClipboard } from '@/utils/browserUtils';
 import ui from '@/styles/ui.module.scss';
 
-export default function CopyButton({ value, label }: { value: string, label: string }) {
+export default function CopyButton({ value, label, onCopy }: { value: string, label: string, onCopy?: () => void }) {
     const [copied, setCopied] = useState(false);
 
     const onClick = () => {
         saveToClipboard(value);
         setCopied(true);
+        onCopy?.();
         setTimeout(() => setCopied(false), 2000);
     };
 

@@ -1,0 +1,113 @@
+---
+name: portfolio-design
+description: Design style, motion system and past decisions for this portfolio site. Use before adding or changing any page, component, style, animation or page transition.
+---
+
+# Portfolio design guide
+
+## Direction
+
+Modern and creative. Animation is part of the point of the site, but it should respond to what the visitor does and never get in the way of reading.
+
+### Decisions already made
+
+Don't revisit these unless the owner brings them up.
+
+- **Accent is sky blue.** A brown/orange palette was tried and disliked.
+- **Each theme is a time of day:** Light, Twilight (default), Dark ("night").
+- **Night mode shows images in grayscale until hovered** or their link is focused. A flashlight effect may follow (#19).
+- **Keep the homepage effects:** the rotating words after "Hi There, I am", the moving background beams and the tilting avatar.
+- **Projects use the animated SVG artwork**, not static screenshots.
+- **Company logos, the school logo and the Lessard Design logo stay.** Lessard's banner shows both its long and square logos; whether to drop the long one is open (#27).
+- **The phone number is a deliberate stand-in.** Don't "fix" it.
+- **The contact page has two versions** while the new one is on trial. See "Contact page" below.
+- Company page: "About the company" comes first, then roles as a timeline, with the current role more prominent.
+- Award year chips look different from skill chips. Chips are labels: no pointer cursor.
+- Primary actions (Send email, Call, View my work, Try it) are filled blue. Secondary ones (Copy, Code) are outlined.
+
+## Theming
+
+- Tokens are set on `body` in `globals.css`: `--bg`, `--surface`, `--surface-2`, `--border`, `--text`, `--muted`, `--accent`, `--on-accent`, `--sky-1..3` (combined as `--sky`). Use tokens, not hex values. The banner's white-on-dark overlay is the exception, since it sits on a photo.
+- The theme is stored in the `theme` cookie, rendered server-side as `app-theme-<name>` on `body`, and cycled by the header button.
+- Colors are registered with `@property` so they fade on theme change. A new color token needs an `@property` rule and a `transition` entry, or it will snap.
+- Tailwind's `dark:` is tied to the app theme (Dark and Twilight), not the operating system.
+- The MUI theme's primary color in `components/AppHeaders` must match `--accent`.
+
+## Layout and components
+
+- Fonts: Space Grotesk for headings (`--font-heading`), Inter for body text (`--font-body`).
+- Build from `styles/ui.module.scss`: `page`, `pageTitle`, `lead`, `section`, `sectionTitle`, `eyebrow`, `card`, `cardLink`, `cardTitle`, `body`, `list`, `grid`, `actions`, `button`, `buttonPrimary`, `logo`.
+- `Chips` renders tag lists (`variant="year"` for years). `RoleCard` renders a role. `Banner` is the photo header; company and role pages use `CompanyBanner`.
+- Content width is 1120px with 20px side padding. Check 320px, 390px and 1200px.
+- Look up companies and roles with `findCompany`, `findRole`, `isCurrentRole` and `skillsOf` from `utils/workHistory`.
+
+## Motion
+
+Every animation must be off, or instant, under `prefers-reduced-motion: reduce`. In scripts use `prefersReducedMotion()` from `utils/browserUtils`. The shared easing is `var(--ease-out)`.
+
+| Want | Do |
+| --- | --- |
+| Intro content to fade up on load | `data-enter="1"` to `"5"`; the number sets the order |
+| A card or section to fade in when scrolled to (and on load) | `data-reveal` |
+| An element to glide between two pages | `data-morph={morphKey.x(...)}` on both |
+| Button hover and press feedback | use `ui.button` or `ui.buttonPrimary` |
+| Banner parallax and photo fade-in | use `Banner` |
+
+### Page transitions
+
+`components/PageTransitions` uses the View Transitions API for link clicks and for back/forward. Today it carries: company logo (history, company, role), company and role titles, the banner photo within a company, and featured project images (home to case study).
+
+- Add new kinds of key to `utils/morph.ts`. A key must be unique within a page.
+- A title that glides needs `width: fit-content`, or it stretches.
+- A gliding logo must be the same square tile on both pages (56px, white, 14px radius, `object-fit: contain`).
+- The "Experience" breadcrumb links to `/history#<company>` so the logo has somewhere to land.
+- Back/forward holds back the `popstate` event and replays it inside the transition. This depends on Next.js 14 internals; revisit on upgrade (#12).
+
+## Contact page
+
+`/contact` shows the classic page, with a "Try it" invitation. Opting in sets the `contact-version` cookie, and the server then renders the new page there, with "Switch back to classic". `/contactBeta` is the new page on its own, unlinked and not indexed. Keep both versions working until the owner drops the classic one.
+
+The new page (`app/contactBeta`) is four panels, one open at a time: side by side on wide screens, stacked to fill the screen on phones (700px and below).
+
+- All four stay visible. Don't turn it back into a carousel that hides options.
+- An open panel has: artwork behind (`PanelArt`), a looping animated picture (`Hero`), then a line, the address and two buttons.
+- Buttons have a payoff: the envelope takes off, the phone rings, "Copied!" is stamped on the panel.
+- **The jokes are part of the design.** Panel lines are in `lines.ts`, bubble and delivery text in `chatter.ts`.
+- LinkedIn's two people are drawn in code with random looks (`People.tsx`), and change each round.
+- Each artwork has a wide file and a tall one for phones (`public/*_animated_background.svg`, `public/*_portrait_background.svg`). Changing one doesn't change the other.
+
+Animation notes:
+
+- The envelope's parts share one 9s loop. `SEALED` in `Hero.tsx` must match the point in `hero.module.scss` where it is sealed, because "Send email" skips to it.
+- A `Bubble` takes its next line on `animationiteration`, so its keyframes must start invisible.
+- Artwork is an `<object>`, not an `<img>`, so its built-in SVG animation can be paused for reduced motion.
+
+## Traps that have already caught us
+
+Each of these broke something once.
+
+- `html, body` use `overflow-x: clip`. `hidden` silently breaks the sticky header and `position: sticky`.
+- To lock page scroll, lock `html`. Locking `body` (MUI's default) doesn't stop the page and unsticks the header, which also makes closing a menu jump to the top. The mobile menu sets `disableScrollLock` and locks in CSS.
+- A hidden `[data-reveal]` element waits at the same offset its animation starts from. Otherwise an item at the screen edge loops between shown and hidden.
+- Elements with an `id` are link targets: they fade without moving on load, so anchor links land correctly.
+- An element can't glide while its entrance animation holds it invisible; `PageTransitions` strips the animation from targets.
+- In a list with chips inside, style the items with `> li`, or chip `<li>`s inherit the styles.
+- The global `*` reset has no specificity, so class rules don't need `!important`. Use it only to beat another class or MUI.
+- `Banner` uses `min-height` so long titles on phones aren't clipped.
+- In a CSS module, one class name used for two things styles both. `.phone` on the handset and on the box around it made the two shake on top of each other.
+
+## Checking a change
+
+There are no automated tests yet (#24). `docs/test-cases.md` lists the behavior to protect and is the plan for them.
+
+1. `yarn build`.
+2. In a real browser: all three themes; 320px, 390px and 1200px; reduced motion on; no console errors; no sideways scrolling.
+3. For motion or navigation: scroll down and back up (nothing stays invisible), then follow links and use back/forward.
+
+To check an animation at a given moment, pause `document.getAnimations()` and set `currentTime`.
+
+So far only Chrome has been tested. Say so when Safari, Firefox or a real phone haven't been tried.
+
+## Open follow-ups
+
+Look at the GitHub issues before proposing something new. Among them: sun, clouds and moon on the homepage (#15), flashlight (#19), Storybook (#21), documentation (#22), image placeholders and sizes (#25), Dependabot (#26).
