@@ -1,0 +1,85 @@
+<svg viewBox="0 0 600 900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Gradient backgrounds -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:0.1"/>
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:0.05"/>
+    </linearGradient>
+    
+    <linearGradient id="envelopeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4facfe;stop-opacity:0.8"/>
+      <stop offset="100%" style="stop-color:#00f2fe;stop-opacity:0.6"/>
+    </linearGradient>
+    
+    <linearGradient id="planeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#a8edea;stop-opacity:0.7"/>
+      <stop offset="100%" style="stop-color:#fed6e3;stop-opacity:0.5"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bgGradient)"/>
+  <path d="M -20,250 Q 250,90 620,270" stroke="#7aa2ff" stroke-width="3" fill="none" stroke-dasharray="12,12" opacity="0.3"><animate attributeName="stroke-dashoffset" values="0;24" dur="3s" repeatCount="indefinite"/></path>
+  <path d="M -20,640 Q 300,520 620,690" stroke="#7aa2ff" stroke-width="3" fill="none" stroke-dasharray="12,12" opacity="0.3"><animate attributeName="stroke-dashoffset" values="0;24" dur="4s" repeatCount="indefinite"/></path>
+  <g transform="translate(15,157)"><animateTransform attributeName="transform" type="translate" values="15,157; 15,139; 15,157" dur="5s" repeatCount="indefinite"/><g transform="scale(1.75)">
+    <rect width="80" height="55" rx="5" fill="url(#envelopeGradient)" stroke="#4facfe" stroke-width="1"/>
+    <polygon points="0,0 40,35 80,0" fill="none" stroke="#4facfe" stroke-width="1.5"/>
+    <polygon points="0,0 40,35 80,0" fill="#fff" opacity="0.3"/>
+    
+    
+  </g></g>
+  <g transform="translate(448,139)"><animateTransform attributeName="transform" type="translate" values="448,139; 448,121; 448,139" dur="6s" repeatCount="indefinite"/><g transform="scale(1.93)">
+    <rect width="70" height="48" rx="4" fill="url(#envelopeGradient)" stroke="#00f2fe" stroke-width="1"/>
+    <polygon points="0,0 35,28 70,0" fill="none" stroke="#00f2fe" stroke-width="1.5"/>
+    <polygon points="0,0 35,28 70,0" fill="#fff" opacity="0.3"/>
+    
+    
+  </g></g>
+  <g transform="translate(8,327)"><animateTransform attributeName="transform" type="translate" values="8,327; 8,309; 8,327" dur="7s" repeatCount="indefinite"/><g transform="scale(1.67)">
+    <rect width="75" height="52" rx="5" fill="url(#envelopeGradient)" stroke="#a8edea" stroke-width="1"/>
+    <polygon points="0,0 37.5,30 75,0" fill="none" stroke="#a8edea" stroke-width="1.5"/>
+    <polygon points="0,0 37.5,30 75,0" fill="#fff" opacity="0.3"/>
+    
+    
+  </g></g>
+  <g transform="translate(460,349)"><animateTransform attributeName="transform" type="translate" values="460,349; 460,331; 460,349" dur="8s" repeatCount="indefinite"/><g transform="scale(2.06)">
+    <rect width="68" height="45" rx="4" fill="url(#envelopeGradient)" stroke="#fed6e3" stroke-width="1"/>
+    <polygon points="0,0 34,26 68,0" fill="none" stroke="#fed6e3" stroke-width="1.5"/>
+    <polygon points="0,0 34,26 68,0" fill="#fff" opacity="0.3"/>
+    
+    
+  </g></g>
+  <g transform="translate(35,493)"><animateTransform attributeName="transform" type="translate" values="35,493; 35,475; 35,493" dur="5s" repeatCount="indefinite"/><g transform="scale(1.67)">
+    <rect width="72" height="50" rx="4" fill="url(#envelopeGradient)" stroke="#667eea" stroke-width="1"/>
+    <polygon points="0,0 36,29 72,0" fill="none" stroke="#667eea" stroke-width="1.5"/>
+    <polygon points="0,0 36,29 72,0" fill="#fff" opacity="0.3"/>
+    
+    
+  </g></g>
+  <g transform="translate(442,519)"><animateTransform attributeName="transform" type="translate" values="442,519; 442,501; 442,519" dur="6s" repeatCount="indefinite"/><g transform="scale(1.92)">
+    <rect width="65" height="43" rx="4" fill="url(#envelopeGradient)" stroke="#764ba2" stroke-width="1"/>
+    <polygon points="0,0 32.5,25 65,0" fill="none" stroke="#764ba2" stroke-width="1.5"/>
+    <polygon points="0,0 32.5,25 65,0" fill="#fff" opacity="0.3"/>
+    
+    
+  </g></g>
+  <g><animateTransform attributeName="transform" type="translate" values="-110,290; 700,230" dur="9s" repeatCount="indefinite"/><g transform="scale(2.2)">
+    <polygon points="0,0 40,14 0,28 11,14" fill="url(#planeGradient)" stroke="#fed6e3" stroke-width="1"/>
+    <line x1="11" y1="14" x2="27" y2="7" stroke="#fed6e3" stroke-width="1"/>
+    <line x1="11" y1="14" x2="27" y2="21" stroke="#fed6e3" stroke-width="1"/>
+    
+    
+  </g></g>
+  <g><animateTransform attributeName="transform" type="translate" values="-110,620; 700,570" dur="12s" repeatCount="indefinite"/><g transform="scale(2.2)">
+    <polygon points="0,0 35,12 0,24 9,12" fill="url(#planeGradient)" stroke="#a8edea" stroke-width="1"/>
+    <line x1="9" y1="12" x2="23" y2="6" stroke="#a8edea" stroke-width="1"/>
+    <line x1="9" y1="12" x2="23" y2="18" stroke="#a8edea" stroke-width="1"/>
+    
+    
+  </g></g>
+  <g><animateTransform attributeName="transform" type="translate" values="-110,110; 700,80" dur="15s" repeatCount="indefinite"/><g transform="scale(2.2)">
+    <polygon points="0,0 38,13 0,26 10,13" fill="url(#planeGradient)" stroke="#4facfe" stroke-width="1"/>
+    <line x1="10" y1="13" x2="25" y2="7" stroke="#4facfe" stroke-width="1"/>
+    <line x1="10" y1="13" x2="25" y2="19" stroke="#4facfe" stroke-width="1"/>
+    
+    
+  </g></g>
+</svg>

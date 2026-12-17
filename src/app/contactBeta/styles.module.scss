@@ -1,0 +1,363 @@
+// Four contact panels; one is open at a time.
+// Wide screens lay them side by side, phones stack them to fill the screen.
+
+$phone: 700px;
+$closed-width: 96px;
+$closed-height: 64px;
+
+.page {
+    max-width: 1120px;
+    margin: auto;
+    padding: 24px 20px 32px;
+}
+
+.title {
+    font-family: var(--font-heading), sans-serif;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+// the title, and the way back to the classic page when there is one
+.top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stage {
+    display: flex;
+    gap: 8px;
+    // the rest of the screen below the header and title
+    height: clamp(440px, calc(100dvh - 65px - 133px), 720px);
+}
+
+.panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    flex: 0 0 $closed-width;
+    min-width: 0;
+    background: var(--sky);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+
+    &[data-open='true'] {
+        flex-grow: 1;
+        border-color: var(--accent);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        transition: flex-grow .5s var(--ease-out), border-color .3s;
+    }
+}
+
+.art {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    object {
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .artReady { opacity: 1; }
+
+    @media (prefers-reduced-motion: no-preference) {
+        object { transition: opacity .6s ease; }
+    }
+}
+
+// night mode shows artwork in grayscale until its panel is used
+.panel:hover .art,
+.panel:focus-within .art {
+    filter: grayscale(0);
+}
+
+.heading { font-size: inherit; }
+
+.tab {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--text);
+    font-family: var(--font-heading), sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    svg {
+        color: var(--accent);
+        font-size: 1.8rem;
+        transition: scale .2s ease;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -5px;
+        border-radius: 20px;
+    }
+
+    // closed: the whole panel is the button
+    &[aria-expanded='false'] {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        flex-direction: column;
+        justify-content: center;
+
+        span { writing-mode: vertical-rl; }
+
+        &:hover svg { scale: 1.25; }
+    }
+
+    &[aria-expanded='true'] {
+        cursor: default;
+        padding: 24px 28px;
+        font-size: clamp(1.8rem, 4vw, 2.75rem);
+
+        svg { font-size: 1em; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        svg { transition: none; }
+    }
+}
+
+// everything under the open panel's title: the animated picture, then the
+// words and buttons over the bottom of the artwork
+.body {
+    position: absolute;
+    inset: 100px 0 0;
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    visibility: hidden;
+    opacity: 0;
+
+    [data-open='true'] & {
+        visibility: visible;
+        opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        // wait for the panel to widen, so the text doesn't visibly rewrap
+        [data-open='true'] & { transition: opacity .3s ease .25s; }
+    }
+}
+
+.content {
+    padding: 28px;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 88%, transparent) 30%);
+
+    > * { max-width: 560px; }
+}
+
+.line {
+    display: block;
+    // room for two lines, so the buttons stay put as lines change
+    min-height: 3.2em;
+    color: var(--text);
+    font: inherit;
+    font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+    line-height: 1.5;
+    text-align: left;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    svg {
+        margin-left: 8px;
+        vertical-align: middle;
+        font-size: 1.1rem;
+        color: var(--muted);
+    }
+
+    &:hover svg { color: var(--accent); }
+
+    &:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+        border-radius: 6px;
+    }
+
+    .lastWord { white-space: nowrap; }
+
+    @keyframes line-in {
+        from { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        > span { animation: line-in .35s var(--ease-out); }
+    }
+}
+
+.value {
+    margin-top: 12px;
+    font-family: var(--font-heading), sans-serif;
+    font-size: clamp(1rem, 2.4vw, 1.5rem);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* What the buttons do to the panel */
+
+.effect {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+
+    > * { grid-area: 1 / 1; }
+
+    // rings spreading out from the middle
+    i {
+        width: 120px;
+        height: 120px;
+        border: 3px solid var(--accent);
+        border-radius: 50%;
+        opacity: 0;
+        animation: ripple 1s ease-out;
+
+        &:nth-child(2) { animation-delay: .15s; }
+        &:nth-child(3) { animation-delay: .3s; }
+    }
+}
+
+@keyframes ripple {
+    from { scale: .3; opacity: 1; }
+    to { scale: 3; opacity: 0; }
+}
+
+@keyframes fly {
+    0% { translate: 0 120px; scale: .3; rotate: 0deg; opacity: 0; }
+    35% { translate: 0 0; scale: 1.2; rotate: -8deg; opacity: 1; }
+    55% { translate: -20px 14px; scale: 1; rotate: 6deg; opacity: 1; }
+    100% { translate: 420px -520px; scale: .4; rotate: -30deg; opacity: 0; }
+}
+
+.effect .flyer {
+    font-size: 8rem;
+    color: var(--accent);
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, .35));
+    animation: fly 1.2s var(--ease-out) both;
+}
+
+@keyframes stamp {
+    from { scale: 2.4; opacity: 0; }
+}
+
+.stamp {
+    padding: 8px 24px;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    border: 4px double var(--accent);
+    border-radius: 12px;
+    font-family: var(--font-heading), sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    rotate: -10deg;
+
+    @media (prefers-reduced-motion: no-preference) {
+        animation: stamp .25s ease-in;
+    }
+}
+
+@keyframes wiggle {
+    10%, 30%, 50% { rotate: -1deg; }
+    20%, 40%, 60% { rotate: 1deg; }
+}
+
+.ringing {
+    animation: wiggle .9s ease;
+}
+
+@media (max-width: $phone) {
+    .page { padding: 8px; }
+
+    // the panels take the whole screen; the title is for screen readers only
+    .top {
+        justify-content: flex-end;
+        gap: 0;
+        margin: 0;
+    }
+
+    // a slim row for the switch, taken out of the panels' height
+    .switchable {
+        --switch: 36px;
+
+        .top { margin-bottom: 4px; }
+    }
+
+    .title {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .stage {
+        flex-direction: column;
+        height: calc(100dvh - 65px - 16px - var(--switch, 0px));
+        min-height: 440px;
+    }
+
+    .panel { flex-basis: $closed-height; }
+
+    .tab[aria-expanded='false'] {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 0 20px;
+
+        span { writing-mode: horizontal-tb; }
+    }
+
+    .tab[aria-expanded='true'] { padding: 16px 20px; }
+
+    .body { top: 68px; }
+
+    .content { padding: 20px; }
+}
+
+@media (max-width: 380px) {
+    .body .content { padding-inline: 14px; }
+
+    // keeps both buttons on one row
+    .body .content > div { gap: 8px; }
+}
+
+// short phones: slimmer closed panels leave room for the open one
+@media (max-width: $phone) and (max-height: 640px) {
+    .panel { flex-basis: 52px; }
+
+    .tab[aria-expanded='true'] {
+        padding: 12px 14px;
+        font-size: 1.5rem;
+    }
+
+    .body { top: 52px; }
+
+    .body .content { padding-block: 10px 14px; }
+
+    .line {
+        min-height: 0;
+        font-size: .95rem;
+        line-height: 1.4;
+    }
+
+    .value { margin-top: 6px; }
+
+    .body .content > div { margin-top: 12px; }
+}
