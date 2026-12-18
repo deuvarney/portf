@@ -53,7 +53,7 @@
         conic-gradient(from var(--glint), var(--accent), color-mix(in srgb, var(--accent) 25%, var(--surface)) 30%, var(--accent) 50%, color-mix(in srgb, var(--accent) 25%, var(--surface)) 80%, var(--accent)) border-box;
     box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 35%, transparent);
 
-    > button {
+    .tryIt {
         min-height: 52px;
         padding-inline: 28px;
         font-size: 1.05rem;
@@ -125,8 +125,13 @@
     vertical-align: middle;
 }
 
+// how far the button's cord reaches when it is swinging for attention
+.tryItSpot { --cord: 22px; }
+
 @media (max-width: 700px) {
-    .preview > button {
+    .tryItSpot { width: 100%; }
+
+    .preview .tryIt {
         width: 100%;
         justify-content: center;
     }

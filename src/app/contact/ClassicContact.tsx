@@ -1,8 +1,10 @@
 import { Email, GitHub, LinkedIn, Phone } from '@mui/icons-material';
 
+import Nudge from '@/components/Nudge';
 import ui from '@/styles/ui.module.scss';
 import { email, phone } from '@/utils/contactInfo';
 import CopyButton from './CopyButton';
+import { inviteActs } from './inviteNudge';
 import styles from './styles.module.scss';
 import VersionSwitch from './VersionSwitch';
 
@@ -24,7 +26,21 @@ export default function ClassicContact() {
                         <p className={styles.previewTitle}><span className={styles.newTag}>New</span> A livelier contact page</p>
                         <p className={styles.previewHint}>Flying envelopes, a ringing phone and a few bad jokes.</p>
                     </div>
-                    <VersionSwitch to="new" />
+                    {/* many visitors come here once, so it starts on the first visit, after a
+                        moment, with a different act each time until it is used or closed */}
+                    <Nudge
+                        id="contact"
+                        acts={inviteActs}
+                        order="random"
+                        endless
+                        fromVisit={1}
+                        delay={8000}
+                        className={styles.tryItSpot}
+                        payoff="Yes! Hold on to something."
+                        sulk="Fine. I’ll tell the envelope."
+                    >
+                        <VersionSwitch to="new" />
+                    </Nudge>
                 </div>
             </aside>
             <h1 className={ui.pageTitle} data-enter="1">Let&apos;s talk</h1>

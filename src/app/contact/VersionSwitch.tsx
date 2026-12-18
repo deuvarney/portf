@@ -24,7 +24,7 @@ export default function VersionSwitch({ to }: { to: 'new' | 'classic' }) {
     };
 
     return (
-        <button type="button" className={to === 'new' ? ui.buttonPrimary : `${ui.button} ${styles.switchBack}`} onClick={onClick} disabled={pending}>
+        <button type="button" className={to === 'new' ? `${ui.buttonPrimary} ${styles.tryIt}` : `${ui.button} ${styles.switchBack}`} onClick={onClick} disabled={pending}>
             {to === 'new' ? <>Try it <ArrowForward /></> : <><Undo /> Switch back to classic</>}
         </button>
     );
