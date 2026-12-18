@@ -4,12 +4,12 @@ import Link from 'next/link';
 
 import Chips from '@/components/Chips';
 import { CardBody, CardContainer } from '@/components/ui/3d-card-efffect';
-import { BackgroundBeams } from '@/components/ui/background-beams';
 import { FlipWords } from '@/components/ui/flip-words';
 import { shuffleArray } from '@/utils/dataStrucUtils';
 import { morphKey } from '@/utils/morph';
 import { workHistoryData } from '@/utils/workHistory';
 import ui from '@/styles/ui.module.scss';
+import Sky from './sky/Sky';
 import styles from './styles.module.scss';
 
 const stack = ['TypeScript', 'React', 'Electron', 'Next.js', 'Node.js', 'Python', 'Java'];
@@ -60,7 +60,7 @@ export default function Home() {
     return (
         <main>
             <section className={styles.hero}>
-                <BackgroundBeams />
+                <Sky />
                 <div className={styles.heroInner}>
                     <div>
                         <p className={ui.eyebrow} data-enter="1">{current.roles[0].name} · {current.name}</p>

@@ -1,7 +1,8 @@
 .hero {
-    background: var(--sky);
+    // ends on the last sky color, not the page color, so the hills stand in front of it
+    background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 45%, var(--sky-3) 80%);
     position: relative;
-    // keeps the beams and the outgoing word from widening the page
+    // keeps the sky and the outgoing word from widening the page
     overflow: hidden;
 }
 
@@ -10,7 +11,8 @@
     z-index: 1;
     max-width: 1120px;
     margin: auto;
-    padding: 56px 20px 72px;
+    // room above the avatar for the sun and moon, and under the text for the horizon
+    padding: 136px 20px 156px;
     min-height: 72vh;
     display: grid;
     grid-template-columns: 1.35fr 1fr;
@@ -21,7 +23,8 @@
 
     @media (max-width: 800px) {
         grid-template-columns: 1fr;
-        padding-top: 32px !important;
+        // a strip of open sky above the avatar
+        padding: 96px 20px 112px;
         text-align: center;
 
         > :last-child { order: -1; }
@@ -90,10 +93,4 @@
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
-}
-
-// the component's defaults are tuned for plain black; make the moving streaks read on the sky
-.hero svg path[stroke^='url(#linearGradient'] {
-    stroke-width: 1.4px;
-    stroke-opacity: 0.9;
 }
