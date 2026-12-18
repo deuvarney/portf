@@ -70,6 +70,22 @@ Found on a phone using the computer's network address: `navigator.clipboard` is 
 - A day cloud's gold edge uses the sunset clouds' trick, through a mask that is a blurred stroke inside the cloud's outline.
 - To see a moon phase, `pauseAnimations()` on its `<svg>` and `setCurrentTime()`.
 
+## Nudges (theme button and "Try it")
+
+- `Nudge` wraps its target in a few spans, so a move, a swing and a dodge can each animate their own element. The bubble sits outside them, so it doesn't rotate.
+- What it remembers is in `localStorage` under `nudge:<id>`, not a cookie: the server never needs it, and the `theme` cookie only lasts until the browser closes.
+- A visit counts after `delay` (3.5s, or 8s for "Try it") on the page with the tab showing. Leaving sooner doesn't use up an appearance.
+- Using the element records that even on pages where the nudge is off, so someone who found the theme button elsewhere is never nudged.
+- `--drop` is how far a move lowers the element. The bubble sits below it, and the cord stretches to it.
+- The MUI tooltip is hidden while a nudge is showing, or it covers the bubble.
+- To play an appearance, in the browser console: `dispatchEvent(new CustomEvent('nudge:preview', { detail: { id: 'theme', act: 3 } }))`. Acts count from 0, and nothing is remembered.
+- To start over: `localStorage.removeItem('nudge:theme')`. For the contact page, use `contact` in place of `theme` in both commands.
+- `--cord` is how far above the element the cord starts: the header's edge for the theme button, the card's edge for "Try it".
+- The wrapper's spans stretch with it, so "Try it" can stay full width on phones. The button is styled by class, because it is no longer a direct child of the invitation, and the bubble's close button is a `button` too.
+- "Try it" swaps the whole page, so its answer to the click only shows until the new page arrives.
+- With `endless`, `used` starts again once every act has played, keeping the last one so it can't play twice running.
+- A 3s hold clears the memory. The click that follows letting go is stopped in the capture phase, before the element's own handler. It works with a mouse or a finger, not the keyboard.
+
 ## Vercel Analytics and Speed Insights (#34, #35)
 
 - `<Analytics />` and `<SpeedInsights />` are in `app/layout.tsx`, from the packages' `/next` entry points, which report routes such as `/history/[company]` rather than each address.

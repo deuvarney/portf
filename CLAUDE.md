@@ -52,6 +52,7 @@ yarn build    # type check, lint and production build; run before calling work d
 | Header, navigation, mobile menu | `src/components/Appbar` |
 | Visitor analytics and speed measurements (Vercel) | `src/app/layout.tsx` |
 | Animation on the name in the header | `src/components/Appbar/Wordmark.tsx` |
+| Attention-getting gags (theme button, "Try it") | `src/components/Nudge`, lines in `themeNudge.ts` (`Appbar`) and `inviteNudge.ts` (`app/contact`) |
 | Homepage sky (sun, moon, clouds, birds, owls) | `src/app/home/sky` |
 | 404 page (animation planned, #40) | `src/app/not-found.tsx` |
 | How past changes were built / behavior to test | `docs/implementation-notes.md`, `docs/test-cases.md` |
