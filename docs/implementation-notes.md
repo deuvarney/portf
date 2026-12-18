@@ -43,6 +43,31 @@ Found on a phone using the computer's network address: `navigator.clipboard` is 
 - Phones have no hover, so linked cards and headings carry a `ui.openCue` pill at all times.
 - The timeline logo is opened by stretching the company link over it with `::before`. This keeps one tab stop and leaves the logo's page transition alone.
 
+## Homepage sky (#15)
+
+- Everything is inline SVG and CSS in `app/home/sky`. No new dependency.
+- One rule, `animation-play-state: var(--play, running) !important`, pauses hidden scenes. Plain `paused` rules lost to later `animation` shorthands, and hidden birds and owls kept animating.
+- Each bird wing is two shapes, the outer one nested in the inner and pivoting at the elbow with its own keyframes. An earlier version scaled the whole outline, which read as the bird tilting.
+- The sunset is a steady `.dusk` band, a `.blaze` glow and `.sunbeams` that pulse, and a stroke along the far hill's crest. All but the stroke are centered on `--set-x` and `--set-y`, where the sun sets; the stroke's gradient has its own stops.
+- Pale swirls on the disc made the setting sun look like a moon, so the disc has no surface detail.
+- The moon's phases are one shadow path blended between six shapes with SVG `<animate>`, which works where CSS `d` doesn't. CSS can't stop it, so `Moon` pauses it from script.
+- Crossing clouds and birds start at `left: x%` and travel in container units (`cqw`), so reduced motion leaves them in place.
+- The background beams were removed from the page. `components/ui/background-beams.tsx` is now unused.
+- The hero's gradient ends on `--sky-3` instead of `--bg`, so the hills stand out and the near hill meets the page.
+- On a phone the top section is taller than the screen: the hills, sunset and owls show after a short scroll.
+- A sunset cloud is a CSS mask with a sky-sized light inside it that moves the opposite way at the same speed, so the light stays on the sun. Both animations must share duration and delay.
+- Cost, measured in headless Chrome with the processor slowed 6x: all themes held 60fps and loading barely changed, but the continuous animation keeps the main thread busier than the old page (twilight about 60% against 20% while the background beams were still there, about 20 points of it theirs).
+- `useArrival` waits for `requestIdleCallback` (a frame and a timeout in Safari, which lacks it), mounts the sky, and plays the entrance with `element.animate` in a layout effect. Each animation ends on the theme's own styles, so it never replays on a theme change.
+- Coming in on load takes 2.5s and a theme change 1.5s. On load the sun or moon is offset with `translate`, across and down as separate animations (the second `composite: 'add'`): a middle keyframe made a corner that looked jumpy.
+- Because it is an offset, switching theme mid-entrance bends the path. Animating `left` and `top` themselves made the sun jump hundreds of pixels.
+- `data-arriving` on the sky holds the sun's light until the entrance ends. It uses `filter`, which the themes' `opacity` can't override.
+- The sunset's rim is mounted with the rest of the sky. In the server's page it flashed before the sun set off.
+- On a theme change the sun's light is delayed by a `transition-delay` set only by the theme that shows it, so leaving is immediate.
+- The daytime beams are two `conic-gradient` layers inside the sun's box, turning against each other. The sun has no `filter` by day, which would redraw them every frame.
+- The lens flare is its own sky layer: its reflections start at `--sun-x`/`--sun-y` and travel in `cqw` across the open strip above the picture. Their first sweep is delayed until the sun has arrived.
+- A day cloud's gold edge uses the sunset clouds' trick, through a mask that is a blurred stroke inside the cloud's outline.
+- To see a moon phase, `pauseAnimations()` on its `<svg>` and `setCurrentTime()`.
+
 ## How changes were checked
 
 There are no automated tests yet (#24), so these were throwaway scripts driving headless Chrome through its DevTools protocol.

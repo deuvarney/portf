@@ -17,7 +17,8 @@ Don't revisit these unless the owner brings them up.
 - **Clicking the name in the header** sends its dot hopping along the letters, then bouncing past the end like a basketball before it returns (`components/Appbar/Wordmark`).
 - **Each theme is a time of day:** Light, Twilight (default), Dark ("night").
 - **Night mode shows images in grayscale until hovered** or their link is focused. A flashlight effect may follow (#19).
-- **Keep the homepage effects:** the rotating words after "Hi There, I am", the moving background beams and the tilting avatar.
+- **Keep the homepage effects:** the rotating words after "Hi There, I am" and the tilting avatar.
+- **The moving background beams are gone from the homepage.** At night, comets in the same colors replace them.
 - **Projects use the animated SVG artwork**, not static screenshots.
 - **Company logos, the school logo and the Lessard Design logo stay.** Lessard's banner shows both its long and square logos; whether to drop the long one is open (#27).
 - **The phone number is a deliberate stand-in.** Don't "fix" it.
@@ -26,6 +27,32 @@ Don't revisit these unless the owner brings them up.
 - Award year chips look different from skill chips. Chips are labels: no pointer cursor.
 - **Linked cards and headings say so without hover**, with a `ui.openCue` pill ("View role", "View company"). The timeline logo opens its company too.
 - Primary actions (Send email, Call, View my work, Try it) are filled blue. Secondary ones (Copy, Code) are outlined.
+
+## Homepage sky
+
+`app/home/sky` draws the time of day behind the top section only. All scenes are in the page at once, and CSS picks by the theme class on `body`, so a theme change is a transition.
+
+| Theme | Scene |
+| --- | --- |
+| Light | White-hot sun with a ring of glow, turning beams and a lens flare that sweeps across the sky; drifting clouds that turn gold on the side near it; a few loose birds |
+| Twilight | Sun half set behind the hills with a pulsing red-orange glow and sunbeams, sunlit clouds at three depths, birds migrating in a V, first stars |
+| Dark | Cratered moon turning and going through its phases, stars, comets, an owl in each of two trees |
+
+- Only the hills are in the server's page. The rest is drawn when the browser is idle, and the sun or moon then comes in from the right (`useArrival`).
+- The sun's light (sunset glow, daytime beams and flare) appears after it has arrived, on load and on theme change.
+- The sky keeps running when scrolled: the page is too short for pausing it to matter.
+- The sky colors are the theme's `--sky-1..3`. The sunset sky stays blue, with red only around the sun and along the horizon. The sun, moon, clouds, sunset glow, owl eyes and comets are artwork, so they use hex values.
+- The sun and moon sit toward the right, partly over the avatar's column, so the hero has extra top padding to keep them clear of it.
+- Sunset clouds: far ones are small, slow and low; near ones big, quicker and higher. Their color depends on how close they are to the sun.
+- The suns are made of light, not shapes: no drawn flames, spikes or surface squiggles. Those looked childish next to the other skies.
+- The setting sun has to read as a sun, not a moon: hot colors, strong light around it and no surface detail.
+- The moon's shadow leans 30 degrees (`TILT` in `Moon.tsx`), lit side down toward where the sun set.
+- Birds flap with jointed wings: the body stays level while each wing swings, its tip a moment behind. Don't squash or tilt the whole bird to fake it.
+- The sun and moon travel in an arc between themes: the sun sets, the moon rises, then the sun comes back up.
+- Scrolling gives a faint parallax. At twilight the sun moves with the far hills, or it would sink out of sight.
+- A hidden scene sets `--play: paused` so it stops animating. Turn it to `running` in the theme that shows it.
+- Don't animate `opacity` on a layer that themes hide with `opacity: 0`: the animation wins. Animate a child.
+- The hero has extra bottom padding (`--horizon`) for the hills and trees, so they never sit behind text.
 
 ## Theming
 
