@@ -84,4 +84,6 @@ There are no automated tests yet (#24), so these were throwaway scripts driving 
 - **Things on a timer or a loop:** raise `playbackRate` and read the text a few times.
 - **Phone-over-network behavior:** open the dev server by the computer's network address, not `localhost`.
 - **Copy:** use real mouse events. Headless Chrome refuses the older copy command for scripted clicks. Capture the `copy` event and cancel it, so the real clipboard isn't touched.
+- **Several scripts at once:** give each its own debugging port. Shared ports mixed up their results.
+- **Timings:** runs vary. Don't claim a speed-up smaller than the spread between repeated runs.
 - **Cached route types:** after deleting a route, `tsc` can fail on `.next/types`. Delete that route's folder there.

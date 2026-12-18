@@ -2,7 +2,7 @@
 
 A personal portfolio of work history, education and projects. It is meant to look **creative**, not corporate.
 
-Next.js 14 (app router), React 18, TypeScript, SCSS modules, MUI 5 (icons, menu, collapse), Tailwind 4 (only in a few effect components), `motion`. Deployed on Vercel. Node 24.
+Next.js 14 (app router), React 18, TypeScript, SCSS modules, MUI 5 (icons, menu, collapse), Tailwind 4 (only in a few effect components), `motion`. Deployed on Vercel, with its Web Analytics and Speed Insights. Node 24.
 
 **Before any UI, styling or animation work, read the `portfolio-design` skill** (`.claude/skills/portfolio-design/SKILL.md`).
 
@@ -33,7 +33,7 @@ yarn build    # type check, lint and production build; run before calling work d
 2. Check it in a browser (see the skill), and say what wasn't tried.
 3. When asked to commit: branch from the latest `origin/dev_v1`, one commit per concern, then a pull request.
 4. When asked to merge: wait for the Vercel check, then merge with a merge commit. Merging triggers a deployment.
-5. Tick or close issues only once the change is merged.
+5. Tick or close issues only once the change is merged. When steps remain outside the code (a dashboard setting, a check in production), write `Part of #N` in the pull request, not `Closes #N`, and leave those boxes unticked.
 
 `docs/implementation-notes.md` records how past changes were built and checked.
 
@@ -53,6 +53,7 @@ yarn build    # type check, lint and production build; run before calling work d
 | Visitor analytics and speed measurements (Vercel) | `src/app/layout.tsx` |
 | Animation on the name in the header | `src/components/Appbar/Wordmark.tsx` |
 | Homepage sky (sun, moon, clouds, birds, owls) | `src/app/home/sky` |
+| 404 page (animation planned, #40) | `src/app/not-found.tsx` |
 | How past changes were built / behavior to test | `docs/implementation-notes.md`, `docs/test-cases.md` |
 | Page transitions / scroll reveal | `src/components/PageTransitions`, `src/components/ScrollReveal` |
 

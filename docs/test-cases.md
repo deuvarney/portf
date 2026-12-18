@@ -10,7 +10,7 @@ The repo has no automated tests yet. These cases describe how the site behaves a
 - **End to end:** Playwright against `yarn build && yarn start`, not the dev server. Add WebKit and Firefox projects, plus phone viewports.
 - **Widths:** 1440 or 1200 (desktop), 390 and 320 (phone). The mobile menu replaces the nav at 800px and below.
 - **Theme:** set the `theme` cookie (`light`, `twilight`, `dark`) before loading.
-- **Stable runs:** use `reducedMotion: 'reduce'` except in motion tests. The home page's rotating words and background beams and the project artwork never stop, so don't screenshot-compare them.
+- **Stable runs:** use `reducedMotion: 'reduce'` except in motion tests. The home page's rotating words and sky and the project artwork never stop, so don't screenshot-compare them.
 - **Waiting:** wait for states (attributes, computed styles, URL), not fixed delays. Running many browsers at once made timing samples unreliable.
 - **Every test** fails on a page error, a console error or a hydration warning (ignore the expected 404 message on not-found pages, and the two `/_vercel/` scripts outside Vercel).
 
