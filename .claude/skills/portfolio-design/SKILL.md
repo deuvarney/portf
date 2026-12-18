@@ -145,4 +145,4 @@ So far only Chrome has been tested. Say so when Safari, Firefox or a real phone 
 
 ## Open follow-ups
 
-Look at the GitHub issues before proposing something new. Among them: sun, clouds and moon on the homepage (#15), flashlight (#19), Storybook (#21), documentation (#22), image placeholders and sizes (#25), Dependabot (#26), clickable work history images (#31), a sliding nav highlight (#32), Vercel Analytics and Speed Insights (#34, #35), accelerometer support (#36).
+Look at the GitHub issues before proposing something new. Among them: sun, clouds and moon on the homepage (#15), flashlight (#19), Storybook (#21), documentation (#22), image placeholders and sizes (#25), Dependabot (#26), clickable work history images (#31), a sliding nav highlight (#32), using the Speed Insights results (#11, #35), accelerometer support (#36), a 404 page animation (#40).

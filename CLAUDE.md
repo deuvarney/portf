@@ -50,6 +50,7 @@ yarn build    # type check, lint and production build; run before calling work d
 | Theme colors and site-wide motion | `src/app/globals.css` |
 | Shared page, card, chip and button styles | `src/styles/ui.module.scss` |
 | Header, navigation, mobile menu | `src/components/Appbar` |
+| Visitor analytics and speed measurements (Vercel) | `src/app/layout.tsx` |
 | Animation on the name in the header | `src/components/Appbar/Wordmark.tsx` |
 | Homepage sky (sun, moon, clouds, birds, owls) | `src/app/home/sky` |
 | How past changes were built / behavior to test | `docs/implementation-notes.md`, `docs/test-cases.md` |
