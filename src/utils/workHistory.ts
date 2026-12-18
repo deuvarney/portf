@@ -548,7 +548,7 @@ export const schoolHistory: SchoolHistory = [
         location: 'New York, New York',
         duration: 'August 2009 - May 2013',
         degree: 'Computer Science, B.S., Cum Laude',
-        secondaryDegree: 'Mathmatics - Minor',
+        secondaryDegree: 'Mathematics - Minor',
         finalGPA: '3.7',
         images: {
             largeLogo: '/StJohnsLogo.png',
@@ -636,7 +636,7 @@ export const schoolHistory: SchoolHistory = [
                 summary: `The Dean’s List is awarded to full time students who achieve a minimum semester GPA of 3.4 for both semesters in an academic year.`,
             },
             {
-                name: `Certificate of Acheievement, C.S.`,
+                name: `Certificate of Achievement, C.S.`,
                 yearsAwarded: [2013],
                 summary: `This is awarded to the student that has shown the best promise and highest GPA throughout the course of their education and awarded in their senior year.`,
             },
