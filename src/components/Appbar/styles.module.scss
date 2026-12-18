@@ -23,8 +23,15 @@
     font-size: 1.35rem;
     font-weight: 700;
     margin-right: auto;
+    // its own layer during page changes, so its animation shows (see globals.css)
+    view-transition-name: wordmark;
 
-    span { color: var(--accent); }
+    span { display: inline-block; }
+}
+
+.dot {
+    color: var(--accent);
+    transform-origin: 50% 80%; // grow around the dot itself, not its line box
 }
 
 .nav {

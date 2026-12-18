@@ -14,6 +14,7 @@ Modern and creative. Animation is part of the point of the site, but it should r
 Don't revisit these unless the owner brings them up.
 
 - **Accent is sky blue.** A brown/orange palette was tried and disliked.
+- **Clicking the name in the header** sends its dot hopping along the letters, then bouncing past the end like a basketball before it returns (`components/Appbar/Wordmark`).
 - **Each theme is a time of day:** Light, Twilight (default), Dark ("night").
 - **Night mode shows images in grayscale until hovered** or their link is focused. A flashlight effect may follow (#19).
 - **Keep the homepage effects:** the rotating words after "Hi There, I am", the moving background beams and the tilting avatar.
@@ -94,6 +95,7 @@ Each of these broke something once.
 - In a list with chips inside, style the items with `> li`, or chip `<li>`s inherit the styles.
 - The global `*` reset has no specificity, so class rules don't need `!important`. Use it only to beat another class or MUI.
 - `Banner` uses `min-height` so long titles on phones aren't clipped.
+- `navigator.clipboard` doesn't exist over plain `http` on a network address (testing from a phone). Copy with `saveToClipboard`, which falls back.
 - In a CSS module, one class name used for two things styles both. `.phone` on the handset and on the box around it made the two shake on top of each other.
 
 ## Checking a change

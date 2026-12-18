@@ -19,6 +19,7 @@ import Link from 'next/link';
 import { LightThemeContext } from '@/hooks/ThemeContext';
 import { Themes } from '@/constants/themes';
 import styles from './styles.module.scss';
+import Wordmark from './Wordmark';
 
 const pages = [
   { name: 'Home', href: '/home', Icon: HomeIcon },
@@ -56,9 +57,7 @@ function ResponsiveAppBar() {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <Link href="/home" className={styles.wordmark}>
-          Deuvarney<span>.</span>
-        </Link>
+        <Wordmark />
 
         <nav className={styles.nav} aria-label="Main">
           {pages.map(({ name, href }) => (
