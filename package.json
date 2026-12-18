@@ -20,6 +20,8 @@
     "@mui/material": "^5.15.11",
     "@tailwindcss/cli": "^4.1.11",
     "@tailwindcss/postcss": "^4.1.11",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "clsx": "^2.1.1",
     "cookies-next": "^4.1.1",
     "motion": "^12.19.2",
