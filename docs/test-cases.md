@@ -191,6 +191,26 @@ Section F's email and phone cases apply to both versions.
 | K1 | Load a page, follow links, go back (local production build) | One page view queued per navigation, with the route pattern | ✓ |
 | K2 | Production, after turning both on in the Vercel dashboard | Page views and speed measurements appear there | ○ |
 
+## L. Nudges
+
+| ID | Case | Expected | Status |
+| --- | --- | --- | --- |
+| L1 | First visit to `/home` | No nudge | ✓ |
+| L2 | Visits 2 to 5, waiting each time | Peek, swing, slump, shake, then nothing on visit 6 | ✓ |
+| L3 | Use the theme button, during a nudge or before any | Never appears again; during one, it answers about the new sky | ✓ |
+| L4 | Close button or Escape | It sulks off and never appears again | ✓ (Escape) / ○ (button) |
+| L5 | Ignore it | Leaves after 12s; the next visit gets the next one | ✓ (leaves) |
+| L6 | Point a mouse at the swinging button | Dodges once, then holds still. No dodge on touch | ✓ (mouse) / ○ (touch) |
+| L7 | Reduced motion | Eyes and bubble only | ✓ |
+| L8 | 320, 390 and 1200px, all themes | Bubble stays on screen, no sideways scrolling | ✓ |
+| L9 | A tab opened in the background | No appearance is used up | ○ |
+| L10 | Screen reader | The line is announced; the button keeps its name | ○ |
+| L11 | Classic `/contact`, visits 1 to 6 and on, waiting 8s each | An act on every visit: all four first, in random order, then more, never the same twice running; otherwise as L3, L4, L6 and L7 | ✓ |
+| L12 | "Try it" during a nudge, then "Switch back to classic" | The new page opens; no nudge after switching back | ✓ |
+| L13 | "Try it" at 320, 390 and 1200px | Full width on phones as before; button and bubble stay on screen | ✓ |
+| L14 | Hold the theme button or "Try it" for 3s, then let go | A ring closes in, it says they've never met and its memory is cleared; the theme doesn't change and the new page doesn't open | ✓ (mouse, emulated touch) / ○ (real phone) |
+| L15 | A short press or click | Works as before | ✓ |
+
 ## Where to start
 
 1. B1 to B3, I1 and the console-error check: cheap, and they cover every page.

@@ -57,6 +57,22 @@ Don't revisit these unless the owner brings them up.
 - Don't animate `opacity` on a layer that themes hide with `opacity: 0`: the animation wins. Animate a child.
 - The hero has extra bottom padding (`--horizon`) for the hills and trees, so they never sit behind text.
 
+## Nudges
+
+`components/Nudge` brings an element to life to get it noticed: eyes, a move and a line in a speech bubble. It is used by the theme button, on the homepage only, and by "Try it" on the classic contact page.
+
+- The tone is a character that knows it is on a website, funny and a little annoying. The lines are part of the design.
+- One appearance per visit, with four acts: peek, swing, slump and an aggressive shake.
+- The theme button starts on the second visit, keeps that order and stops for good after the fourth.
+- "Try it" starts on the first, 8s in, because many people open the contact page only once. It never runs out: acts come in random order, never the same one twice running.
+- Using the element, the close button or Escape ends either one for good.
+- Holding the element for 3s is a hidden way to start over. It must not also count as a click.
+- "A little annoying" has limits: it never blocks the page, dodges only once and only from a mouse, and gives up after 12s.
+- Reduced motion keeps the eyes and the bubble, with nothing moving.
+- Only one nudge performs at a time.
+- To reuse it, wrap the element in `<Nudge id acts>`. An act without a `move` gets a random one; `order="random"` shuffles the lines. Elements wider than 80px tilt and swell less.
+- The lines are in `components/Appbar/themeNudge.ts` and `app/contact/inviteNudge.ts`. Each target keeps its own memory.
+
 ## Theming
 
 - Tokens are set on `body` in `globals.css`: `--bg`, `--surface`, `--surface-2`, `--border`, `--text`, `--muted`, `--accent`, `--on-accent`, `--sky-1..3` (combined as `--sky`). Use tokens, not hex values. The banner's white-on-dark overlay is the exception, since it sits on a photo.

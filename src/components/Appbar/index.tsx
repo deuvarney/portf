@@ -16,10 +16,12 @@ import TwilightIcon from '@mui/icons-material/WbTwilight';
 import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 
+import Nudge from '@/components/Nudge';
 import { LightThemeContext } from '@/hooks/ThemeContext';
 import { Themes } from '@/constants/themes';
 import styles from './styles.module.scss';
 import Wordmark from './Wordmark';
+import { themeActs, themePayoffs } from './themeNudge';
 
 const pages = [
   { name: 'Home', href: '/home', Icon: HomeIcon },
@@ -38,13 +40,17 @@ const themeIcons = {
 function ThemeToggle() {
   const { theme, toggleTheme } = React.useContext(LightThemeContext);
   const { Icon, label } = themeIcons[theme] || themeIcons[Themes.DARK];
+  // the theme button only asks for attention where there is a sky to change
+  const onHome = usePathname() === '/home';
 
   return (
-    <Tooltip title={label}>
-      <IconButton onClick={() => toggleTheme()} color="inherit" aria-label="switch theme">
-        <Icon key={theme} className={styles.themeIcon} />
-      </IconButton>
-    </Tooltip>
+    <Nudge id="theme" acts={themeActs} payoff={themePayoffs[theme]} enabled={onHome}>
+      <Tooltip title={label}>
+        <IconButton onClick={() => toggleTheme()} color="inherit" aria-label="switch theme">
+          <Icon key={theme} className={styles.themeIcon} />
+        </IconButton>
+      </Tooltip>
+    </Nudge>
   )
 }
 
