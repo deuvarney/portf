@@ -14,6 +14,7 @@ Modern and creative. Animation is part of the point of the site, but it should r
 Don't revisit these unless the owner brings them up.
 
 - **Accent is sky blue.** A brown/orange palette was tried and disliked.
+- **Clicking the name in the header** sends its dot hopping along the letters, then bouncing past the end like a basketball before it returns (`components/Appbar/Wordmark`).
 - **Each theme is a time of day:** Light, Twilight (default), Dark ("night").
 - **Night mode shows images in grayscale until hovered** or their link is focused. A flashlight effect may follow (#19).
 - **Keep the homepage effects:** the rotating words after "Hi There, I am", the moving background beams and the tilting avatar.

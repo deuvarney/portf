@@ -207,3 +207,7 @@ body.app-theme-dark :is(a:hover, a:focus-visible, [data-photo]:hover) img {
 ::view-transition-new(*.logo) { width: 100%; height: 100%; object-fit: contain; }
 /* keep the top bar above anything gliding past it */
 ::view-transition-group(site-header) { z-index: 10; }
+/* the name is often mid-animation when it is clicked: show it live, with no cross-fade */
+::view-transition-group(wordmark) { z-index: 11; }
+::view-transition-old(wordmark) { display: none; }
+::view-transition-new(wordmark) { animation: none; }
