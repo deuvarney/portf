@@ -180,6 +180,7 @@ Record `document.startViewTransition` calls, and read the `::view-transition-old
 | J7 | Reduced motion | Artwork and pictures hold still; no flights or rings; "Copied!" still shows | ✓ |
 | J8 | "Send email" | The envelope takes off | ✓ |
 | J9 | Leave a panel open | Bubble lines and LinkedIn's people change each round | ✓ |
+| J10 | Switch to another panel and back to Email, then watch a full loop (screenshots, not computed styles) | The envelope slides out past the right edge and in from the left; it never fades in view | ✓ |
 
 Section F's email and phone cases apply to both versions.
 
