@@ -20,6 +20,7 @@ export default function WorkHistory() {
                         </div>
                         <Link href={`/history/${company.urlPath}`} className={styles.companyLink} data-reveal>
                             <h2 className={`${ui.sectionTitle} ${styles.companyTitle}`} data-morph={morphKey.company(company.urlPath)}>{company.name} <span aria-hidden>→</span></h2>
+                            <span className={ui.openCue}>View company</span>
                         </Link>
                         <ol className={styles.roles}>
                             {company.roles.map((role) => (

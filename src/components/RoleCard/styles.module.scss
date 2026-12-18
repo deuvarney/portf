@@ -17,3 +17,18 @@
 
 // hug the text, so it keeps its shape when gliding to the role page
 .title { width: fit-content; }
+
+// a tinted edge and a pressed state, so it reads as something to tap
+.role:not(:hover):not(:focus-visible) {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.role.role {
+    transition: transform .2s, border-color .2s, scale .12s;
+
+    @media (prefers-reduced-motion: no-preference) {
+        &:active { scale: .98; }
+    }
+}
+
+.cue { margin: 16px 0 0 auto; }

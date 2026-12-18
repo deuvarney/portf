@@ -197,3 +197,42 @@
     background: #fff;
     padding: 24px !important;
 }
+
+// says at rest that a card or heading opens something, for touch screens with
+// no hover. It fills in when its link is pointed at, focused or pressed
+.openCue {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    min-height: 30px;
+    padding: 3px 14px;
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
+    font-family: var(--font-body), sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color .2s, color .2s;
+
+    svg {
+        font-size: 1rem;
+        transition: translate .2s;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+
+        svg { transition: none; }
+    }
+}
+
+a:hover .openCue,
+a:focus-visible .openCue,
+a:active .openCue {
+    background: var(--accent);
+    color: var(--on-accent);
+
+    svg { translate: 3px 0; }
+}
