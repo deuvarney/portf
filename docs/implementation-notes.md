@@ -71,7 +71,7 @@ Found on a phone using the computer's network address: `navigator.clipboard` is 
 ## Vercel Analytics and Speed Insights (#34, #35)
 
 - `<Analytics />` and `<SpeedInsights />` are in `app/layout.tsx`, from the packages' `/next` entry points, which report routes such as `/history/[company]` rather than each address.
-- Both load their script from `/_vercel/...`, which only exists on a Vercel deployment with the feature turned on in the dashboard. Under `next start` those requests return 404; that is expected.
+- Both need the feature turned on in the Vercel dashboard. On Vercel the scripts load from generated paths, such as `/<hash>/script.js`. A local build asks for `/_vercel/...` instead, which returns 404 under `next start`; that is expected.
 - `next dev` loads debug versions from `va.vercel-scripts.com` instead.
 - Checked on a local production build: a page view is queued for each navigation, back included. Nothing can be checked as received until deployed.
 
