@@ -77,9 +77,21 @@ The repo has no automated tests yet. These cases describe how the site behaves a
 | ID | Case | Expected | Status |
 | --- | --- | --- | --- |
 | E1 | Heading | Accessible name "Hi there, I am Deuvarney" | ○ |
-| E2 | Rotating words and beams | Both animate | ✓ |
+| E2 | Rotating words | Animate | ✓ |
 | E3 | Avatar | Tilts with the pointer | ○ |
 | E4 | Each featured card | Opens its role page with the project about 80px from the top, both by click and direct URL. The last project may stop lower if the page runs out of scroll | ✓ |
+| E5 | Sky in each theme | Light: sun with beams and flare, clouds gold on the sun's side, birds. Twilight: half-set sun with pulsing glow, lit clouds, V of birds, no background beams. Dark: moon, stars, comets, two owls | ✓ |
+| E6 | Change theme | Sun and moon travel to their new places and scenes fade | ✓ |
+| E7 | Hidden scenes | Not visible and not animating (regression: the sunset glow showed in every theme); the moon's phases run only in Dark | ✓ |
+| E8 | Moon phases | Crescent, half, full and back, lit from the right while growing | ✓ |
+| E9 | Sky under reduced motion | A still picture per theme, in place at once, no parallax | ✓ |
+| E10 | Scroll the top section | Sky layers lag slightly; the twilight sun stays half visible | ✓ |
+| E11 | Sky at 320, 390 and 1200px | No sideways scrolling; hills, sun and trees don't sit on text | ✓ |
+| E12 | Sunset clouds as they move | Color follows nearness to the sun; the light inside them doesn't move | ✓ |
+| E13 | Load the home page | Sky appears once the browser is idle; the sun or moon comes into place from the right | ✓ |
+| E14 | Sunset light | Appears only after the sun arrives, on load and on theme change; leaves at once | ✓ |
+| E15 | Switch theme while the sun or moon is coming in | No jump; the sunset light still waits | ✓ |
+| E16 | Daytime light | Beams and flare wait for the sun, and are gone in other themes | ✓ |
 
 ## F. Work history, education, contact, projects
 
