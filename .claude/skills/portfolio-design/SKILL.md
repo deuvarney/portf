@@ -24,6 +24,7 @@ Don't revisit these unless the owner brings them up.
 - **The contact page has two versions** while the new one is on trial. See "Contact page" below.
 - Company page: "About the company" comes first, then roles as a timeline, with the current role more prominent.
 - Award year chips look different from skill chips. Chips are labels: no pointer cursor.
+- **Linked cards and headings say so without hover**, with a `ui.openCue` pill ("View role", "View company"). The timeline logo opens its company too.
 - Primary actions (Send email, Call, View my work, Try it) are filled blue. Secondary ones (Copy, Code) are outlined.
 
 ## Theming
@@ -83,6 +84,10 @@ Animation notes:
 - A `Bubble` takes its next line on `animationiteration`, so its keyframes must start invisible.
 - Artwork is an `<object>`, not an `<img>`, so its built-in SVG animation can be paused for reduced motion.
 
+## Header name
+
+Clicking it plays `components/Appbar/Wordmark`: the dot leaps back to the "D", hops along the letters (each dips and flashes the accent), takes five shrinking bounces past the end and rolls home. Timings are the constants and the `bounces` list at the top of the file. Check 320px: the bounces must not reach the header buttons.
+
 ## Traps that have already caught us
 
 Each of these broke something once.
@@ -95,6 +100,7 @@ Each of these broke something once.
 - In a list with chips inside, style the items with `> li`, or chip `<li>`s inherit the styles.
 - The global `*` reset has no specificity, so class rules don't need `!important`. Use it only to beat another class or MUI.
 - `Banner` uses `min-height` so long titles on phones aren't clipped.
+- An element has one `animation`. Put a looping effect on a child of anything with `data-enter` or `data-reveal`.
 - `navigator.clipboard` doesn't exist over plain `http` on a network address (testing from a phone). Copy with `saveToClipboard`, which falls back.
 - In a CSS module, one class name used for two things styles both. `.phone` on the handset and on the box around it made the two shake on top of each other.
 
@@ -106,10 +112,10 @@ There are no automated tests yet (#24). `docs/test-cases.md` lists the behavior 
 2. In a real browser: all three themes; 320px, 390px and 1200px; reduced motion on; no console errors; no sideways scrolling.
 3. For motion or navigation: scroll down and back up (nothing stays invisible), then follow links and use back/forward.
 
-To check an animation at a given moment, pause `document.getAnimations()` and set `currentTime`.
+To check an animation at a given moment, pause `document.getAnimations()` and set `currentTime`. More techniques are at the end of `docs/implementation-notes.md`.
 
 So far only Chrome has been tested. Say so when Safari, Firefox or a real phone haven't been tried.
 
 ## Open follow-ups
 
-Look at the GitHub issues before proposing something new. Among them: sun, clouds and moon on the homepage (#15), flashlight (#19), Storybook (#21), documentation (#22), image placeholders and sizes (#25), Dependabot (#26).
+Look at the GitHub issues before proposing something new. Among them: sun, clouds and moon on the homepage (#15), flashlight (#19), Storybook (#21), documentation (#22), image placeholders and sizes (#25), Dependabot (#26), clickable work history images (#31), a sliding nav highlight (#32), Vercel Analytics and Speed Insights (#34, #35), accelerometer support (#36).

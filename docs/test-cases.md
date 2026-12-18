@@ -53,6 +53,9 @@ The repo has no automated tests yet. These cases describe how the site behaves a
 | C4 | Reload after choosing a theme | Same theme, rendered by the server with no flash | ✓ (theme kept) / ○ (flash) |
 | C5 | First visit, no cookie | Twilight | ✓ |
 | C6 | Name on the home page with the OS in light mode | Visible in every theme (regression, #6) | ○ |
+| C7 | Click the name in the header | The dot hops along the letters, bounces past the end and returns, also during a page change | ✓ |
+| C8 | Click the name under reduced motion | No movement; still goes to the home page | ✓ |
+| C9 | Click the name at 320px | The bounces stay clear of the header buttons | ✓ |
 
 ## D. Mobile menu (≤800px)
 
@@ -85,6 +88,7 @@ The repo has no automated tests yet. These cases describe how the site behaves a
 | F1 | History at 320 and 390px | Each company name is beside its logo, vertically centered | ✓ |
 | F2 | "Experience" breadcrumb | Lands on `/history#<company>` with the company near the top (88px; lower for the last one) | ✓ |
 | F3 | Hover a company name | Underline draws, arrow steps forward, logo grows | ✓ |
+| F3a | Company names and role cards without hover | Show "View company" or "View role"; the timeline logo opens the company | ✓ |
 | F4 | Chips | Default cursor; year chips look different from skill chips | ✓ (cursor) |
 | F5 | Education banner at 320px | School logo does not overlap the title | ✓ |
 | F6 | Copy email or phone | Clipboard holds the value; label reads "Copied" for 2s, then "Copy" | ✓ |

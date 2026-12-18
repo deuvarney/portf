@@ -22,9 +22,20 @@ yarn build    # type check, lint and production build; run before calling work d
 - Commit or push only when asked. Work on a branch and open pull requests against `dev_v1`, the default branch.
 - Say so before removing or replacing anything visual. Effects and logos that looked optional have turned out to matter.
 - Ideas for "later" become GitHub issues titled `Follow-up: ...`.
+- Update the docs with each change, before moving on to the next: rules in the skill, how it was built in `docs/implementation-notes.md`, behavior to protect in `docs/test-cases.md`.
 - When asked what you think, give a recommendation and wait before building.
 - The repository is public. Keep personal details out of code comments, docs and issues.
 - Untracked files under `src/app/` (such as `todo/` or `site.webmanifest`) are the owner's work in progress: leave them out of commits. An empty `page.tsx` among them makes a local `yarn build` fail.
+
+## How a change goes from idea to `dev_v1`
+
+1. Bigger or visual ideas: recommend, then prototype where it can't affect the live page.
+2. Check it in a browser (see the skill), and say what wasn't tried.
+3. When asked to commit: branch from the latest `origin/dev_v1`, one commit per concern, then a pull request.
+4. When asked to merge: wait for the Vercel check, then merge with a merge commit. Merging triggers a deployment.
+5. Tick or close issues only once the change is merged.
+
+`docs/implementation-notes.md` records how past changes were built and checked.
 
 ## Where things are
 
@@ -39,6 +50,8 @@ yarn build    # type check, lint and production build; run before calling work d
 | Theme colors and site-wide motion | `src/app/globals.css` |
 | Shared page, card, chip and button styles | `src/styles/ui.module.scss` |
 | Header, navigation, mobile menu | `src/components/Appbar` |
+| Animation on the name in the header | `src/components/Appbar/Wordmark.tsx` |
+| How past changes were built / behavior to test | `docs/implementation-notes.md`, `docs/test-cases.md` |
 | Page transitions / scroll reveal | `src/components/PageTransitions`, `src/components/ScrollReveal` |
 
 Some components in `src/components` are no longer used. Don't build on them, and don't delete them unasked (#12).
