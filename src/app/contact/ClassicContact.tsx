@@ -16,9 +16,16 @@ const links = [
 export default function ClassicContact() {
     return (
         <main className={`${ui.page} ${styles.page}`}>
-            <aside className={styles.preview} aria-label="New contact page" data-enter="1">
-                <p><span className={styles.newTag}>New</span> There&apos;s a livelier contact page to try.</p>
-                <VersionSwitch to="new" />
+            {/* the entrance is on the outer element, so it doesn't replace the glow */}
+            <aside aria-label="New contact page" data-enter="1">
+                <div className={styles.preview}>
+                    <span className={styles.previewIcon} aria-hidden="true"><Email /></span>
+                    <div className={styles.previewText}>
+                        <p className={styles.previewTitle}><span className={styles.newTag}>New</span> A livelier contact page</p>
+                        <p className={styles.previewHint}>Flying envelopes, a ringing phone and a few bad jokes.</p>
+                    </div>
+                    <VersionSwitch to="new" />
+                </div>
             </aside>
             <h1 className={ui.pageTitle} data-enter="1">Let&apos;s talk</h1>
             <p className={ui.lead} data-enter="2">Email is the best way to reach me.</p>

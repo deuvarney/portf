@@ -3,7 +3,7 @@
 import { useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { deleteCookie, setCookie } from 'cookies-next';
-import { Undo } from '@mui/icons-material';
+import { ArrowForward, Undo } from '@mui/icons-material';
 
 import ui from '@/styles/ui.module.scss';
 import styles from './styles.module.scss';
@@ -25,7 +25,7 @@ export default function VersionSwitch({ to }: { to: 'new' | 'classic' }) {
 
     return (
         <button type="button" className={to === 'new' ? ui.buttonPrimary : `${ui.button} ${styles.switchBack}`} onClick={onClick} disabled={pending}>
-            {to === 'new' ? 'Try it' : <><Undo /> Switch back to classic</>}
+            {to === 'new' ? <>Try it <ArrowForward /></> : <><Undo /> Switch back to classic</>}
         </button>
     );
 }
