@@ -95,6 +95,7 @@ Each of these broke something once.
 - In a list with chips inside, style the items with `> li`, or chip `<li>`s inherit the styles.
 - The global `*` reset has no specificity, so class rules don't need `!important`. Use it only to beat another class or MUI.
 - `Banner` uses `min-height` so long titles on phones aren't clipped.
+- `navigator.clipboard` doesn't exist over plain `http` on a network address (testing from a phone). Copy with `saveToClipboard`, which falls back.
 - In a CSS module, one class name used for two things styles both. `.phone` on the handset and on the box around it made the two shake on top of each other.
 
 ## Checking a change

@@ -88,6 +88,7 @@ The repo has no automated tests yet. These cases describe how the site behaves a
 | F4 | Chips | Default cursor; year chips look different from skill chips | ✓ (cursor) |
 | F5 | Education banner at 320px | School logo does not overlap the title | ✓ |
 | F6 | Copy email or phone | Clipboard holds the value; label reads "Copied" for 2s, then "Copy" | ✓ |
+| F6a | Copy over plain `http` on a network address | Still copies (no `navigator.clipboard` there) | ✓ |
 | F7 | Email and phone links | `mailto:` and `tel:`; "Send email" and "Call" are filled, "Copy" outlined | ✓ |
 | F8 | Phone number | The stand-in `+1 (123) 456-7890` | ✓ |
 | F9 | Projects list | 8 projects, Asteroids featured first | ✓ |
