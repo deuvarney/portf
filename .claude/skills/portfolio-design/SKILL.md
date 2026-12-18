@@ -111,6 +111,7 @@ The new page (`app/contactBeta`) is four panels, one open at a time: side by sid
 Animation notes:
 
 - The envelope's parts share one 9s loop. `SEALED` in `Hero.tsx` must match the point in `hero.module.scss` where it is sealed, because "Send email" skips to it.
+- The envelope flies a percentage of the panel's width, so its stage spans the panel. Don't switch it back to `cqw`.
 - A `Bubble` takes its next line on `animationiteration`, so its keyframes must start invisible.
 - Artwork is an `<object>`, not an `<img>`, so its built-in SVG animation can be paused for reduced motion.
 
@@ -132,6 +133,8 @@ Each of these broke something once.
 - `Banner` uses `min-height` so long titles on phones aren't clipped.
 - An element has one `animation`. Put a looping effect on a child of anything with `data-enter` or `data-reveal`.
 - `navigator.clipboard` doesn't exist over plain `http` on a network address (testing from a phone). Copy with `saveToClipboard`, which falls back.
+- Chrome keeps the `cqw` values in a moving `translate` or `transform` from when the animation started. If the container is still growing, the distance stays short. Use a percentage of the moving element instead.
+- Computed styles showed the right distance while the screen didn't. Check motion with screenshots taken during normal playback.
 - In a CSS module, one class name used for two things styles both. `.phone` on the handset and on the box around it made the two shake on top of each other.
 
 ## Checking a change

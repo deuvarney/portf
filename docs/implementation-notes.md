@@ -19,6 +19,8 @@ The route each change took, what went wrong on the way and how it was checked. D
 - Pictures are CSS keyframes on inline SVG. Speech bubbles are HTML, so their text stays readable at any picture size.
 - The tall artwork was generated once from shapes in the wide files. The script isn't in the repo, so edit the files directly.
 
+**Fixed later: the envelope faded out and back in while still in view.** After switching tabs, Chrome drew it moving about 230px when the styles said 580px: it kept the `cqw` distance from when the panel was still narrow. The stage now spans the panel and the keyframes use `50%`. Reproduced and checked with screenshots during normal playback. WebKit's computed positions were right before the fix; its drawn frames weren't compared.
+
 **Went wrong.**
 - The phone shook far too hard: `.phone` named both the handset and the box around it.
 - An envelope that loops and also takes off on "Send email" could get out of step. The button now jumps the loop's own clock to the sealed moment.

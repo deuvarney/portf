@@ -81,13 +81,16 @@
 
 .flight { height: 100%; }
 
+// the stage spans the panel, so the flight's percentages are of the panel's width
+.email .stage { max-width: none; }
+
 // delivery updates, centred above the envelope; only seen while it is in motion
 .bubble.caption {
     left: 0;
     right: 0;
     top: 4%;
     margin: auto;
-    max-width: 92%;
+    max-width: min(92%, 350px);
     text-align: center;
     border-radius: 999px;
     opacity: 0;
@@ -210,14 +213,15 @@
 }
 
 // wind up, leave by the right edge, come back in from the left.
-// cqw is the width of the panel, so it clears the edge at any size
+// Don't measure this in cqw: Chrome keeps the value from when the animation
+// started, while the opening panel was still narrow
 @keyframes flight {
     0%, 66% { translate: 0 0; rotate: 0deg; opacity: 1; }
     69% { translate: -18px 6px; rotate: 6deg; }
-    78% { translate: calc(50cqw + 200px) -50px; rotate: -12deg; opacity: 1; }
-    78.5% { translate: calc(50cqw + 200px) -50px; opacity: 0; }
-    79% { translate: calc(-50cqw - 200px) 30px; rotate: -8deg; opacity: 0; }
-    80% { translate: calc(-50cqw - 200px) 30px; opacity: 1; }
+    78% { translate: calc(50% + 200px) -50px; rotate: -12deg; opacity: 1; }
+    78.5% { translate: calc(50% + 200px) -50px; opacity: 0; }
+    79% { translate: calc(-50% - 200px) 30px; rotate: -8deg; opacity: 0; }
+    80% { translate: calc(-50% - 200px) 30px; opacity: 1; }
     93% { translate: 10px 0; rotate: 3deg; }
     97%, 100% { translate: 0 0; rotate: 0deg; }
 }
