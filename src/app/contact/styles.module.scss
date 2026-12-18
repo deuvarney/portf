@@ -31,24 +31,90 @@
     margin-top: 20px;
 }
 
-// the invitation to try the new page
+// the invitation to try the new page: meant to catch the eye
+@property --glint {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+}
+
 .preview {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 28px;
-    padding: 12px 12px 12px 18px;
-    border: 1px solid var(--accent);
-    border-radius: 16px;
-    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
-    line-height: 1.5;
+    gap: 16px;
+    margin-bottom: 36px;
+    padding: 20px;
+    border: 3px solid transparent;
+    border-radius: 20px;
+    // the second layer only shows through the border, as a light going round it
+    background:
+        linear-gradient(135deg, color-mix(in srgb, var(--accent) 24%, var(--surface)), var(--surface) 70%) padding-box,
+        conic-gradient(from var(--glint), var(--accent), color-mix(in srgb, var(--accent) 25%, var(--surface)) 30%, var(--accent) 50%, color-mix(in srgb, var(--accent) 25%, var(--surface)) 80%, var(--accent)) border-box;
+    box-shadow: 0 0 28px color-mix(in srgb, var(--accent) 35%, transparent);
+
+    > button {
+        min-height: 52px;
+        padding-inline: 28px;
+        font-size: 1.05rem;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        animation: glint 4s linear infinite, glow 2s ease-in-out infinite;
+    }
+}
+
+@keyframes glint {
+    to { --glint: 360deg; }
+}
+
+@keyframes glow {
+    50% { box-shadow: 0 0 48px color-mix(in srgb, var(--accent) 60%, transparent); }
+}
+
+.previewIcon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+
+    svg { font-size: 1.8rem; }
+
+    @media (prefers-reduced-motion: no-preference) {
+        animation: nudge 3s ease-in-out infinite;
+    }
+}
+
+// a little shake now and then
+@keyframes nudge {
+    0%, 70%, 100% { rotate: 0deg; scale: 1; }
+    75%, 85% { rotate: -14deg; scale: 1.12; }
+    80%, 90% { rotate: 14deg; scale: 1.12; }
+}
+
+.previewText {
+    flex: 1 1 180px;
+    line-height: 1.4;
+}
+
+.previewTitle {
+    font-family: var(--font-heading), sans-serif;
+    font-size: clamp(1.15rem, 3.5vw, 1.4rem);
+    font-weight: 700;
+}
+
+.previewHint {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: .92rem;
 }
 
 .newTag {
     display: inline-block;
-    margin-right: 8px;
+    margin-right: 6px;
     padding: 1px 10px;
     border-radius: 999px;
     background: var(--accent);
@@ -56,6 +122,14 @@
     font-size: .75rem;
     font-weight: 700;
     text-transform: uppercase;
+    vertical-align: middle;
+}
+
+@media (max-width: 700px) {
+    .preview > button {
+        width: 100%;
+        justify-content: center;
+    }
 }
 
 // doubled to outrank the shared button's size; kept small so the panels get the room
