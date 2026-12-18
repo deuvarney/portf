@@ -40,6 +40,9 @@ Don't revisit these unless the owner brings them up.
 
 - Only the hills are in the server's page. The rest is drawn when the browser is idle, and the sun or moon then comes in from the right (`useArrival`).
 - The sun's light (sunset glow, daytime beams and flare) appears after it has arrived, on load and on theme change.
+- On load the sun or moon takes 2.5s to arrive; quicker looked jumpy.
+- The lens flare stays slow and soft. A faster, stronger one was too much.
+- Keep the daytime and sunset birds low in the sky. Near the top they looked too high.
 - The sky keeps running when scrolled: the page is too short for pausing it to matter.
 - The sky colors are the theme's `--sky-1..3`. The sunset sky stays blue, with red only around the sun and along the horizon. The sun, moon, clouds, sunset glow, owl eyes and comets are artwork, so they use hex values.
 - The sun and moon sit toward the right, partly over the avatar's column, so the hero has extra top padding to keep them clear of it.
@@ -145,4 +148,4 @@ So far only Chrome has been tested. Say so when Safari, Firefox or a real phone 
 
 ## Open follow-ups
 
-Look at the GitHub issues before proposing something new. Among them: sun, clouds and moon on the homepage (#15), flashlight (#19), Storybook (#21), documentation (#22), image placeholders and sizes (#25), Dependabot (#26), clickable work history images (#31), a sliding nav highlight (#32), Vercel Analytics and Speed Insights (#34, #35), accelerometer support (#36).
+Look at the GitHub issues before proposing something new. Among them: flashlight (#19), Storybook (#21), documentation (#22), image placeholders and sizes (#25), Dependabot (#26), clickable work history images (#31), a sliding nav highlight (#32), using the Speed Insights results (#11, #35), accelerometer support (#36), a 404 page animation (#40).

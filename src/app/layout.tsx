@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { Inter, Space_Grotesk } from 'next/font/google'
 import { cookies } from 'next/headers'
+import { Analytics } from '@vercel/analytics/next'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 import './globals.css'
 import AppHeaders from '@/components/AppHeaders'
 import PageTransitions from '@/components/PageTransitions'
@@ -34,6 +36,9 @@ export default function RootLayout({
             <ScrollReveal />
             <PageTransitions />
         </ThemeProvider>
+        {/* visitor counts and real-visitor speed; they only report once deployed on Vercel */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )

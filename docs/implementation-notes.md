@@ -68,6 +68,13 @@ Found on a phone using the computer's network address: `navigator.clipboard` is 
 - A day cloud's gold edge uses the sunset clouds' trick, through a mask that is a blurred stroke inside the cloud's outline.
 - To see a moon phase, `pauseAnimations()` on its `<svg>` and `setCurrentTime()`.
 
+## Vercel Analytics and Speed Insights (#34, #35)
+
+- `<Analytics />` and `<SpeedInsights />` are in `app/layout.tsx`, from the packages' `/next` entry points, which report routes such as `/history/[company]` rather than each address.
+- Both load their script from `/_vercel/...`, which only exists on a Vercel deployment with the feature turned on in the dashboard. Under `next start` those requests return 404; that is expected.
+- `next dev` loads debug versions from `va.vercel-scripts.com` instead.
+- Checked on a local production build: a page view is queued for each navigation, back included. Nothing can be checked as received until deployed.
+
 ## How changes were checked
 
 There are no automated tests yet (#24), so these were throwaway scripts driving headless Chrome through its DevTools protocol.
@@ -77,4 +84,6 @@ There are no automated tests yet (#24), so these were throwaway scripts driving 
 - **Things on a timer or a loop:** raise `playbackRate` and read the text a few times.
 - **Phone-over-network behavior:** open the dev server by the computer's network address, not `localhost`.
 - **Copy:** use real mouse events. Headless Chrome refuses the older copy command for scripted clicks. Capture the `copy` event and cancel it, so the real clipboard isn't touched.
+- **Several scripts at once:** give each its own debugging port. Shared ports mixed up their results.
+- **Timings:** runs vary. Don't claim a speed-up smaller than the spread between repeated runs.
 - **Cached route types:** after deleting a route, `tsc` can fail on `.next/types`. Delete that route's folder there.
