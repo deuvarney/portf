@@ -86,6 +86,27 @@ Found on a phone using the computer's network address: `navigator.clipboard` is 
 - With `endless`, `used` starts again once every act has played, keeping the last one so it can't play twice running.
 - A 3s hold clears the memory. The click that follows letting go is stopped in the capture phase, before the element's own handler. It works with a mouse or a finger, not the keyboard.
 
+## Character and holiday scenes (#47)
+
+- `SceneLoader` checks the width and path, waits for the page's `load` and then an idle moment (at most 2s more, the timeout in `whenIdle`), then loads `SceneStage`. Each piece of art is downloaded only if drawn.
+- `drawVisit` (`rules.ts`) returns the facts, one body, at most one hat and a list of things; `SceneStage` only draws them. Santa is drawn first and items with `not` look back at what is already there, so the order of `ITEMS` matters.
+- `rules.ts` has no imports, so `scripts/check-scene-rules.mjs` can run it directly with Node, which strips the types.
+- What stands on the ground is portalled into `[data-scene-slot]`, between the hills and the trees. Buttons go outside the sky, which takes no clicks.
+- The sky's own layers are switched off with `:has`. `data-backdrop`, on the beach or North Pole art, fades out the hills. `data-no-trees` and `data-no-birds` come from the draw itself, so they are in place before any art has downloaded.
+- While a scene is on its way, `SceneLoader` renders `data-scene-pending`. `useArrival` watches for it to go before drawing the sky, so the sun or moon comes in over the scene's own horizon; after 4s it gives up waiting. The same marker keeps trees and birds hidden if that happens. It goes once the scene is drawn. Before this, the owls appeared and then vanished when the beach or North Pole arrived. The hills are in the server's page, so they still cross-fade.
+- Beach and North Pole centrepieces are placed from the middle of the window (`calc(50% ...)`), which keeps them in the gap between the words and the portrait from 801px up. Things behind the portrait are meant to be.
+- The owl trees are 240px wide (170px up to 1100px), and nearly the whole height of a snowman. When there is a snowman on the hills the character stands at 34% rather than 25%, to leave him a clear spot.
+- Palm fronds are drawn from each one's spine (`palmShape.ts`), and the bulbs hang along the same curves.
+- The character is a small state machine: away, walk in, look up, talk and pause, goodbye, walk out. A scene reacts through `onPhase`, and can speak through `say`, which holds the script while the character stands. It must not hold a walk: an early version restarted the walk timer on every lyric.
+- A `greeting` is said first and doesn't count against the scene's number of lines.
+- `useGestures` draws the arm and eyes straight to the page each frame. While Santa is overhead the eyes follow him.
+- The goodbye wave is a second right arm (`.waveArm`), swapped in for the hanging one: only its forearm moves, about the elbow. Rotating the hanging arm at the shoulder left the elbow bent the wrong way. Flurry's waving and head tapping work the same way.
+- The tune is synthesized with Web Audio (`useCarol`), so there is no audio file. Lyrics and lights run on timers whether or not sound was asked for.
+- Falling snow is three sliding background tiles, so it costs the main thread nothing.
+- Measured in headless Chrome with the processor slowed 4x, before the North Pole and Flurry: the main thread was about 19% busy with the sky alone at night, 28% with the northern lights; the beach with its lights off measured the same as the sky alone. Graphics cost wasn't measured (#56).
+- `/auroraBeta` and `/rocketBeta` are earlier prototypes, with their own controls. The rocket isn't a scene yet.
+- Preview from the console on `/home` or `/sceneBeta`: `dispatchEvent(new CustomEvent('scene:set', { detail: { scene: 'northpole', weather: 'snow', with: { flurry: true, santaFlight: true } } }))`.
+
 ## Vercel Analytics and Speed Insights (#34, #35)
 
 - `<Analytics />` and `<SpeedInsights />` are in `app/layout.tsx`, from the packages' `/next` entry points, which report routes such as `/history/[company]` rather than each address.

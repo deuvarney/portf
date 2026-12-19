@@ -38,7 +38,7 @@ Don't revisit these unless the owner brings them up.
 | Twilight | Sun half set behind the hills with a pulsing red-orange glow and sunbeams, sunlit clouds at three depths, birds migrating in a V, first stars |
 | Dark | Cratered moon turning and going through its phases, stars, comets, an owl in each of two trees |
 
-- Only the hills are in the server's page. The rest is drawn when the browser is idle, and the sun or moon then comes in from the right (`useArrival`).
+- Only the hills are in the server's page. The rest is drawn when the browser is idle and any scene has been chosen, and the sun or moon then comes in from the right (`useArrival`).
 - The sun's light (sunset glow, daytime beams and flare) appears after it has arrived, on load and on theme change.
 - On load the sun or moon takes 2.5s to arrive; quicker looked jumpy.
 - The lens flare stays slow and soft. A faster, stronger one was too much.
@@ -56,6 +56,42 @@ Don't revisit these unless the owner brings them up.
 - A hidden scene sets `--play: paused` so it stops animating. Turn it to `running` in the theme that shows it.
 - Don't animate `opacity` on a layer that themes hide with `opacity: 0`: the animation wins. Animate a child.
 - The hero has extra bottom padding (`--horizon`) for the hills and trees, so they never sit behind text.
+
+## Scenes and the character
+
+`app/home/scenes` adds things on top of the sky (#47). `/sceneBeta` plays any scene, weather, outfit or date.
+
+**`rules.ts` decides what may appear. Put new conditions there, not in components.**
+
+- A visit is a few facts: place, weather, climate, ground, time of day (the theme) and occasion (the date).
+- A **scene** is what the visit is about and where it takes place. **Items** are everything in it: clothes, hats, props and passers-by.
+- Every item says what it needs. A scene can override that with `always` and `never`; `never` wins.
+- A scene's date and time limits always hold, even when it is asked for by name.
+- Clothes and hats are separate, so the place picks the clothes and the occasion picks the hat.
+- After changing the rules, run `yarn check:scenes`, and add a line there for any new thing that must never happen.
+
+| Scene | Place | When |
+| --- | --- | --- |
+| A plain visit | hills | Always |
+| Northern lights | hills | Night, **never over the holidays** |
+| Tropical Christmas: a whistled "O Christmas Tree" and a palm in lights | beach | December up to the 25th, Twilight and Night |
+| North Pole: mountains, the pole, Santa's workshop, a reindeer | North Pole | December and up to January 6 |
+
+Keep one big effect to a scene: the northern lights over the North Pole was too much.
+
+- **Bare hills stay ordinary.** The snowman, cabin, signpost, candy canes and Flurry need snow on the ground. A clear holiday visit has the clothes, the greeting and perhaps Santa.
+- **Weather:** it snows on some holiday visits to the hills (most on December 24 and 25), usually at the North Pole, never on the beach. Snow lies on the ground too, and the birds stay down.
+- **Santa flies over** at Twilight and Night, December 1 to 25, likelier each day, on any scene. He is silent. On a plain visit the character can't believe he is real.
+- **Flurry** is an original snowman who comes to life on about a third of holiday visits with snow on the ground, standing in for the ordinary one. He leans, turns, waves, taps his head and talks, but never over the character.
+- **A scene somewhere else has to look like it all the way through:** its own ground and horizon in place of the hills and owl trees, clothes that suit it, and large centrepieces (the palm is about twice the character's height).
+- **The character** (`sky/Character.tsx`) is a cartoon of the owner. It walks in once, says a few lines and leaves. The jokes are part of the design. Over the holidays **the first thing it says is always a greeting** (`greeting` in `lines.ts`).
+- It walks **behind** the trees: put anything that stands on the hill in the sky's `[data-scene-slot]`, not over the sky. The trees are wide, so keep things that matter clear of them.
+- It waits while a nudge is showing, and until its spot is on screen.
+- Scenes **load only after the page has loaded and the browser is idle** (`SceneLoader`).
+- **Nothing should appear only to be taken away.** Where a scene is coming, the sun, moon and the rest of the sky wait until it is drawn (4s at most), and trees, owls and birds then show only if the rules allow them.
+- Scene extras are **left off windows 800px and narrower**, and aren't downloaded there. Don't spend effort making them work on phones.
+- Sound plays only when asked for, with a button.
+- Art is original: our own snowman rather than Frosty, no red-nosed reindeer, no branding from the ad that inspired the palm.
 
 ## Nudges
 
