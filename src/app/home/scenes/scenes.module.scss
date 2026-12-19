@@ -1,0 +1,123 @@
+// Seasonal things in the homepage sky. Their colors are artwork
+
+/* ---- snow ---- */
+
+.snow {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+
+    i {
+        position: absolute;
+        // one tile taller than the sky, so sliding by a tile loops without a seam
+        inset: calc(var(--tile) * -1) 0 0;
+        background-image:
+            radial-gradient(circle at 20% 15%, var(--flake) var(--r), transparent calc(var(--r) + 0.5px)),
+            radial-gradient(circle at 75% 35%, var(--flake) var(--r), transparent calc(var(--r) + 0.5px)),
+            radial-gradient(circle at 45% 62%, var(--flake) var(--r), transparent calc(var(--r) + 0.5px)),
+            radial-gradient(circle at 90% 85%, var(--flake) var(--r), transparent calc(var(--r) + 0.5px));
+        background-size: var(--tile) var(--tile);
+    }
+
+    i:nth-child(1) { --tile: 190px; --r: 1px; --time: 16s; opacity: 0.6; }
+    i:nth-child(2) { --tile: 260px; --r: 1.6px; --time: 13s; opacity: 0.75; background-position: 90px 40px; }
+    i:nth-child(3) { --tile: 370px; --r: 2.4px; --time: 11s; opacity: 0.9; background-position: 200px 130px; }
+
+    --flake: #fff;
+}
+
+// white flakes are lost against the daytime sky
+:global(.app-theme-light) .snow { --flake: #8fb2dc; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .snow i { animation: fall var(--time) linear infinite; }
+}
+
+/* ---- the village on the hill ---- */
+
+.village {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    --grow: 1;
+
+    @media (max-width: 1100px) { --grow: 0.75; }
+}
+
+.prop {
+    position: absolute;
+    bottom: 12px;
+    overflow: visible;
+}
+
+.window { filter: drop-shadow(0 0 5px rgba(255, 200, 80, 0.9)); }
+
+/* ---- Santa ---- */
+
+.flight {
+    position: absolute;
+    top: 34px;
+    left: 100%;
+    width: 250px;
+    filter: drop-shadow(0 0 7px rgba(255, 236, 190, 0.55));
+
+    svg { display: block; width: 100%; overflow: visible; }
+
+    // across from right to left, rising and dipping
+    animation: cross-sleigh 19s linear forwards, bob-sleigh 3.2s ease-in-out infinite alternate;
+}
+
+.legs {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: gallop 0.45s ease-in-out infinite alternate;
+}
+
+.sparkle { animation: glint 0.5s ease-in-out infinite alternate; }
+
+/* ---- the palm ---- */
+
+// centered on the gap between the words and the portrait: the crown is 130px in from its left
+.palm {
+    position: absolute;
+    left: calc(50% - 70px);
+    bottom: 2px;
+    width: 260px;
+    overflow: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .palm { animation: palm-in 0.9s ease both; }
+    .palm[data-all] {
+        .bulb { animation: twinkle-bulb 0.9s ease-in-out infinite alternate; }
+        .star { filter: drop-shadow(0 0 8px #ffd34d); animation: twinkle-bulb 0.7s ease-in-out infinite alternate; }
+    }
+}
+
+// over the hero's text block, so it can be pressed
+.listen {
+    position: absolute;
+    left: calc(50% + 128px);
+    bottom: 4px;
+    z-index: 2;
+    padding: 2px 10px;
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--accent);
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover { background: var(--accent); color: var(--on-accent); }
+}
+
+@keyframes palm-in { from { opacity: 0; } }
+@keyframes fall { to { translate: 0 var(--tile); } }
+@keyframes cross-sleigh { to { left: -300px; } }
+@keyframes bob-sleigh { from { translate: 0 -10px; rotate: 2deg; } to { translate: 0 14px; rotate: -2deg; } }
+@keyframes gallop { from { rotate: 14deg; } to { rotate: -14deg; } }
+@keyframes glint { to { opacity: 0.2; } }
+@keyframes twinkle-bulb { to { opacity: 0.45; } }

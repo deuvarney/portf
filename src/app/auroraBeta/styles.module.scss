@@ -27,7 +27,11 @@
         color: var(--text);
         font: inherit;
         cursor: pointer;
+
+        &:disabled { opacity: 0.4; cursor: default; }
     }
+
+    p { margin: 0; max-width: 330px; }
 }
 
 .row {
