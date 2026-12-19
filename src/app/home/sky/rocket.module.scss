@@ -1,0 +1,411 @@
+// The rocket on the far hill. Colors of the rocket and its fire are artwork
+
+.art, .pad {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    // where the booster stands
+    --pad-x: calc(50% + 45px);
+    --pad-y: 66px;
+
+    // the chips reach further across a smaller window, so the tower stands a little lower
+    @media (max-width: 1100px) { --pad-y: 48px; }
+
+    // left off phones and narrow windows, where there's no open sky for it
+    @media (max-width: 800px) { display: none; }
+}
+
+.art {
+    z-index: 0;
+    overflow: hidden;
+    container-type: size;
+    // how far the launch carries before the stages part
+    // to the left and up, into the open sky beside the avatar
+    --drift: 3cqw;
+    --dx: calc(var(--drift) * -1);
+    --dy: min(calc(100cqh - var(--pad-y) - 120px), 520px);
+    --flight: 17s;
+    --smoke: rgba(255, 214, 225, 0.75);
+
+    i { position: absolute; display: block; }
+}
+
+.pad { z-index: 2; } // above the hero's text block, so the button can be pressed
+
+.hull { fill: #eef1f7; stroke: #39405a; stroke-width: 1; }
+.band { fill: none; stroke: #39405a; stroke-width: 1.6; }
+
+.booster, .upper {
+    position: absolute;
+    left: calc(var(--pad-x) - 6px);
+    width: 12px;
+
+    svg { display: block; width: 100%; height: 100%; overflow: visible; }
+}
+
+// both turn about the middle of the booster, so they stay joined on the way up
+.booster {
+    bottom: calc(var(--pad-y) + 4px);
+    height: 46px;
+}
+
+.upper {
+    bottom: calc(var(--pad-y) + 4px + 46px);
+    height: 28px;
+    transform-origin: 50% calc(100% + 23px);
+}
+
+.flame, .upperFlame {
+    left: 1px;
+    top: 100%;
+    width: 10px;
+    height: 34px;
+    border-radius: 50% 50% 50% 50% / 20% 20% 80% 80%;
+    background: linear-gradient(#fff, #ffd45a 30%, #ff6a1f 65%, transparent);
+    box-shadow: 0 6px 20px 6px rgba(255, 150, 40, 0.55);
+    transform-origin: 50% 0;
+    opacity: 0;
+}
+
+.upperFlame { height: 22px; }
+
+.tower {
+    position: absolute;
+    left: calc(var(--pad-x) - 32px);
+    bottom: var(--pad-y);
+    width: 24px;
+    height: 100px;
+
+    svg {
+        display: block;
+        overflow: visible;
+        fill: none;
+        stroke: color-mix(in srgb, var(--text) 45%, var(--sky-3));
+        stroke-width: 1.5;
+    }
+}
+
+.beacon {
+    left: 10px;
+    top: -11px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #ff4d4d;
+    box-shadow: 0 0 8px 2px rgba(255, 70, 70, 0.8);
+}
+
+// the tower's arms, open until the booster is back
+.arm {
+    left: calc(var(--pad-x) - 12px);
+    width: 22px;
+    height: 3px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--text) 60%, var(--sky-3));
+    transform-origin: 0 50%;
+}
+
+.upperArm { bottom: calc(var(--pad-y) + 40px); rotate: -38deg; }
+.lowerArm { bottom: calc(var(--pad-y) + 33px); rotate: 38deg; }
+
+// The exhaust, drawn once for the whole climb and uncovered from the pad up as the rocket rises
+.trail {
+    position: absolute;
+    left: calc(var(--pad-x) - var(--drift) - 14px);
+    bottom: calc(var(--pad-y) + 8px);
+    width: calc(var(--drift) + 28px);
+    height: 0;
+    overflow: hidden;
+    filter: blur(1.5px);
+    mask-image: linear-gradient(transparent, #000 36px); // soft where it leaves the flame
+
+    &::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: var(--dy);
+        // the nozzle's path: a point for each step of the climb in the keyframes, at the same place
+        // the booster will be. Widest at the pad, where the smoke has had time to spread
+        --mid: calc(100% - 14px);
+        clip-path: polygon(
+            calc(var(--mid) - 11px) 100%,
+            calc(var(--mid) - var(--drift) * 0.0025 - 10px) 95%,
+            calc(var(--mid) - var(--drift) * 0.0484 - 8px) 78%,
+            calc(var(--mid) - var(--drift) * 0.148 - 6px) 61.5%,
+            calc(var(--mid) - var(--drift) * 0.3025 - 4px) 45%,
+            calc(var(--mid) - var(--drift) * 0.6 - 2.5px) 22.5%,
+            calc(var(--mid) - var(--drift) - 1px) 0,
+            calc(var(--mid) - var(--drift) + 7px) 0,
+            calc(var(--mid) - var(--drift) * 0.6 + 7.5px) 22.5%,
+            calc(var(--mid) - var(--drift) * 0.3025 + 8px) 45%,
+            calc(var(--mid) - var(--drift) * 0.148 + 9px) 61.5%,
+            calc(var(--mid) - var(--drift) * 0.0484 + 10px) 78%,
+            calc(var(--mid) - var(--drift) * 0.0025 + 10px) 95%,
+            calc(var(--mid) + 11px) 100%
+        );
+        background: linear-gradient(to top, transparent, var(--smoke) 30%, var(--smoke));
+    }
+}
+
+// the plume lit by a sun that has set for everyone on the ground
+.jelly {
+    position: absolute;
+    left: calc(var(--pad-x) + var(--dx));
+    bottom: calc(var(--pad-y) + var(--dy));
+    width: min(360px, 90cqw);
+    translate: -50% 72%;
+    transform-origin: 50% 20%;
+    filter: blur(1.5px) drop-shadow(0 0 18px rgba(150, 200, 255, 0.55));
+    opacity: 0;
+
+    svg { display: block; width: 100%; }
+}
+
+.steam i {
+    left: var(--pad-x);
+    bottom: calc(var(--pad-y) - 10px);
+    width: 34px;
+    height: 26px;
+    margin-left: -17px;
+    border-radius: 50%;
+    background: var(--smoke);
+    filter: blur(5px);
+    opacity: 0;
+
+    &:nth-child(1) { --to: -46px; }
+    &:nth-child(2) { --to: 42px; }
+    &:nth-child(3) { --to: -22px; }
+    &:nth-child(4) { --to: 20px; }
+}
+
+.boom {
+    left: calc(var(--pad-x) + 16px);
+    bottom: var(--pad-y);
+    width: 60px;
+    height: 44px;
+    margin-left: -8px;
+    border-radius: 50%;
+    background: radial-gradient(#fff, #ffd45a 30%, #ff6a1f 60%, transparent 72%);
+    opacity: 0;
+}
+
+.launch {
+    position: absolute;
+    left: calc(var(--pad-x) - 40px);
+    bottom: calc(var(--pad-y) - 28px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 64px;
+    height: 134px;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    pointer-events: auto;
+
+    span {
+        padding: 2px 10px;
+        border: 1.5px solid var(--accent);
+        border-radius: 999px;
+        background: var(--surface);
+        color: var(--accent);
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    &:hover span { background: var(--accent); color: var(--on-accent); }
+    &:focus-visible { outline: 2px solid var(--accent); }
+
+    &:disabled {
+        cursor: default;
+
+        span { visibility: hidden; }
+    }
+}
+
+.caption {
+    position: absolute;
+    right: calc(100% - var(--pad-x) + 38px);
+    bottom: calc(var(--pad-y) + 6px);
+    color: var(--text);
+    font-family: var(--font-heading), sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    white-space: nowrap;
+    text-shadow: 0 0 8px var(--bg), 0 0 4px var(--bg);
+}
+
+/* ---- each theme lights it differently ---- */
+
+// by day: thick white smoke, no glowing plume
+:global(.app-theme-light) {
+    .art { --smoke: rgba(255, 255, 255, 0.95); }
+    .trail { filter: blur(1.5px) drop-shadow(0 0 3px rgba(50, 85, 140, 0.7)); }
+    // silver, or the white hull is lost against the bright sky
+    .hull { fill: url(#rocket-silver); stroke: #2b3245; }
+    .jelly { visibility: hidden; }
+}
+
+// at night: the fire is the light source
+:global(.app-theme-dark) {
+    .art { --smoke: rgba(120, 130, 165, 0.45); }
+    .flame, .upperFlame { box-shadow: 0 8px 40px 18px rgba(255, 150, 40, 0.6), 0 0 120px 60px rgba(255, 130, 40, 0.25); }
+    .jelly { filter: blur(3px) saturate(0.5) brightness(0.8); scale: 0.7; }
+}
+
+/* ---- flight ---- */
+
+// Every part runs for the whole flight, so the percentages below share one clock:
+// liftoff 5%, stages part 34%, booster turns back 42%, caught 94%
+.art[data-phase='count'] .steam i { animation: hiss 0.8s ease-out infinite; }
+
+.art[data-phase='flight'] {
+    .booster { animation: booster var(--flight) linear forwards; }
+    .upper { animation: upper var(--flight) linear forwards; }
+    .flame { animation: burns var(--flight) linear forwards, flicker 0.12s linear infinite alternate; }
+    .upperFlame { animation: upperBurn var(--flight) linear forwards, flicker 0.1s linear infinite alternate; }
+    .trail { animation: trail var(--flight) linear forwards; }
+    .jelly { animation: bloom var(--flight) ease-out forwards; }
+    .steam i { animation: steam var(--flight) ease-out forwards; }
+    .upperArm { animation: upperArm var(--flight) linear forwards; }
+    .lowerArm { animation: lowerArm var(--flight) linear forwards; }
+}
+
+.art[data-phase='flight'][data-outcome='miss'] {
+    .booster { animation-name: fumble; }
+    .flame { animation-name: burnsOut, flicker; }
+    .boom { animation: boom var(--flight) ease-out forwards; }
+}
+
+@keyframes flicker { from { scale: 1 0.8; } to { scale: 0.85 1.15; } }
+@keyframes hiss { from { opacity: 0.6; scale: 0.3; } to { opacity: 0; scale: 1; translate: var(--to) 0; } }
+
+@keyframes booster {
+    0%, 5% { translate: 0 0; rotate: 0deg; }
+    12% { translate: calc(var(--dx) * 0.0025) calc(var(--dy) * -0.05); rotate: -0.5deg; }
+    20% { translate: calc(var(--dx) * 0.0484) calc(var(--dy) * -0.22); rotate: -2deg; }
+    23.5% { translate: calc(var(--dx) * 0.148) calc(var(--dy) * -0.385); rotate: -3.5deg; }
+    27% { translate: calc(var(--dx) * 0.3025) calc(var(--dy) * -0.55); rotate: -5deg; }
+    30.5% { translate: calc(var(--dx) * 0.6) calc(var(--dy) * -0.775); rotate: -6.5deg; }
+    34% { translate: var(--dx) calc(var(--dy) * -1); rotate: -8deg; }
+    44% { translate: calc(var(--dx) * 1.2) calc(var(--dy) * -1.08); rotate: 150deg; }
+    52% { translate: calc(var(--dx) * 1.15) calc(var(--dy) * -1.02); rotate: 165deg; }
+    62% { translate: calc(var(--dx) * 0.95) calc(var(--dy) * -0.85); rotate: 8deg; }
+    76% { translate: calc(var(--dx) * 0.35) calc(var(--dy) * -0.4); rotate: 5deg; }
+    86% { translate: 4px -64px; rotate: -5deg; }
+    91% { translate: -1px -18px; rotate: 2deg; }
+    94%, 100% { translate: 0 -5px; rotate: 0deg; }
+}
+
+// the same until the landing, which drifts wide and topples
+@keyframes fumble {
+    0%, 5% { translate: 0 0; rotate: 0deg; }
+    12% { translate: calc(var(--dx) * 0.0025) calc(var(--dy) * -0.05); rotate: -0.5deg; }
+    20% { translate: calc(var(--dx) * 0.0484) calc(var(--dy) * -0.22); rotate: -2deg; }
+    23.5% { translate: calc(var(--dx) * 0.148) calc(var(--dy) * -0.385); rotate: -3.5deg; }
+    27% { translate: calc(var(--dx) * 0.3025) calc(var(--dy) * -0.55); rotate: -5deg; }
+    30.5% { translate: calc(var(--dx) * 0.6) calc(var(--dy) * -0.775); rotate: -6.5deg; }
+    34% { translate: var(--dx) calc(var(--dy) * -1); rotate: -8deg; }
+    44% { translate: calc(var(--dx) * 1.2) calc(var(--dy) * -1.08); rotate: 150deg; }
+    52% { translate: calc(var(--dx) * 1.15) calc(var(--dy) * -1.02); rotate: 165deg; }
+    62% { translate: calc(var(--dx) * 0.95) calc(var(--dy) * -0.85); rotate: 8deg; }
+    76% { translate: calc(var(--dx) * 0.5) calc(var(--dy) * -0.4); rotate: 12deg; }
+    86% { translate: 40px -60px; rotate: 16deg; }
+    91% { translate: 22px -6px; rotate: -6deg; }
+    93% { translate: 24px 2px; rotate: 10deg; }
+    96% { translate: 40px 18px; rotate: 90deg; }
+    100% { translate: 40px 18px; rotate: 90deg; }
+}
+
+@keyframes upper {
+    0%, 5% { translate: 0 0; rotate: 0deg; opacity: 1; }
+    12% { translate: calc(var(--dx) * 0.0025) calc(var(--dy) * -0.05); rotate: -0.5deg; }
+    20% { translate: calc(var(--dx) * 0.0484) calc(var(--dy) * -0.22); rotate: -2deg; }
+    23.5% { translate: calc(var(--dx) * 0.148) calc(var(--dy) * -0.385); rotate: -3.5deg; }
+    27% { translate: calc(var(--dx) * 0.3025) calc(var(--dy) * -0.55); rotate: -5deg; }
+    30.5% { translate: calc(var(--dx) * 0.6) calc(var(--dy) * -0.775); rotate: -6.5deg; }
+    34% { translate: var(--dx) calc(var(--dy) * -1); rotate: -8deg; scale: 1; }
+    48% { translate: calc(var(--dx) * 2.4) calc(var(--dy) * -1.16); rotate: -55deg; scale: 0.6; opacity: 1; }
+    66%, 100% { translate: calc(var(--dx) * 5) calc(var(--dy) * -1.22); rotate: -80deg; scale: 0.15; opacity: 0; }
+}
+
+// liftoff, the turn back, the re-entry and the landing
+@keyframes burns {
+    0% { opacity: 0; }
+    3%, 34% { opacity: 1; }
+    35%, 43% { opacity: 0; }
+    44%, 51% { opacity: 1; }
+    52%, 67% { opacity: 0; }
+    68%, 72% { opacity: 1; }
+    73%, 80% { opacity: 0; }
+    81%, 93% { opacity: 1; }
+    94%, 100% { opacity: 0; }
+}
+
+@keyframes burnsOut {
+    0% { opacity: 0; }
+    3%, 34% { opacity: 1; }
+    35%, 43% { opacity: 0; }
+    44%, 51% { opacity: 1; }
+    52%, 67% { opacity: 0; }
+    68%, 72% { opacity: 1; }
+    73%, 80% { opacity: 0; }
+    81%, 86% { opacity: 1; }
+    87% { opacity: 0; }
+    89% { opacity: 1; }
+    90%, 100% { opacity: 0; } // out of fuel
+}
+
+@keyframes upperBurn {
+    0%, 34% { opacity: 0; }
+    35%, 60% { opacity: 1; }
+    66%, 100% { opacity: 0; }
+}
+
+// grows with the rocket, then thins away
+@keyframes trail {
+    0%, 5% { height: 0; opacity: 1; }
+    12% { height: calc(var(--dy) * 0.05); }
+    20% { height: calc(var(--dy) * 0.22); }
+    27% { height: calc(var(--dy) * 0.55); }
+    34% { height: var(--dy); }
+    60% { height: var(--dy); opacity: 0.7; }
+    100% { height: var(--dy); opacity: 0; }
+}
+
+@keyframes bloom {
+    0%, 20% { opacity: 0; scale: 0.05; }
+    34% { opacity: 0.9; scale: 0.45; }
+    55% { opacity: 1; scale: 1; }
+    80% { opacity: 0.55; scale: 1.15; }
+    100% { opacity: 0; scale: 1.25; }
+}
+
+@keyframes steam {
+    0%, 3% { opacity: 0.7; scale: 0.3; translate: 0; }
+    14% { opacity: 0.8; scale: 1.5; translate: var(--to) 0; }
+    24%, 80% { opacity: 0; scale: 2; translate: var(--to) 0; }
+    82% { opacity: 0; scale: 0.3; translate: 0; }
+    90% { opacity: 0.6; scale: 1; translate: var(--to) 0; }
+    100% { opacity: 0; scale: 1.6; translate: var(--to) 0; }
+}
+
+@keyframes upperArm { 0%, 89% { rotate: -38deg; } 94%, 100% { rotate: 0deg; } }
+@keyframes lowerArm { 0%, 89% { rotate: 38deg; } 94%, 100% { rotate: 0deg; } }
+
+@keyframes boom {
+    0%, 94% { opacity: 0; scale: 0.2; }
+    96% { opacity: 1; scale: 1.1; }
+    100% { opacity: 0; scale: 1.6; }
+}
+
+// without motion the tower and rocket just stand there
+@media (prefers-reduced-motion: reduce) {
+    .launch { display: none; }
+}
