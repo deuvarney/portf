@@ -22,7 +22,7 @@
 
 .character, .spot {
     position: absolute;
-    left: 25%;
+    left: var(--spot, 25%);
     bottom: 14px;
     width: 72px;
 }
@@ -46,6 +46,8 @@
 .leftArm { transform-origin: 19px 49px; }
 .rightArm { transform-origin: 41px 49px; }
 .head { transform-origin: 30px 40px; }
+.forearm { transform-origin: 51.5px 57px; }
+.waveArm { display: none; }
 
 // the arm that has gone off after the pointer
 .character[data-reach='left'] .leftArm,
@@ -61,7 +63,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .character { transition: left 3.2s linear; }
+    .character { transition: left var(--walk, 3.2s) linear; }
     .head { transition: rotate 0.2s var(--ease-out); }
     .face { transition: translate 0.15s linear; }
 
@@ -77,7 +79,11 @@
     .character[data-phase='walkIn'] .face { translate: 3px 0; }
     .character[data-phase='walkOut'] .face { translate: -3px 0; }
 
-    .character[data-phase='bye'] .rightArm { animation: wave 0.7s ease-in-out infinite; }
+    .character[data-phase='bye'] {
+        .rightArm { display: none; }
+        .waveArm { display: inline; }
+        .forearm { animation: wave 0.35s ease-in-out infinite alternate; }
+    }
     .character[data-talking] .mouth {
         transform-origin: 30px 35.6px;
         animation: chatter 0.24s ease-in-out 8 alternate;
@@ -107,10 +113,21 @@
     transform-origin: 0 100%;
 }
 
+// on the other side, when something is in the way
+.character[data-side='left'] .bubble {
+    left: auto;
+    right: calc(100% - 2px);
+    border-radius: 14px 14px 3px 14px;
+    transform-origin: 100% 100%;
+}
+
+// clear of the waving hand
+.character[data-phase='bye'][data-side='right'] .bubble { left: calc(100% + 12px); }
+
 @keyframes bob { to { translate: 0 -2.5px; } }
 @keyframes step { from { rotate: 17deg; } to { rotate: -17deg; } }
 @keyframes swing { from { rotate: 16deg; } to { rotate: -16deg; } }
-@keyframes wave { 0%, 100% { rotate: -125deg; } 50% { rotate: -160deg; } }
+@keyframes wave { from { rotate: -24deg; } to { rotate: 20deg; } }
 @keyframes chatter { to { scale: 1 0.35; } }
 @keyframes blink { 0%, 95%, 100% { scale: 1; } 97% { scale: 1 0.1; } }
 @keyframes pop { from { opacity: 0; scale: 0.7; } }

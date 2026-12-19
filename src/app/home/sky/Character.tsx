@@ -2,7 +2,7 @@
 import * as React from 'react';
 
 import { prefersReducedMotion } from '@/utils/browserUtils';
-import Figure from './Figure';
+import Figure, { Hat, Outfit, OUTFITS } from './Figure';
 import useGestures, { ArmMode, EyeMode, Sight } from './useGestures';
 import styles from './character.module.scss';
 
@@ -23,10 +23,10 @@ export type Settings = {
 export const defaults: Settings = { lines: 4, stay: 4.5, gap: 2.5, arrive: 3, back: 0, shuffle: true, arm: 'reach', eyes: 'scene', watch: ['lights', 'moon', 'owls', 'stars'] };
 
 type Command = 'come' | 'say' | 'leave';
-type Phase = 'away' | 'walkIn' | 'look' | 'talk' | 'pause' | 'bye' | 'walkOut';
+export type Phase = 'away' | 'walkIn' | 'look' | 'talk' | 'pause' | 'bye' | 'walkOut';
 
 const EVENT = 'character:do';
-const WALK_MS = 3200; // matches the walk in the styles
+const NUDGE_MS = 2000; // how often to check whether a nudge has finished
 const BYE_MS = 2800;
 const AGAIN_MS = 5000; // at least this long between remarks about the pointer
 
@@ -38,7 +38,7 @@ const standing: Phase[] = ['look', 'talk', 'pause'];
 // hands out every line once before any repeats
 function useBag(list: string[], shuffle: boolean) {
     const bag = React.useRef<string[]>([]);
-    React.useEffect(() => { bag.current = []; }, [shuffle]);
+    React.useEffect(() => { bag.current = []; }, [list, shuffle]);
 
     return React.useCallback(() => {
         if (!bag.current.length) {
@@ -54,11 +54,25 @@ function useBag(list: string[], shuffle: boolean) {
     }, [list, shuffle]);
 }
 
-type Props = { on: boolean; lines: Lines; sights: Sight[]; settings: Settings };
+type Props = {
+    on: boolean;
+    lines: Lines;
+    sights: Sight[];
+    settings: Settings;
+    outfit?: Outfit;
+    hat?: Hat;
+    spot?: string; // where it stands, from the left
+    side?: 'left' | 'right'; // which side of it the bubble goes
+    walkMs?: number;
+    say?: string; // a scene's own line, on cue. Everything else waits while it's up
+    greeting?: string; // said first on every visit, on top of the other lines
+    onPhase?: (phase: Phase) => void;
+};
 
 // Walks in, looks up, remarks on the scene and wanders off. The scene decides when (`on`), what is said
 // and what there is to look at
-export default function Character({ on, lines, sights, settings }: Props) {
+export default function Character({ on, lines, sights, settings, outfit = 'jacket', hat = 'none', spot: stand = '25%', side = 'right', walkMs = 3200, say = '', greeting = '', onPhase }: Props) {
+    const [waits, setWaits] = React.useState(0);
     const [phase, setPhase] = React.useState<Phase>('away');
     const [said, setSaid] = React.useState(0);
     const [line, setLine] = React.useState('');
@@ -89,16 +103,19 @@ export default function Character({ on, lines, sights, settings }: Props) {
     phaseRef.current = phase;
 
     const talk = React.useCallback((count: number) => {
-        setLine(chat());
+        setLine(count === 1 && greeting ? greeting : chat());
         setSaid(count);
         setPhase('talk');
-    }, [chat]);
+    }, [chat, greeting]);
 
     const leave = React.useCallback(() => {
         setAside('');
         setLine(byeLine());
         setPhase('bye');
     }, [byeLine]);
+
+    // standing still while the arm is busy with the pointer, or a scene is speaking. A walk carries on
+    const held = (gesturing || Boolean(say)) && standing.includes(phase);
 
     // the script. Each step waits, then moves to the next
     React.useEffect(() => {
@@ -108,31 +125,37 @@ export default function Character({ on, lines, sights, settings }: Props) {
             if (phase !== 'away' && phase !== 'walkOut') setPhase('walkOut');
         }
         if (!on && phase !== 'walkOut') return;
-        // everything waits while the arm is busy with the pointer
-        if (gesturing && standing.includes(phase)) return;
+        if (held) return;
 
         const after = (ms: number, then: () => void) => {
             const timer = setTimeout(then, ms);
             return () => clearTimeout(timer);
         };
-        const last = settings.lines > 0 && said >= settings.lines;
+        const last = settings.lines > 0 && said >= settings.lines + (greeting ? 1 : 0);
 
         switch (phase) {
             case 'away':
                 if (!seen || (visits && !settings.back)) return;
-                return after((visits ? settings.back : settings.arrive) * 1000, () => {
+                return after(waits ? NUDGE_MS : (visits ? settings.back : settings.arrive) * 1000, () => {
+                    // one thing asking for attention at a time
+                    if (document.querySelector('[data-nudging]')) return setWaits(waits + 1);
+                    setWaits(0);
                     setVisits(visits + 1);
                     setSaid(0);
                     setPhase('walkIn');
                 });
-            case 'walkIn': return after(WALK_MS, () => setPhase('look'));
+            case 'walkIn': return after(walkMs, () => setPhase('look'));
             case 'look': return after(1400, () => talk(1));
             case 'talk': return after(settings.stay * 1000, () => (last ? leave() : setPhase('pause')));
             case 'pause': return after(settings.gap * 1000, () => talk(said + 1));
             case 'bye': return after(BYE_MS, () => setPhase('walkOut'));
-            case 'walkOut': return after(WALK_MS, () => setPhase('away'));
+            case 'walkOut': return after(walkMs, () => setPhase('away'));
         }
-    }, [on, seen, phase, said, visits, gesturing, settings.lines, settings.stay, settings.gap, settings.arrive, settings.back, talk, leave]);
+    }, [on, seen, phase, said, visits, held, waits, walkMs, settings.lines, settings.stay, settings.gap, settings.arrive, settings.back, greeting, talk, leave]);
+
+    const report = React.useRef(onPhase);
+    report.current = onPhase;
+    React.useEffect(() => report.current?.(phase), [phase]);
 
     React.useEffect(() => {
         const obey = (event: Event) => {
@@ -177,20 +200,20 @@ export default function Character({ on, lines, sights, settings }: Props) {
         onGesture: setGesturing,
     });
 
-    const speech = aside || (phase === 'talk' || phase === 'bye' ? line : '');
+    const speech = (standing.includes(phase) && say) || aside || (phase === 'talk' || phase === 'bye' ? line : '');
 
     return (
-        <div ref={layer} className={styles.layer} aria-hidden="true">
+        <div ref={layer} className={styles.layer} style={{ '--spot': stand, '--walk': `${walkMs}ms` } as React.CSSProperties} aria-hidden="true">
             {/* behind the character, so an arm crossing over passes behind the body */}
             <svg className={styles.stretch}>
-                <path ref={sleeve} fill="none" stroke="#6d472e" strokeLinecap="round" />
+                <path ref={sleeve} fill="none" stroke={OUTFITS[outfit].sleeve} strokeLinecap="round" />
                 <g ref={openHand} style={{ display: 'none' }}>
-                    <path d="M-5 0 H-1" stroke="#c3c4ca" strokeWidth="7" />
+                    <path d="M-5 0 H-1" stroke={OUTFITS[outfit].cuff} strokeWidth="7" />
                     <circle cx="3" cy="0" r="4.6" fill="#c98a5e" />
                     <path d="M5 -3 L11 -5 M6 -1 L13 -1.5 M6 1.5 L12.5 2.5 M2 4 L5 9" stroke="#c98a5e" strokeWidth="2.4" strokeLinecap="round" />
                 </g>
                 <g ref={pointingHand} style={{ display: 'none' }}>
-                    <path d="M-5 0 H-1" stroke="#c3c4ca" strokeWidth="7" />
+                    <path d="M-5 0 H-1" stroke={OUTFITS[outfit].cuff} strokeWidth="7" />
                     <circle cx="2.5" cy="0.5" r="4.2" fill="#c98a5e" />
                     <path d="M4 -1.5 L14 -1.5 M2 -3 L5 -5.5" stroke="#c98a5e" strokeWidth="2.8" strokeLinecap="round" />
                 </g>
@@ -198,8 +221,8 @@ export default function Character({ on, lines, sights, settings }: Props) {
 
             {/* where the character stands */}
             <div ref={spot} className={styles.spot} />
-            <div ref={body} className={styles.character} data-phase={phase} data-talking={speech ? '' : undefined}>
-                <Figure />
+            <div ref={body} className={styles.character} data-phase={phase} data-side={side} data-talking={speech ? '' : undefined}>
+                <Figure outfit={outfit} hat={hat} />
                 {speech && <p key={speech} className={styles.bubble}>{speech}</p>}
             </div>
         </div>

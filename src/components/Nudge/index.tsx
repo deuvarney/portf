@@ -231,7 +231,7 @@ export default function Nudge({
     }
 
     return (
-        <span className={`${styles.nudge} ${className}`} data-move={show?.move} data-phase={show?.phase} data-align={align} data-wide={wide || undefined}>
+        <span className={`${styles.nudge} ${className}`} data-move={show?.move} data-phase={show?.phase} data-align={align} data-wide={wide || undefined} data-nudging={showing || undefined}>
             <span className={styles.dodger} data-dodging={dodge === 'away' || undefined}>
                 <span className={styles.rig}>
                     <span className={styles.cord} aria-hidden="true" />
