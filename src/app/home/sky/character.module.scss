@@ -1,0 +1,133 @@
+// The character on the near hill, and its poses
+
+// behind the text, like the rest of a scene
+.layer {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+
+    // left off phones and narrow windows
+    @media (max-width: 800px) { display: none; }
+}
+
+.stretch {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.character, .spot {
+    position: absolute;
+    left: var(--spot, 25%);
+    bottom: 14px;
+    width: 72px;
+}
+
+.spot { aspect-ratio: 60 / 116; }
+
+.character {
+    &[data-phase='away'] { visibility: hidden; }
+
+    &[data-phase='away'],
+    &[data-phase='walkOut'] { left: -90px; }
+}
+
+.figure {
+    display: block;
+    width: 100%;
+    overflow: visible;
+}
+
+.leg { transform-origin: 30px 74px; }
+.leftArm { transform-origin: 19px 49px; }
+.rightArm { transform-origin: 41px 49px; }
+.head { transform-origin: 30px 40px; }
+.forearm { transform-origin: 51.5px 57px; }
+.waveArm { display: none; }
+
+// the arm that has gone off after the pointer
+.character[data-reach='left'] .leftArm,
+.character[data-reach='right'] .rightArm { visibility: hidden; }
+
+/* ---- poses ---- */
+
+// standing: head back and eyes up, unless there's something else to look at
+.character:is([data-phase='look'], [data-phase='talk'], [data-phase='pause'], [data-phase='bye']) {
+    .head { rotate: var(--tilt, -7deg); }
+    .face { translate: var(--look-x, 1px) var(--look-y, -2.5px); }
+    .pupil { translate: var(--eye-x, 0px) var(--eye-y, 0px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .character { transition: left var(--walk, 3.2s) linear; }
+    .head { transition: rotate 0.2s var(--ease-out); }
+    .face { transition: translate 0.15s linear; }
+
+    .character:is([data-phase='walkIn'], [data-phase='walkOut']) {
+        .figure { animation: bob 0.28s ease-in-out infinite alternate; }
+        .leftLeg { animation: step 0.56s ease-in-out infinite alternate; }
+        .rightLeg { animation: step 0.56s ease-in-out -0.56s infinite alternate; }
+        .leftArm { animation: swing 0.56s ease-in-out -0.56s infinite alternate; }
+        .rightArm { animation: swing 0.56s ease-in-out infinite alternate; }
+    }
+
+    // turned the way it's going
+    .character[data-phase='walkIn'] .face { translate: 3px 0; }
+    .character[data-phase='walkOut'] .face { translate: -3px 0; }
+
+    .character[data-phase='bye'] {
+        .rightArm { display: none; }
+        .waveArm { display: inline; }
+        .forearm { animation: wave 0.35s ease-in-out infinite alternate; }
+    }
+    .character[data-talking] .mouth {
+        transform-origin: 30px 35.6px;
+        animation: chatter 0.24s ease-in-out 8 alternate;
+    }
+
+    // blinks now and then
+    .pupil { animation: blink 4.5s infinite; transform-box: fill-box; transform-origin: center; }
+
+    .bubble { animation: pop 0.25s var(--ease-out) backwards; }
+}
+
+.bubble {
+    position: absolute;
+    left: calc(100% - 2px);
+    bottom: 84px;
+    width: max-content;
+    max-width: 240px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 14px 14px 14px 3px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 500;
+    line-height: 1.4;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    transform-origin: 0 100%;
+}
+
+// on the other side, when something is in the way
+.character[data-side='left'] .bubble {
+    left: auto;
+    right: calc(100% - 2px);
+    border-radius: 14px 14px 3px 14px;
+    transform-origin: 100% 100%;
+}
+
+// clear of the waving hand
+.character[data-phase='bye'][data-side='right'] .bubble { left: calc(100% + 12px); }
+
+@keyframes bob { to { translate: 0 -2.5px; } }
+@keyframes step { from { rotate: 17deg; } to { rotate: -17deg; } }
+@keyframes swing { from { rotate: 16deg; } to { rotate: -16deg; } }
+@keyframes wave { from { rotate: -24deg; } to { rotate: 20deg; } }
+@keyframes chatter { to { scale: 1 0.35; } }
+@keyframes blink { 0%, 95%, 100% { scale: 1; } 97% { scale: 1 0.1; } }
+@keyframes pop { from { opacity: 0; scale: 0.7; } }

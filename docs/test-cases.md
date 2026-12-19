@@ -211,6 +211,34 @@ Section F's email and phone cases apply to both versions.
 | L14 | Hold the theme button or "Try it" for 3s, then let go | A ring closes in, it says they've never met and its memory is cleared; the theme doesn't change and the new page doesn't open | ✓ (mouse, emulated touch) / ○ (real phone) |
 | L15 | A short press or click | Works as before | ✓ |
 
+## M. Character and holiday scenes
+
+Automate with the clock and `Math.random` controlled, or force a scene on `/sceneBeta`.
+
+| # | Do | Expect | Checked |
+| --- | --- | --- | --- |
+| M1 | `/home` wider than 800px | The character walks in, speaks and leaves, behind the trees | ✓ |
+| M2 | `/home` at 800px or narrower | No scene, and no scene code downloaded | ✓ (no scene) / ○ (download) |
+| M3 | A visit when the theme button nudge shows | The character waits for the nudge to finish | ✓ |
+| M4 | A short window, top section partly below it | It waits until its spot is scrolled into view | ✓ |
+| M5 | `yarn check:scenes` | No impossible mix in thousands of draws | ✓ |
+| M6 | Santa on a plain visit, Twilight or Night; then switch theme | He crosses silently, the character reacts in order and watches; gone by day | ✓ |
+| M7 | Tropical scene | Greeting, then lyrics and lights without sound; "Hear the tune" plays it, also before the character arrives | ✓ (sound rendered, not heard) |
+| M8 | Reduced motion | No Santa; snow, sea and walking don't move | ✓ |
+| M9 | Every scene, all three themes, 801 and 1200px | Nothing covers the text or a snowman; no sideways scrolling; no console errors | ✓ (spot checks, also 1920px) / ○ (every combination) |
+| M10 | Leave `/home` mid-song | The sound stops | ○ |
+| M11 | Safari, Firefox | As above | ○ |
+| M12 | `/home`, with the browser kept busy | No scene until it has loaded and is idle | ✓ (idle callbacks held back by the test) |
+| M13 | A beach or North Pole scene, then a plain visit | Hills, trees, birds and village come back | ✓ |
+| M14 | A holiday visit; December 24; after the 25th; January | The first line is the greeting for the date | ✓ |
+| M15 | Snow | It falls and lies on the ground; no birds | ✓ |
+| M18 | A clear holiday visit to the hills | No snowman, cabin, signpost, canes or Flurry, and no lines about them; Santa may pass | ✓ |
+| M19 | Northern lights asked for between December 1 and January 6 | Another scene is drawn; the preview button is greyed out | ✓ |
+| M20 | Load `/home` at night to a beach, North Pole or snowy visit | Trees, owls or birds that don't belong never appear, even for a moment | ✓ |
+| M21 | Load `/home` wider than 800px; then with the scene never arriving | The sun or moon comes in once the scene is drawn; without one, after about 4s. Phones don't wait | ✓ |
+| M16 | Flurry | Leans, turns, waves, taps his head and talks; never over the character; no ordinary snowman beside him | ✓ |
+| M17 | The goodbye wave | Elbow out to the side, forearm up, hand clear of the bubble | ✓ |
+
 ## Where to start
 
 1. B1 to B3, I1 and the console-error check: cheap, and they cover every page.

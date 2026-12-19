@@ -9,7 +9,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "check:scenes": "node scripts/check-scene-rules.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.11.1",

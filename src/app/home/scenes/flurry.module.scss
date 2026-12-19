@@ -1,0 +1,87 @@
+// The snowman who comes to life, and his poses. Colors are artwork
+
+.flurry {
+    position: absolute;
+    bottom: 10px;
+    width: 100px;
+    pointer-events: none;
+
+    svg { display: block; width: 100%; overflow: visible; }
+}
+
+// the words sit lower on a narrow window, so he is smaller and speaks in one line
+@media (max-width: 1100px) {
+    .flurry { width: 84px; }
+    .flurry .bubble { max-width: 250px; padding: 4px 8px; font-size: 0.7rem; }
+}
+
+.top { transform-origin: 50px 88px; }
+.head { transform-origin: 50px 54px; }
+.waveForearm { transform-origin: 85px 62px; }
+.tapForearm { transform-origin: 89px 46px; }
+.waveArm, .tapArm { display: none; }
+
+// looking the other way: the face slides over and the nose swings round
+.face { transform-origin: 51px 40px; }
+.flurry[data-facing='left'] .face { scale: -1 1; translate: -2px 0; }
+
+.flurry[data-act='wave'] {
+    .rightArm { display: none; }
+    .waveArm { display: inline; }
+}
+
+.flurry[data-act='tap'] {
+    .rightArm { display: none; }
+    .tapArm { display: inline; }
+}
+
+// over his head, clear of whoever stands beside him
+.bubble {
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    translate: -50% 0;
+    width: max-content;
+    max-width: 190px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    // pops up out of the snow
+    .flurry { animation: rise 0.8s var(--ease-out) both; }
+    .top { transition: rotate 0.4s var(--ease-out); }
+    .face { transition: scale 0.3s ease, translate 0.3s ease; }
+
+    .flurry[data-act='sway'] .top { animation: sway 1.3s ease-in-out 2; }
+    .flurry[data-act='turn'] .head { animation: peer 1.3s ease-in-out 2; }
+    .flurry[data-act='wave'] {
+        .top { rotate: -4deg; }
+        .waveForearm { animation: flap 0.35s ease-in-out infinite alternate; }
+    }
+    .flurry[data-act='tap'] {
+        .tapForearm { animation: knock 0.28s ease-in-out infinite alternate; }
+        .head { animation: nod 0.56s ease-in-out infinite; }
+    }
+    .flurry[data-act='talk'] .leftArm { animation: gesture 0.6s ease-in-out infinite alternate; transform-origin: 33px 66px; }
+    .flurry[data-talking] .mouth { animation: talk 0.24s ease-in-out 8 alternate; transform-origin: 51px 50px; }
+    .bubble { animation: appear 0.25s var(--ease-out) backwards; }
+}
+
+@keyframes rise { from { opacity: 0; translate: 0 40px; } }
+@keyframes sway { 25% { rotate: 9deg; } 75% { rotate: -9deg; } }
+@keyframes peer { 25% { rotate: 10deg; translate: 3px 0; } 75% { rotate: -10deg; translate: -3px 0; } }
+@keyframes flap { from { rotate: -22deg; } to { rotate: 22deg; } }
+@keyframes knock { from { rotate: 0deg; } to { rotate: -14deg; } }
+@keyframes nod { 50% { translate: 0 1.5px; } }
+@keyframes gesture { to { rotate: 22deg; } }
+@keyframes talk { to { scale: 1 2.2; } }
+@keyframes appear { from { opacity: 0; scale: 0.7; } }

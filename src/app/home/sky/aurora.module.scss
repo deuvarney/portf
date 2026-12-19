@@ -1,0 +1,16 @@
+// The northern lights, behind the text and fading out above the hills
+.aurora {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    // added to the sky's own light, so the moon and stars show through
+    mix-blend-mode: screen;
+    --horizon: 140px;
+    mask-image: linear-gradient(#000 calc(100% - var(--horizon) * 2), transparent calc(100% - var(--horizon) * 0.7));
+
+    // left off phones and narrow windows. Hidden, it counts as out of sight and stops drawing
+    @media (max-width: 800px) { display: none; }
+}

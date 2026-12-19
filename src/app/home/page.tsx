@@ -10,6 +10,7 @@ import { morphKey } from '@/utils/morph';
 import { workHistoryData } from '@/utils/workHistory';
 import ui from '@/styles/ui.module.scss';
 import Sky from './sky/Sky';
+import SceneLoader from './scenes/SceneLoader';
 import styles from './styles.module.scss';
 
 const stack = ['TypeScript', 'React', 'Electron', 'Next.js', 'Node.js', 'Python', 'Java'];
@@ -61,6 +62,7 @@ export default function Home() {
         <main>
             <section className={styles.hero}>
                 <Sky />
+                <SceneLoader />
                 <div className={styles.heroInner}>
                     <div>
                         <p className={ui.eyebrow} data-enter="1">{current.roles[0].name} · {current.name}</p>

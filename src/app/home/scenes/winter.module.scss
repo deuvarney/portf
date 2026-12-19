@@ -1,0 +1,112 @@
+// Snow on the ground, and the North Pole. Their colors are artwork, one set for each time of day
+
+.winter {
+    --snow: #dcd7f2;
+    --snow-shade: #9d97c6;
+    --mountain: #3f4180;
+    // the sunset catches the peaks
+    --cap: #edc7da;
+}
+
+:global(.app-theme-light) .winter {
+    --snow: #fff;
+    --snow-shade: #d3e4f8;
+    --mountain: #9dbbe2;
+    --cap: #fff;
+}
+
+:global(.app-theme-dark) .winter {
+    --snow: #9fb0d8;
+    --snow-shade: #5b6a94;
+    --mountain: #1c2950;
+    --cap: #7f91bd;
+}
+
+.layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    > * { position: absolute; }
+    // a layer inside another fills it
+    > .layer { position: absolute; }
+}
+
+.ground {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: var(--horizon);
+
+    stop { transition: stop-color 0.9s; }
+}
+
+.farSnow { translate: 0 calc(var(--scroll) * 0.08); }
+
+/* ---- the North Pole ---- */
+
+.mountains {
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: calc(var(--horizon) * 1.35);
+    translate: 0 calc(var(--scroll) * 0.08);
+}
+
+.rock { fill: var(--mountain); transition: fill 0.9s; }
+.peaks { fill: var(--cap); transition: fill 0.9s; }
+
+.pine { overflow: visible; }
+.pineLeft { left: 1.5%; bottom: 18px; width: 100px; }
+.pineFar { left: 8%; bottom: 34px; width: 62px; }
+.pineRight { right: 1.5%; bottom: 20px; width: 94px; }
+
+.reindeer { left: 21%; bottom: 14px; width: 84px; overflow: visible; }
+.snowman { left: 9%; bottom: 10px; width: 80px; overflow: visible; }
+
+// the pole, then the workshop, set out from the middle: the gap between the words and the portrait
+.pole { left: calc(50% + 8px); bottom: 8px; width: 96px; overflow: visible; }
+.globe { filter: drop-shadow(0 0 8px rgba(255, 215, 90, 0.9)); }
+
+.workshop { left: calc(50% + 98px); bottom: 2px; width: 260px; overflow: visible; }
+.window { filter: drop-shadow(0 0 5px rgba(255, 200, 80, 0.9)); }
+
+// over the chimney, which is three quarters of the way across the workshop
+.smoke {
+    left: calc(50% + 278px);
+    bottom: 180px;
+
+    i {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: rgba(235, 240, 250, 0.35);
+        opacity: 0;
+    }
+}
+
+.cane { bottom: 10px; width: 20px; overflow: visible; }
+.caneLeft { left: 31%; }
+.caneRight { left: calc(50% + 366px); }
+
+.presents { left: calc(50% + 394px); bottom: 12px; width: 70px; overflow: visible; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .winter { animation: settle 0.9s ease both; }
+    .light { animation: twinkle 1.2s ease-in-out infinite alternate; }
+    .smoke i {
+        animation: puff 4.2s ease-out infinite;
+
+        &:nth-child(2) { animation-delay: -1.4s; }
+        &:nth-child(3) { animation-delay: -2.8s; }
+    }
+}
+
+@keyframes settle { from { opacity: 0; } }
+@keyframes twinkle { to { opacity: 0.3; } }
+@keyframes puff {
+    0% { opacity: 0.9; translate: 0 0; scale: 0.5; }
+    100% { opacity: 0; translate: -22px -52px; scale: 1.8; }
+}

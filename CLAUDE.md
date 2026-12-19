@@ -11,6 +11,7 @@ Next.js 14 (app router), React 18, TypeScript, SCSS modules, MUI 5 (icons, menu,
 ```bash
 yarn dev      # local preview
 yarn build    # type check, lint and production build; run before calling work done
+yarn check:scenes  # after changing what the homepage scenes may show
 ```
 
 `yarn build` and `yarn dev` share `.next`. If a dev server is running, build a copy of the project instead.
@@ -54,6 +55,8 @@ yarn build    # type check, lint and production build; run before calling work d
 | Animation on the name in the header | `src/components/Appbar/Wordmark.tsx` |
 | Attention-getting gags (theme button, "Try it") | `src/components/Nudge`, lines in `themeNudge.ts` (`Appbar`) and `inviteNudge.ts` (`app/contact`) |
 | Homepage sky (sun, moon, clouds, birds, owls) | `src/app/home/sky` |
+| The character, holiday scenes and their art (previewed at `/sceneBeta`) | `src/app/home/sky/Character.tsx`, `src/app/home/scenes` |
+| What may appear in a scene, and what goes with what | `src/app/home/scenes/rules.ts` |
 | 404 page (animation planned, #40) | `src/app/not-found.tsx` |
 | How past changes were built / behavior to test | `docs/implementation-notes.md`, `docs/test-cases.md` |
 | Page transitions / scroll reveal | `src/components/PageTransitions`, `src/components/ScrollReveal` |
