@@ -440,6 +440,22 @@
 
 /* ---- hills, trees and owls ---- */
 
+.scene { inset: 0; }
+
+// a scene somewhere else brings its own horizon
+.farHills, .nearHills { transition: opacity 0.9s; }
+.sky:has([data-backdrop]) :is(.farHills, .nearHills) { opacity: 0; }
+
+// It may also leave out the trees and owls, or ground the birds. All wait until a scene that is coming
+// has said, so nothing appears only to be taken away
+.sky:has(~ [data-scene-pending]) :is(.trees, .birds, .migration),
+.sky:has([data-no-trees]) .trees,
+.sky:has([data-no-birds]) :is(.birds, .migration) { opacity: 0; --play: paused; }
+
+// still below the ground, so they rise into place when let in
+.sky:has(~ [data-scene-pending]) .trees svg,
+.sky:has([data-no-trees]) .trees svg { translate: 0 100%; }
+
 .farHills, .nearHills {
     left: 0;
     bottom: -1px;

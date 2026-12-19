@@ -10,7 +10,7 @@ const ARRIVAL = 2500;
 
 // Runs once the browser has nothing more urgent to do. Safari has no requestIdleCallback,
 // so there it waits for the first frame and then a moment longer
-function whenIdle(run: () => void) {
+export function whenIdle(run: () => void) {
     if (window.requestIdleCallback) {
         const idle = window.requestIdleCallback(run, { timeout: 2000 });
         return () => window.cancelIdleCallback(idle);
@@ -21,6 +21,32 @@ function whenIdle(run: () => void) {
         cancelAnimationFrame(frame);
         clearTimeout(timer);
     };
+}
+
+// how long the sky will wait for a scene before coming in without it
+const SCENE_WAIT = 4000;
+
+// A scene, where one is coming, brings its own horizon and decides what the sky may show, so the sun and
+// moon wait for it to be drawn (SceneLoader marks the wait). Returns how to stop waiting
+function whenSceneDrawn(sky: HTMLElement, run: () => void) {
+    const section = sky.parentElement!;
+    const pending = () => section.querySelector('[data-scene-pending]');
+    if (!pending()) {
+        run();
+        return () => {};
+    }
+    const watcher = new MutationObserver(() => { if (!pending()) done(); });
+    const timer = window.setTimeout(() => done(), SCENE_WAIT);
+    const stop = () => {
+        watcher.disconnect();
+        clearTimeout(timer);
+    };
+    function done() {
+        stop();
+        run();
+    }
+    watcher.observe(section, { childList: true });
+    return stop;
 }
 
 // Plays once, as the sky appears. Returns how to stop it
@@ -65,11 +91,19 @@ function arrive(sky: HTMLElement) {
     return () => clearTimeout(landed);
 }
 
-// Holds the sky back until the browser is idle, then brings it in. Returns whether to draw it yet
+// Holds the sky back until the browser is idle and any scene is drawn, then brings it in. Returns whether
+// to draw it yet
 export default function useArrival(sky: RefObject<HTMLElement>) {
     const [mounted, setMounted] = useState(false);
 
-    useEffect(() => whenIdle(() => setMounted(true)), []);
+    useEffect(() => {
+        let stop = () => {};
+        const cancel = whenIdle(() => { stop = whenSceneDrawn(sky.current!, () => setMounted(true)); });
+        return () => {
+            cancel();
+            stop();
+        };
+    }, [sky]);
 
     // before the first paint of the new elements, so nothing flashes up in its final place
     useLayoutEffect(() => {

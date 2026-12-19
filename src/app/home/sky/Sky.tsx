@@ -174,6 +174,9 @@ export default function Sky() {
                 <path d="M0 104 C160 84 300 118 470 108 C620 98 690 96 800 104 C960 116 1100 86 1240 100 C1330 109 1390 104 1440 98 L1440 140 L0 140 Z" />
             </svg>
 
+            {/* where scenes put what stands on the hill, so it goes behind the trees */}
+            <div className={styles.scene} data-scene-slot />
+
             {mounted && (
                 <div className={styles.trees}>
                     <OwlTree className={styles.leftTree} />
