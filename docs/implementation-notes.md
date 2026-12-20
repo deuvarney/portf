@@ -107,6 +107,16 @@ Found on a phone using the computer's network address: `navigator.clipboard` is 
 - `/auroraBeta` and `/rocketBeta` are earlier prototypes, with their own controls. The rocket isn't a scene yet.
 - Preview from the console on `/home` or `/sceneBeta`: `dispatchEvent(new CustomEvent('scene:set', { detail: { scene: 'northpole', weather: 'snow', with: { flurry: true, santaFlight: true } } }))`.
 
+### Carols by the tree
+
+A fourth scene, added beside the others. `Carols.tsx` draws the tree, presents and carollers; `useCarollers.ts` sings; `songs.ts` holds the carols.
+
+- Three synthesized singers: the tune, a slightly late and detuned copy, and one an octave down. Each is one unbroken tone that slides between notes, with a waver that grows as a note is held, three band-pass filters for the vowel of each syllable and a generated hall echo. The first version (buzzier tones, all starting and stopping together) sounded robotic.
+- One press plays one of sixteen carols, about 14 to 16s, and closes the audio. Pressing while they sing stops them; the next press moves on. The first is picked at random.
+- The lens flare became an item (`sunGlare`) that the rules drop over Christmas, marked on the page with `data-no-glare`.
+- A scene can now set its usual `weather` and `ground`. A preview can still ask for clear weather.
+- Checked in headless Chrome: song lengths and labels, a real click starting audio, rendered loudness (peak under 0.6, no clipping), stopping on a second press, scene change and leaving the page, the return visit, two Santa passes, all three themes, 801 to 1920px, a phone and reduced motion. How natural the singing sounds can only be judged by ear.
+
 ## Vercel Analytics and Speed Insights (#34, #35)
 
 - `<Analytics />` and `<SpeedInsights />` are in `app/layout.tsx`, from the packages' `/next` entry points, which report routes such as `/history/[company]` rather than each address.

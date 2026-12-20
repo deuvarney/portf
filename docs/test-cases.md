@@ -238,6 +238,11 @@ Automate with the clock and `Math.random` controlled, or force a scene on `/scen
 | M21 | Load `/home` wider than 800px; then with the scene never arriving | The sun or moon comes in once the scene is drawn; without one, after about 4s. Phones don't wait | ✓ |
 | M16 | Flurry | Leans, turns, waves, taps his head and talks; never over the character; no ordinary snowman beside him | ✓ |
 | M17 | The goodbye wave | Elbow out to the side, forearm up, hand clear of the bubble | ✓ |
+| M22 | Carols by the tree, each theme | Tree, presents, carollers; snow falling and lying; no owls or birds | ✓ |
+| M23 | "Listen", twice | A different carol each time, about 15s, then it stops; the button shows the words of the line being sung | ✓ (words) / ○ (sound, by ear) |
+| M24 | Press again mid-song; change scene; leave the page | The singing stops | ✓ |
+| M25 | Stay on the tree scene | The character leaves and returns, greeting only once; Santa passes more than once at Twilight and Night | ✓ |
+| M26 | Light theme, December 1 to January 6, any scene; then another date | No lens flare over the holidays; it is back outside them | ✓ |
 
 ## Where to start
 
