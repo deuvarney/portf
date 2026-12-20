@@ -74,13 +74,15 @@ export type ItemId =
     | 'jacket' | 'winterCoat' | 'santaSuit' | 'elfSuit' | 'beachShirt'
     | 'santaHat' | 'elfHat'
     | 'owlTrees' | 'birds' | 'santaFlight' | 'flurry' | 'aurora' | 'palm' | 'presents' | 'beachBall'
-    | 'snowman' | 'cabin' | 'sign' | 'canes' | 'workshop' | 'reindeer' | 'bigTree' | 'carollers';
+    | 'snowman' | 'cabin' | 'sign' | 'canes' | 'workshop' | 'reindeer' | 'bigTree' | 'carollers' | 'sunGlare';
 
 // drawn in this order, so `not` can look back at what is already there
 export const ITEMS: Record<ItemId, Item> = {
     // the sky's own trees and owls belong to the hills, and its flocks stay down while anything is falling
     owlTrees: { slot: 'thing', needs: { place: ['hills'] } },
     birds: { slot: 'thing', needs: { weather: ['clear'] } },
+    // the daytime sun's lens flare: not over Christmas
+    sunGlare: { slot: 'thing', needs: { occasion: ['none'] } },
 
     // passing overhead: at dusk and by night before Christmas, likelier each day
     santaFlight: { slot: 'thing', needs: { time: ['dusk', 'night'], occasion: ['christmas'] }, chance: (date) => runUp(date) / 5 },

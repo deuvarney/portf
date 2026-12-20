@@ -21,6 +21,7 @@ const never = {
     'a palm off the beach': ({ facts, things }) => things.includes('palm') !== (facts.place === 'beach'),
     'the big tree or carollers outside their scene': ({ scene, things }) => ['bigTree', 'carollers'].some((id) => things.includes(id) !== (scene === 'carols')),
     'carols without snow on the ground or presents': ({ scene, facts, things }) => scene === 'carols' && (facts.ground !== 'snow' || !things.includes('presents')),
+    'sun glare over Christmas': ({ facts, things }) => things.includes('sunGlare') !== (facts.occasion === 'none'),
     'birds at the Christmas tree': ({ scene, things }) => scene === 'carols' && things.includes('birds'),
     'something standing where the big tree is': ({ things }) => things.includes('bigTree') && ['cabin', 'sign', 'canes'].some((id) => things.includes(id)),
 };

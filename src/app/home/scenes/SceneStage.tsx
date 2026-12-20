@@ -214,6 +214,7 @@ export default function SceneStage({ onReady }: { onReady: () => void }) {
                     {/* the sky's styles look for these */}
                     {!plan.things.includes('owlTrees') && <i hidden data-no-trees />}
                     {!plan.things.includes('birds') && <i hidden data-no-birds />}
+                    {!plan.things.includes('sunGlare') && <i hidden data-no-glare />}
                     {plan.things.includes('aurora') && <Aurora active={theme === Themes.DARK} />}
                     {place === 'beach' && <Tropical things={plan.things} />}
                     {place === 'northpole' && <NorthPole things={plan.things} />}
