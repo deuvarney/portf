@@ -74,7 +74,7 @@ export type ItemId =
     | 'jacket' | 'winterCoat' | 'santaSuit' | 'elfSuit' | 'beachShirt'
     | 'santaHat' | 'elfHat'
     | 'owlTrees' | 'birds' | 'santaFlight' | 'flurry' | 'aurora' | 'palm' | 'presents' | 'beachBall'
-    | 'snowman' | 'cabin' | 'sign' | 'canes' | 'workshop' | 'reindeer';
+    | 'snowman' | 'cabin' | 'sign' | 'canes' | 'workshop' | 'reindeer' | 'bigTree' | 'carollers';
 
 // drawn in this order, so `not` can look back at what is already there
 export const ITEMS: Record<ItemId, Item> = {
@@ -110,11 +110,14 @@ export const ITEMS: Record<ItemId, Item> = {
     canes: { slot: 'thing', needs: { ground: ['snow'], occasion: HOLIDAYS } },
     workshop: { slot: 'thing', needs: { place: ['northpole'] } },
     reindeer: { slot: 'thing', needs: { place: ['northpole'] } },
+    // like the northern lights, only their own scene has these
+    bigTree: { slot: 'thing', needs: { place: [] } },
+    carollers: { slot: 'thing', needs: { place: [] } },
 };
 
 /* ---- scenes ---- */
 
-export type SceneId = 'visit' | 'aurora' | 'palm' | 'northpole';
+export type SceneId = 'visit' | 'aurora' | 'palm' | 'northpole' | 'carols';
 
 type Scene = {
     label: string;
@@ -122,6 +125,8 @@ type Scene = {
     place: Place;
     time?: Time[]; // only then
     occasion?: Occasion[]; // only then
+    weather?: Weather; // unless another is asked for
+    ground?: Ground; // underfoot whatever the weather is doing
     share: (date: Date) => number; // of the draw
     always?: ItemId[];
     never?: ItemId[];
@@ -132,6 +137,9 @@ export const SCENES: Record<SceneId, Scene> = {
     aurora: { label: 'Northern lights', when: 'at night, outside the holidays', place: 'hills', time: ['night'], occasion: ['none'], share: () => 1.5, always: ['aurora'] },
     palm: { label: 'Tropical Christmas', when: 'December 1 to 25, at dusk or night', place: 'beach', time: ['dusk', 'night'], occasion: ['christmas'], share: (date) => runUp(date) * 1.2, always: ['palm'] },
     northpole: { label: 'North Pole', when: 'December to January 6', place: 'northpole', occasion: HOLIDAYS, share: (date) => runUp(date) || 1 },
+    // the big tree stands where the cabin, sign and canes would. The owls and birds aren't part of
+    // Christmas, and it snows
+    carols: { label: 'Carols by the tree', when: 'December to January 6', place: 'hills', occasion: HOLIDAYS, weather: 'snow', ground: 'snow', share: (date) => runUp(date) || 1, always: ['bigTree', 'carollers', 'presents'], never: ['cabin', 'sign', 'canes', 'owlTrees', 'birds'] },
 };
 
 /** Whether a scene can happen at all on this date, at this time of day. Asking for it by name doesn't change that. */
@@ -181,10 +189,10 @@ function pickScene(date: Date, time: Time, last: string | null | undefined, rand
 
 export function drawVisit({ date, time, last, still = false, want = {} }: Circumstances, random: () => number = Math.random): Visit {
     const scene = want.scene && fits(want.scene, date, time) ? want.scene : pickScene(date, time, last, random);
-    const { place } = SCENES[scene];
+    const { place, ground, weather: usual } = SCENES[scene];
     const occasion = occasionOf(date);
-    const weather: Weather = !snows(place) ? 'clear' : want.weather || (random() < SNOW[place](date) ? 'snow' : 'clear');
-    const facts: Facts = { place, weather, climate: climateOf(place, weather, occasion), ground: groundOf(place, weather), time, occasion };
+    const weather: Weather = !snows(place) ? 'clear' : want.weather || usual || (random() < SNOW[place](date) ? 'snow' : 'clear');
+    const facts: Facts = { place, weather, climate: climateOf(place, weather, occasion), ground: ground || groundOf(place, weather), time, occasion };
 
     const ids = Object.keys(ITEMS) as ItemId[];
     const things: ItemId[] = [];

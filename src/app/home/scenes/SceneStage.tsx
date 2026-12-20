@@ -11,9 +11,11 @@ import type { Hat, Outfit } from '../sky/Figure';
 import { auroraLines } from '../sky/auroraLines';
 import { auroraSights } from '../sky/auroraSights';
 import type { Sight } from '../sky/useGestures';
-import { greeting, northPoleLines, palmLines, santaLines, visitLines } from './lines';
+import { greeting, northPoleLines, palmLines, santaLines, treeLines, visitLines } from './lines';
 import { drawVisit, ItemId, SceneId, Time, Visit, Wanted } from './rules';
 import useCarol from './useCarol';
+import useCarollers from './useCarollers';
+import carolStyles from './carols.module.scss';
 import styles from './scenes.module.scss';
 
 // each downloads only if this visit needs it
@@ -26,6 +28,7 @@ const Tropical = dynamic(() => import('./Tropical'), { ssr: false });
 const PalmTree = dynamic(() => import('./PalmTree'), { ssr: false });
 const NorthPole = dynamic(() => import('./NorthPole'), { ssr: false });
 const Flurry = dynamic(() => import('./Flurry'), { ssr: false });
+const Carols = dynamic(() => import('./Carols'), { ssr: false });
 
 const EVENT = 'scene:set';
 const DRAWN = 'scene:drawn';
@@ -51,6 +54,14 @@ const OUTFITS: Partial<Record<ItemId, Outfit>> = { jacket: 'jacket', winterCoat:
 const HATS: Partial<Record<ItemId, Hat>> = { santaHat: 'santa', elfHat: 'elf' };
 
 const noSights: Sight[] = [];
+const treeSights: Sight[] = [{
+    id: 'tree',
+    label: 'The tree',
+    at: () => {
+        const box = document.querySelector('[data-bigtree]')?.getBoundingClientRect();
+        return box ? { x: box.x + box.width / 2, y: box.y + box.height * 0.35 } : null;
+    },
+}];
 const santaSights: Sight[] = [{
     id: 'santa',
     label: 'Santa',
@@ -69,6 +80,8 @@ const sceneSettings: Record<SceneId, Settings> = {
     aurora: { ...defaults, lines: 3, arrive: 6 },
     palm: { ...visitSettings, lines: 1, stay: 3, arrive: 4, arm: 'none' },
     northpole: { ...visitSettings, lines: 3, arrive: 4 },
+    // comes out to look, goes, and is back again before long
+    carols: { ...visitSettings, lines: 2, stay: 4, gap: 2, arrive: 4, back: 20, eyes: 'sights', watch: ['tree'] },
 };
 
 function draw(date: Date, theme: Themes, want: Wanted): Visit {
@@ -93,6 +106,9 @@ export default function SceneStage({ onReady }: { onReady: () => void }) {
     const [speaking, setSpeaking] = React.useState(false); // the character, so others can wait their turn
     const carol = useCarol();
     const { start: sing, stop: hush } = carol;
+    const carollers = useCarollers();
+    const { stop: quieten } = carollers;
+    const [greeted, setGreeted] = React.useState(-1); // the run whose greeting has been said
 
     React.useEffect(() => {
         setSlot(anchor.current!.closest('section')!.querySelector('[data-scene-slot]'));
@@ -101,6 +117,8 @@ export default function SceneStage({ onReady }: { onReady: () => void }) {
             const visit = draw(date, themeRef.current, want);
             setFlying(false);
             hush();
+            quieten();
+            setGreeted(-1);
             setPlan({
                 ...visit,
                 date,
@@ -116,7 +134,7 @@ export default function SceneStage({ onReady }: { onReady: () => void }) {
         const play = (event: Event) => show((event as CustomEvent<Request>).detail, true);
         window.addEventListener(EVENT, play);
         return () => window.removeEventListener(EVENT, play);
-    }, [hush]);
+    }, [hush, quieten]);
 
     // the sky can stop holding things back once what this visit allows is on the page
     React.useEffect(() => { if (plan && slot) onReady(); }, [plan, slot, onReady]);
@@ -124,6 +142,19 @@ export default function SceneStage({ onReady }: { onReady: () => void }) {
     // Santa keeps to dusk and night, whatever the theme is changed to
     const santaDue = !!plan?.things.includes('santaFlight') && theme !== Themes.LIGHT;
     React.useEffect(() => { if (!santaDue) setFlying(false); }, [santaDue]);
+
+    // by the tree he goes by whenever he likes: soon after the scene starts, then every so often
+    const passed = React.useRef(-1);
+    const circling = plan?.scene === 'carols' && santaDue ? plan.run : -1;
+    React.useEffect(() => {
+        if (circling < 0 || flying) return;
+        const seconds = passed.current === circling ? 20 + Math.random() * 30 : 4 + Math.random() * 10;
+        const timer = setTimeout(() => {
+            passed.current = circling;
+            setFlying(true);
+        }, seconds * 1000);
+        return () => clearTimeout(timer);
+    }, [circling, flying]);
 
     // the scene starts once the character is there to see it
     const started = React.useRef(-1);
@@ -133,11 +164,15 @@ export default function SceneStage({ onReady }: { onReady: () => void }) {
         if (!plan) return;
         if (phase === 'walkOut' || phase === 'away') {
             clearTimeout(waiting.current);
-            if (phase === 'walkOut') hush();
+            if (phase === 'walkOut') {
+                hush();
+                // coming back to the tree, there's no need to say it again
+                if (plan.scene === 'carols') setGreeted(plan.run);
+            }
         }
         if (phase !== 'talk' || started.current === plan.run) return;
         started.current = plan.run;
-        if (santaDue) setFlying(true);
+        if (santaDue && plan.scene !== 'carols') setFlying(true);
         if (plan.scene === 'palm') {
             // after the Christmas line, if there is one, and the line that sets the tune up
             const { stay, gap } = sceneSettings.palm;
@@ -161,6 +196,7 @@ export default function SceneStage({ onReady }: { onReady: () => void }) {
         if (scene === 'aurora') return auroraLines;
         if (scene === 'palm') return palmLines;
         if (scene === 'northpole') return northPoleLines;
+        if (scene === 'carols') return treeLines;
         if (santaStory) return santaLines;
         return visitLines(theme as Themes, festive, snowing);
     }, [scene, theme, festive, snowing, santaStory]);
@@ -181,24 +217,25 @@ export default function SceneStage({ onReady }: { onReady: () => void }) {
                     {plan.things.includes('aurora') && <Aurora active={theme === Themes.DARK} />}
                     {place === 'beach' && <Tropical things={plan.things} />}
                     {place === 'northpole' && <NorthPole things={plan.things} />}
-                    {place === 'hills' && snowing && <SnowGround hills />}
+                    {place === 'hills' && plan.facts.ground === 'snow' && <SnowGround hills />}
                     {snowing && <Snow />}
                     {flying && <SantaFlight onDone={() => setFlying(false)} />}
-                    {place === 'hills' && <Village things={plan.things} />}
-                    {plan.things.includes('flurry') && <Flurry left={away ? '9%' : '22%'} quiet={speaking || !!carol.line} />}
+                    {place === 'hills' && <Village things={plan.things} snowmanAt={scene === 'carols' ? '9%' : undefined} />}
+                    {scene === 'carols' && <Carols things={plan.things} note={carollers.note} />}
+                    {plan.things.includes('flurry') && <Flurry left={away || scene === 'carols' ? '9%' : '22%'} quiet={speaking || !!carol.line} />}
                     {plan.things.includes('palm') && <PalmTree lit={carol.lit} />}
                     <Character
                         on={scene !== 'aurora' || theme !== Themes.LIGHT}
                         lines={lines}
-                        sights={flying || santaStory ? santaSights : scene === 'aurora' ? auroraSights : noSights}
+                        sights={flying || santaStory ? santaSights : scene === 'aurora' ? auroraSights : scene === 'carols' ? treeSights : noSights}
                         settings={settings}
                         outfit={plan.outfit}
                         hat={plan.worn}
-                        spot={away ? 'calc(50% - 90px)' : company ? '34%' : '25%'}
-                        side={away ? 'left' : 'right'}
-                        walkMs={away ? 4500 : 3200}
+                        spot={scene === 'carols' ? 'calc(50% - 150px)' : away ? 'calc(50% - 90px)' : company ? '34%' : '25%'}
+                        side={away || scene === 'carols' ? 'left' : 'right'}
+                        walkMs={away || scene === 'carols' ? 4500 : 3200}
                         say={carol.line}
-                        greeting={greeting(plan.date)}
+                        greeting={greeted === plan.run ? '' : greeting(plan.date)}
                         onPhase={onPhase}
                     />
                 </React.Fragment>,
@@ -213,6 +250,12 @@ export default function SceneStage({ onReady }: { onReady: () => void }) {
                     sing(true, () => tellCharacter('leave'));
                 }}>
                     ♪ Hear the tune
+                </button>
+            )}
+            {plan && scene === 'carols' && plan.things.includes('carollers') && (
+                // while they sing, it reads what they're singing
+                <button type="button" className={carolStyles.listen} onClick={carollers.singing ? carollers.stop : carollers.start} aria-label={carollers.singing ? 'Stop the carollers' : undefined}>
+                    ♪ {carollers.singing ? carollers.words || '…' : carollers.sung ? 'Listen to another' : 'Listen'}
                 </button>
             )}
         </>
