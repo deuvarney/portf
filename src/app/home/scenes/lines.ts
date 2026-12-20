@@ -99,3 +99,20 @@ export const palmLines: Lines = {
     chat: ['Psst. Do you hear that?'],
     bye: ['Tropical Christmas. Highly recommend.'],
 };
+
+export const treeLines: Lines = {
+    ...shared,
+    chat: [
+        'Now THAT is a tree.',
+        'I counted the lights. Twice.',
+        'The big present has my name on it. Probably.',
+        'No peeking. Okay, one peek.',
+        "They're really good. Don't tell them.",
+        'Who wrapped these? So tidy.',
+        'I untangled those lights myself.',
+        'The star is level. I checked.',
+        'I only know the first verse.',
+        'This tree has zero bugs. I looked.',
+    ],
+    bye: ['Back in a bit. Cocoa run.', 'Save my spot by the tree.', 'I should stop staring at the presents.'],
+};

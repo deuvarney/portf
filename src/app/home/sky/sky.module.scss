@@ -452,6 +452,10 @@
 .sky:has([data-no-trees]) .trees,
 .sky:has([data-no-birds]) :is(.birds, .migration) { opacity: 0; --play: paused; }
 
+// the lens flare, the same way. Its sweep starts over if it is let back in
+.sky:has(~ [data-scene-pending]) .flare,
+.sky:has([data-no-glare]) .flare { display: none; }
+
 // still below the ground, so they rise into place when let in
 .sky:has(~ [data-scene-pending]) .trees svg,
 .sky:has([data-no-trees]) .trees svg { translate: 0 100%; }

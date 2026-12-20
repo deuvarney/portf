@@ -76,15 +76,19 @@ Don't revisit these unless the owner brings them up.
 | Northern lights | hills | Night, **never over the holidays** |
 | Tropical Christmas: a whistled "O Christmas Tree" and a palm in lights | beach | December up to the 25th, Twilight and Night |
 | North Pole: mountains, the pole, Santa's workshop, a reindeer | North Pole | December and up to January 6 |
+| Carols by the tree: a big lit tree, presents and three carollers | hills | December and up to January 6 |
 
 Keep one big effect to a scene: the northern lights over the North Pole was too much.
 
 - **Bare hills stay ordinary.** The snowman, cabin, signpost, candy canes and Flurry need snow on the ground. A clear holiday visit has the clothes, the greeting and perhaps Santa.
-- **Weather:** it snows on some holiday visits to the hills (most on December 24 and 25), usually at the North Pole, never on the beach. Snow lies on the ground too, and the birds stay down.
-- **Santa flies over** at Twilight and Night, December 1 to 25, likelier each day, on any scene. He is silent. On a plain visit the character can't believe he is real.
+- **The lens flare is left out of every scene from December 1 to January 6.** The sun, its glow and its beams stay.
+- **Carols by the tree** always has snow falling and lying, and **no owls or birds**: they aren't part of Christmas there. The character comes out to look, leaves and is back about 20 seconds later, greeting only the first time. Santa goes by at random times, more than once.
+- **The carollers sing only when "Listen" is pressed**, one carol of about 15 seconds each press, in turn from a random starting point. A new carol needs a vowel for every note and lines short enough for the button (36 characters at most). The button then shows the words, a line at a time. Carols are traditional, public domain ones (`songs.ts`), synthesized, with no recordings: the voices sing vowels, not words.
+- **Weather:** it snows on some holiday visits to the hills (most on December 24 and 25, always at the Christmas tree), usually at the North Pole, never on the beach. Snow lies on the ground too, and the birds stay down.
+- **Santa flies over** at Twilight and Night, December 1 to 25, likelier each day, on any scene that draws him. He is silent. On a plain visit the character can't believe he is real.
 - **Flurry** is an original snowman who comes to life on about a third of holiday visits with snow on the ground, standing in for the ordinary one. He leans, turns, waves, taps his head and talks, but never over the character.
 - **A scene somewhere else has to look like it all the way through:** its own ground and horizon in place of the hills and owl trees, clothes that suit it, and large centrepieces (the palm is about twice the character's height).
-- **The character** (`sky/Character.tsx`) is a cartoon of the owner. It walks in once, says a few lines and leaves. The jokes are part of the design. Over the holidays **the first thing it says is always a greeting** (`greeting` in `lines.ts`).
+- **The character** (`sky/Character.tsx`) is a cartoon of the owner. It walks in, says a few lines and leaves; only at the Christmas tree does it come back. The jokes are part of the design. Over the holidays **the first thing it says is always a greeting** (`greeting` in `lines.ts`).
 - It walks **behind** the trees: put anything that stands on the hill in the sky's `[data-scene-slot]`, not over the sky. The trees are wide, so keep things that matter clear of them.
 - It waits while a nudge is showing, and until its spot is on screen.
 - Scenes **load only after the page has loaded and the browser is idle** (`SceneLoader`).
