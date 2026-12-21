@@ -185,6 +185,15 @@ A review of the deployed site for SEO, accessibility, security and speed. One se
 - Not measured: whether the largest-contentful-paint time improved. The fade starts after the page is interactive, so the picture still appears then. Speed Insights (#35) will show it.
 - Not done from #25: placeholders while loading, and sizes for the project and logo images.
 
+### Build key for pictures
+
+- `next.config.js` makes a random 8-character key for each build and exposes it as `NEXT_PUBLIC_BUILD_KEY`. `utils/asset.ts` adds it to a picture's address: `/avatarPic1.jpeg?v=3fa9c1d2`. It is used where pictures are drawn: the homepage, projects, history, role pages, the banner (photo, logo and tile) and the contact artwork.
+- Because the address changes with every build, a picture asked for with `?v=` is cached for a year and marked immutable (a `has: query v` header rule), and a replaced picture appears right after a deployment. Plain addresses (the structured data, the manifest icons) keep the one-day cache.
+- **Next loads the config file several times in one build**, and the server and browser code were compiled with different random keys (found by comparing the key in the server HTML and in a browser chunk). The first load now stores the key in `process.env.BUILD_KEY` and later loads reuse it. Setting `BUILD_KEY` yourself fixes the key.
+- The generated icons and `favicon.ico` are left out of the picture cache rules. Next sets their caching itself, and a second `Cache-Control` header was appearing next to it.
+- Cost: every deployment changes every picture's address, so visitors download the pictures again after each deployment. The alternative, a key from each file's contents, would only refetch pictures that changed; say if that is preferred.
+- Checked on a production build: the same key in the server HTML, a browser chunk and the server bundles; a different key on a second and a third build; every picture request on four page types has the key and answers 200 (the contact artwork's too); the `Cache-Control` of versioned, plain, icon and favicon addresses (one header each); the full 108-check sweep, banner behavior and the contact artwork again.
+
 ### Tried but not shipped (#69 and others)
 
 - **Static pages.** In a scratch copy, removing the cookie read from `layout.tsx` and adding `generateStaticParams` to the company and role pages made every route static except `/contact`. Responses changed from `no-store` to `s-maxage=31536000, stale-while-revalidate`; unknown companies still gave 404. What it needs before shipping is a theme applied before the first paint and a theme provider that starts from the cookie, so there is no flash and no hydration warning. Written up in #69.

@@ -5,6 +5,7 @@ import { Email, GitHub, LinkedIn, OpenInNew, Phone, Refresh, SvgIconComponent } 
 
 import CopyButton from '@/app/contact/CopyButton';
 import ui from '@/styles/ui.module.scss';
+import { asset } from '@/utils/asset';
 import { email, github, linkedin, phone } from '@/utils/contactInfo';
 import { prefersReducedMotion } from '@/utils/browserUtils';
 
@@ -30,7 +31,7 @@ type Contact = {
     payoff: 'fly' | 'ring' | 'send';
 };
 
-const artwork = (name: string) => ({ wide: `/${name}_animated_background.svg`, tall: `/${name}_portrait_background.svg` });
+const artwork = (name: string) => ({ wide: asset(`/${name}_animated_background.svg`), tall: asset(`/${name}_portrait_background.svg`) });
 
 const contacts: Contact[] = [
     {

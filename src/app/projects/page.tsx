@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { GitHub, OpenInNew } from '@mui/icons-material';
 
 import Chips from '@/components/Chips';
+import { asset } from '@/utils/asset';
 import { PersonalProject, personalProjectsData } from '@/utils/personalProjects';
 import ProjectDetails from './ProjectDetails';
 import ui from '@/styles/ui.module.scss';
@@ -14,7 +15,7 @@ function ProjectCard({ project }: { project: PersonalProject }) {
 	return (
 		<article className={`${ui.card} ${styles.card} ${featured ? styles.featured : ''}`} data-reveal>
 			<div className={styles.media}>
-				<Image src={imageLink} alt={`${name} preview`} fill unoptimized />
+				<Image src={asset(imageLink)} alt={`${name} preview`} fill unoptimized />
 			</div>
 			<div className={styles.content}>
 				{featured && <p className={ui.eyebrow}>Featured</p>}

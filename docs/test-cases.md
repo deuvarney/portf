@@ -262,7 +262,7 @@ Automate with the clock and `Math.random` controlled, or force a scene on `/scen
 | N11 | Any page's response headers | The five security headers; no `X-Powered-By` | ✓ |
 | N12 | Load every page type in Chrome | No console message about a content policy, other than the two `/_vercel/` scripts outside Vercel | ✓ |
 | N13 | `/contactBeta` | The artwork loads inside each panel's `<object>` | ✓ |
-| N14 | A file in `public/` | `Cache-Control` of a day plus stale-while-revalidate; `_next/static` stays immutable | ✓ (local) / ○ (on Vercel) |
+| N14 | A file in `public/` asked for without `?v=` | `Cache-Control` of a day plus stale-while-revalidate; `_next/static` stays immutable | ✓ (local) / ○ (on Vercel) |
 | N15 | Another site embedding this one in a frame | Refused | ○ |
 
 | N16 | Tab once on any page, then Enter | The first stop is "Skip to content", visible; Enter lands on the one `<main id="main">` | ✓ |
@@ -280,6 +280,11 @@ Automate with the clock and `Math.random` controlled, or force a scene on `/scen
 | N26 | Night theme banner | Grayscale until hovered, then in color | ✓ |
 | N27 | Open a banner page, go back and forward | The picture is shown each time, never stuck invisible | ✓ |
 | N28 | A narrow phone screen | The banner picture downloaded is a small size (about 50 KB for education) | ✓ |
+
+| N29 | Page source after one build | Every picture address carries the same `?v=<key>`; the key in the server HTML equals the one in the browser code | ✓ |
+| N30 | Two builds | Different keys | ✓ |
+| N31 | A picture asked for with `?v=` | `public, max-age=31536000, immutable`; one `Cache-Control` header only, also for `/icon.png`, `/apple-icon.png` and `/favicon.ico` | ✓ (local) / ○ (on Vercel) |
+| N32 | Replace a file in `public/`, build and reload | The new picture shows with no hard refresh | ○ |
 
 ## Where to start
 

@@ -49,7 +49,7 @@ yarn check:scenes  # after changing what the homepage scenes may show
 | Contact page: new version (also at `/contactBeta`) | `src/app/contactBeta` |
 | Speech bubble text in the new contact page | `src/app/contactBeta/chatter.ts` |
 | Page titles, descriptions, link preview, sitemap, robots, manifest | `src/app/layout.tsx`, `src/utils/site.ts`, `src/app/socialImage.tsx`, `sitemap.ts`, `robots.ts`, `manifest.ts` |
-| Security headers, picture caching, image settings | `next.config.js` |
+| Security headers, picture caching and the build key, image settings | `next.config.js`, `src/utils/asset.ts` |
 | Theme colors and site-wide motion | `src/app/globals.css` |
 | Shared page, card, chip and button styles | `src/styles/ui.module.scss` |
 | Header, navigation, mobile menu | `src/components/Appbar` |

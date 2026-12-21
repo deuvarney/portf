@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import RoleCard from '@/components/RoleCard';
 import { morphKey } from '@/utils/morph';
+import { asset } from '@/utils/asset';
 import { describe } from '@/utils/site';
 import { workHistoryData } from '@/utils/workHistory';
 import ui from '@/styles/ui.module.scss';
@@ -17,7 +18,7 @@ export default function WorkHistory() {
                 {workHistoryData.map((company) => (
                     <li key={company.id} id={company.urlPath} className={styles.company}>
                         <div className={styles.marker} data-reveal data-morph={morphKey.logo(company.urlPath)}>
-                            <Image src={company.logo} alt="" fill sizes="56px" />
+                            <Image src={asset(company.logo)} alt="" fill sizes="56px" />
                         </div>
                         <Link href={`/history/${company.urlPath}`} className={styles.companyLink} data-reveal>
                             <h2 className={`${ui.sectionTitle} ${styles.companyTitle}`} data-morph={morphKey.company(company.urlPath)}>{company.name} <span aria-hidden>→</span></h2>

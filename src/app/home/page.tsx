@@ -7,6 +7,7 @@ import { CardBody, CardContainer } from '@/components/ui/3d-card-efffect';
 import { FlipWords } from '@/components/ui/flip-words';
 import { shuffleArray } from '@/utils/dataStrucUtils';
 import { morphKey } from '@/utils/morph';
+import { asset } from '@/utils/asset';
 import { github, linkedin } from '@/utils/contactInfo';
 import { currentCompany, headline, siteName, siteUrl } from '@/utils/site';
 import { workHistoryData } from '@/utils/workHistory';
@@ -103,7 +104,7 @@ export default function Home() {
                     </div>
                     <CardContainer rotationStrength={10} containerClassName={styles.avatarContainer}>
                         <CardBody className={styles.avatarBody}>
-                            <Image data-enter="3" className={styles.avatar} src="/avatarPic1.jpeg" alt="Illustrated portrait of Deuvarney" width={512} height={512} priority />
+                            <Image data-enter="3" className={styles.avatar} src={asset('/avatarPic1.jpeg')} alt="Illustrated portrait of Deuvarney" width={512} height={512} priority />
                         </CardBody>
                     </CardContainer>
                 </div>
@@ -115,7 +116,7 @@ export default function Home() {
                     {getFeaturedWork().map(({ company, project, url }) => (
                         <Link key={project.id} href={url} className={ui.cardLink} data-reveal>
                             <div className={styles.tile} data-morph={morphKey.project(project.id)}>
-                                <Image src={project.tileImg} alt="" fill sizes="(max-width: 700px) 100vw, 370px" className={project.logoTile ? ui.logo : undefined} />
+                                <Image src={asset(project.tileImg)} alt="" fill sizes="(max-width: 700px) 100vw, 370px" className={project.logoTile ? ui.logo : undefined} />
                             </div>
                             <p className={ui.eyebrow}>{company.name}</p>
                             <h3 className={ui.cardTitle}>{project.name}</h3>

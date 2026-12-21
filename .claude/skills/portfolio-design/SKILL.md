@@ -219,7 +219,8 @@ Each of these broke something once.
 - In a CSS module, one class name used for two things styles both. `.phone` on the handset and on the box around it made the two shake on top of each other.
 
 - The security headers in `next.config.js` allow framing by the site itself (`SAMEORIGIN`, `frame-ancestors 'self'`). An `<object>` is a frame, so `DENY` hides the contact page's artwork. After touching headers, load `/contactBeta` and watch the console for "Framing ... violates".
-- Pictures in `public/` are cached for a day (`next.config.js`). A replaced picture can show its old version for that long.
+- Draw every picture in `public/` with `asset()` from `utils/asset.ts`. It adds this build's random key, which lets browsers keep the picture for a year and still get a replaced one after a deployment. A picture drawn without it is cached for a day, so a replacement can look old for that long. Don't use it for addresses given to other sites.
+- The build key must be the same on the server and in the browser. `next.config.js` keeps it in `process.env.BUILD_KEY` because Next loads the file more than once per build.
 
 ## Checking a change
 
