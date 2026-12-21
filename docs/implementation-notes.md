@@ -167,6 +167,14 @@ A review of the deployed site for SEO, accessibility, security and speed. One se
 - **Error pages.** `error.tsx` keeps the header and theme and offers "Try again"; `global-error.tsx` is the last resort when the layout itself breaks, so it uses plain inline styles and the twilight colors.
 - Checked in headless Chrome on a production build: Tab then Enter on every page type (focus and `#main`), the three themes' `color-scheme`, the skip link and focus ring (screenshots), forced-colors and more-contrast emulation (screenshots), and a deliberately throwing page, only in the scratch copy, giving a 500 with the styled page. A real screen reader wasn't used.
 
+### Smaller pictures (#11, #25)
+
+- Three files were far larger than their use: the St. John's photo (1371 KB to 260 KB, same file name, re-encoded as a progressive JPEG), the Gathr tile (1227 KB PNG to 64 KB WebP) and the MDA tile (898 KB GIF to 163 KB WebP). The tiles were also cut to 1600px wide, since they are shown about 420px wide. The data in `workHistory.ts` points at the new files and the old ones are deleted.
+- The MDA GIF turned out to be a single frame, not an animation.
+- Checked side by side against the originals at display size: no visible difference.
+- Tiles already went through `next/image`, so visitors were getting resized WebP; the gain there is mostly a lighter repository and less work for the image optimizer. The photo mattered more; see the next section.
+- The made-with-sharp script isn't in the repository. Re-encoding a picture later: JPEG quality 78 (mozjpeg, progressive), WebP quality 86.
+
 ## How changes were checked
 
 There are no automated tests yet (#24), so these were throwaway scripts driving headless Chrome through its DevTools protocol.

@@ -273,6 +273,8 @@ Automate with the clock and `Math.random` controlled, or force a scene on `/scen
 | N21 | Links that open a new tab | Their name ends "(opens in a new tab)" for screen readers, with no visual change | ✓ |
 | N22 | A page that throws | The styled "That one's on me" page with "Try again", status 500 | ✓ |
 
+| N23 | The Gathr and MDA project tiles (home page, role pages) | Show the same pictures as before, in WebP | ✓ |
+
 ## Where to start
 
 1. B1 to B3, I1 and the console-error check: cheap, and they cover every page.
