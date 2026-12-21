@@ -259,6 +259,12 @@ Automate with the clock and `Math.random` controlled, or force a scene on `/scen
 | N9 | Add a company or role to the data | It appears in the sitemap with no other change | ○ |
 | N10 | `/home` heading as read by a screen reader | "Hi there, I am Deuvarney, `<Role>`", not the rotating words | ○ |
 
+| N11 | Any page's response headers | The five security headers; no `X-Powered-By` | ✓ |
+| N12 | Load every page type in Chrome | No console message about a content policy, other than the two `/_vercel/` scripts outside Vercel | ✓ |
+| N13 | `/contactBeta` | The artwork loads inside each panel's `<object>` | ✓ |
+| N14 | A file in `public/` | `Cache-Control` of a day plus stale-while-revalidate; `_next/static` stays immutable | ✓ (local) / ○ (on Vercel) |
+| N15 | Another site embedding this one in a frame | Refused | ○ |
+
 ## Where to start
 
 1. B1 to B3, I1 and the console-error check: cheap, and they cover every page.

@@ -148,6 +148,15 @@ A review of the deployed site for SEO, accessibility, security and speed. One se
 - The homepage `h1` now holds a screen-reader-only line with the name and role. The rotating words stay as decoration (`aria-hidden`), so search engines and screen readers no longer get a random adjective.
 - Checked on a production build: `/robots.txt`, `/sitemap.xml` (every company and role), `/manifest.webmanifest`, the head tags of every page type, the JSON-LD, the preview image (viewed), and `noindex` on the unlinked pages. Nothing can be checked as indexed or previewed until deployed.
 
+### Security headers and caching (#11)
+
+- `next.config.js` sends `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options: SAMEORIGIN` and a content policy with `frame-ancestors 'self'`, `base-uri`, `form-action` and `object-src` on every response. It has no script rules: Next's inline scripts and the Vercel analytics would need a per-request nonce, which would also turn the static pages dynamic. `poweredByHeader` is off. Vercel already sends HSTS.
+- **First version used `DENY` and `frame-ancestors 'none'`.** That blocked the contact page's artwork, because an `<object>` is a frame and the SVG itself carried the header. Found by listening for the console's "Framing ... violates" message while loading every page, and fixed by allowing the site's own address.
+- Pictures in `public/` get `max-age=1 day` with a week of stale-while-revalidate. Their names don't change when the picture does, so they can't be cached for good. `_next/static` keeps Next's immutable year, and the rule skips `_next/`. Locally that was 0 before.
+- `minimumCacheTTL` is a day (it was a minute), so resized pictures last as long.
+- `dangerouslyAllowSVG` now comes with the content policy Next recommends for it. The unused `placehold.co` remote pattern is gone.
+- Checked on a production build with `curl -I` on a page, a public picture (flat and in a folder), `_next/static` CSS and font, `_next/image`, and the icon routes; and in Chrome on every page type for policy violations. The only ones left are the two `/_vercel/` scripts, which don't exist outside Vercel.
+
 ## How changes were checked
 
 There are no automated tests yet (#24), so these were throwaway scripts driving headless Chrome through its DevTools protocol.

@@ -206,6 +206,9 @@ Each of these broke something once.
 - Computed styles showed the right distance while the screen didn't. Check motion with screenshots taken during normal playback.
 - In a CSS module, one class name used for two things styles both. `.phone` on the handset and on the box around it made the two shake on top of each other.
 
+- The security headers in `next.config.js` allow framing by the site itself (`SAMEORIGIN`, `frame-ancestors 'self'`). An `<object>` is a frame, so `DENY` hides the contact page's artwork. After touching headers, load `/contactBeta` and watch the console for "Framing ... violates".
+- Pictures in `public/` are cached for a day (`next.config.js`). A replaced picture can show its old version for that long.
+
 ## Checking a change
 
 There are no automated tests yet (#24). `docs/test-cases.md` lists the behavior to protect and is the plan for them.
