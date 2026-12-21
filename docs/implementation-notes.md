@@ -124,6 +124,16 @@ A fourth scene, added beside the others. `Carols.tsx` draws the tree, presents a
 - `next dev` loads debug versions from `va.vercel-scripts.com` instead.
 - Checked on a local production build: a page view is queued for each navigation, back included. Nothing can be checked as received until deployed.
 
+## Production readiness (#10, #11, #12, #25, #26)
+
+A review of the deployed site for SEO, accessibility, security and speed. One section per concern, in the order they were committed.
+
+### Next.js 14.2.35
+
+- Moved from 14.0.4, the last release of the 14 line. `yarn audit` went from 108 findings to 97. Every `next` advisory still listed needs 15.5.x, and the rest are build tools (`tar`, `postcss`, `@babel/runtime`).
+- Going to 15 would touch the back/forward replay in `PageTransitions`, which relies on Next 14 internals, so it was left for its own change.
+- Checked on a production build in headless Chrome: link navigation, back and forward (including two back steps), theme cookie, no console errors.
+
 ## How changes were checked
 
 There are no automated tests yet (#24), so these were throwaway scripts driving headless Chrome through its DevTools protocol.
