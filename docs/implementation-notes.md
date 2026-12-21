@@ -185,6 +185,12 @@ A review of the deployed site for SEO, accessibility, security and speed. One se
 - Not measured: whether the largest-contentful-paint time improved. The fade starts after the page is interactive, so the picture still appears then. Speed Insights (#35) will show it.
 - Not done from #25: placeholders while loading, and sizes for the project and logo images.
 
+### Tried but not shipped (#69 and others)
+
+- **Static pages.** In a scratch copy, removing the cookie read from `layout.tsx` and adding `generateStaticParams` to the company and role pages made every route static except `/contact`. Responses changed from `no-store` to `s-maxage=31536000, stale-while-revalidate`; unknown companies still gave 404. What it needs before shipping is a theme applied before the first paint and a theme provider that starts from the cookie, so there is no flash and no hydration warning. Written up in #69.
+- **Ideas left as issues, not built:** scroll-driven reveal (#71), native `<details>` for project info (#72), a popover mobile menu (#70), `content-visibility` (#65), a pause control for the sky (#67), CI (#73), and the Next 15.5 upgrade (#68). A service worker was judged not worth it (#66).
+- **Checking the whole branch:** 108 page checks (nine page types, 320, 390 and 1200px, three themes, plus reduced motion): no sideways scroll, one `h1` and one `main` each, no console or hydration errors, no banner left invisible. Lint warnings are unchanged at 11, all in files this work didn't add.
+
 ## How changes were checked
 
 There are no automated tests yet (#24), so these were throwaway scripts driving headless Chrome through its DevTools protocol.

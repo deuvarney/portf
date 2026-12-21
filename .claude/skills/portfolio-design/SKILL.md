@@ -192,7 +192,7 @@ Animation notes:
 - Elements with no focus style of their own get the accent ring from `globals.css`. Give a component its own `:focus-visible` only when it needs a different one.
 - `prefers-contrast: more` is handled by tokens. A new color token should survive it.
 - `error.tsx` and `global-error.tsx` are the failure pages. The second can't use the theme or the stylesheets, so keep it plain.
-- Still open: a visible way to pause the sky and the rotating words (see the follow-up issues).
+- Still open: a visible way to pause the sky and the rotating words (#67).
 
 ## Header name
 
@@ -236,3 +236,5 @@ So far only Chrome has been tested. Say so when Safari, Firefox or a real phone 
 ## Open follow-ups
 
 Look at the GitHub issues before proposing something new. Among them: flashlight (#19), Storybook (#21), documentation (#22), image placeholders and sizes (#25), Dependabot (#26), clickable work history images (#31), a sliding nav highlight (#32), using the Speed Insights results (#11, #35), accelerometer support (#36), a 404 page animation (#40).
+
+From the production-readiness review: static pages without the theme cookie (#69), Next.js 15.5 (#68), scroll-driven reveal (#71), native details for project info (#72), a popover mobile menu (#70), content-visibility (#65), a pause control for the sky (#67), CI (#73). Decided against a service worker for now (#66).
