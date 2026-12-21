@@ -80,6 +80,14 @@ export const upcomingGroups: UpcomingGroup[] = [
                     'Never blocks: a close button, Escape or a click outside dismisses it',
                 ],
             },
+            {
+                issue: 79,
+                title: 'Make the skill chips look like labels, not links',
+                details: [
+                    'Visitors take them for buttons, because they look like the pill buttons',
+                    'Try a few looks on the homepage, then apply the choice everywhere chips are used',
+                ],
+            },
             { issue: 28, title: 'Fix: the mobile menu stays open after pressing Back', details: ['The page scroll also stays locked until the menu is closed'] },
             {
                 issue: 32,
