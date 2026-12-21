@@ -2,7 +2,7 @@ import { Email, GitHub, LinkedIn, Phone } from '@mui/icons-material';
 
 import Nudge from '@/components/Nudge';
 import ui from '@/styles/ui.module.scss';
-import { email, phone } from '@/utils/contactInfo';
+import { email, github, linkedin, phone } from '@/utils/contactInfo';
 import CopyButton from './CopyButton';
 import { inviteActs } from './inviteNudge';
 import styles from './styles.module.scss';
@@ -11,13 +11,13 @@ import VersionSwitch from './VersionSwitch';
 const [emailUser, emailDomain] = email.split('@');
 
 const links = [
-    { name: 'LinkedIn', handle: 'in/deuvarney', description: 'My career history, and the easiest way to connect professionally.', url: 'https://www.linkedin.com/in/deuvarney', Icon: LinkedIn },
-    { name: 'GitHub', handle: '@deuvarney', description: 'The code behind my personal projects, including this site.', url: 'https://github.com/deuvarney', Icon: GitHub },
+    { name: 'LinkedIn', handle: linkedin.handle, description: 'My career history, and the easiest way to connect professionally.', url: linkedin.url, Icon: LinkedIn },
+    { name: 'GitHub', handle: github.handle, description: 'The code behind my personal projects, including this site.', url: github.url, Icon: GitHub },
 ];
 
 export default function ClassicContact() {
     return (
-        <main className={`${ui.page} ${styles.page}`}>
+        <main id="main" className={`${ui.page} ${styles.page}`}>
             {/* the entrance is on the outer element, so it doesn't replace the glow */}
             <aside aria-label="New contact page" data-enter="1">
                 <div className={styles.preview}>
@@ -72,6 +72,7 @@ export default function ClassicContact() {
                             <h2 className={ui.cardTitle}>{name}</h2>
                             <p className={ui.muted}>{handle}</p>
                             <p className={`${ui.body} ${styles.linkDescription}`}>{description}</p>
+                            <span className={ui.srOnly}> (opens in a new tab)</span>
                         </a>
                     </li>
                 ))}

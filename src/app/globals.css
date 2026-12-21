@@ -152,6 +152,17 @@ body.app-theme-light {
   --sky-3: #eaf3fc;
 }
 
+/* Native scroll bars and form controls follow the theme (the root element decides, and the
+   theme class is on the body; the server also sets the matching <meta name="color-scheme">) */
+html { color-scheme: dark; }
+html:has(body.app-theme-light) { color-scheme: light; }
+
+/* A visible focus ring on anything that has none of its own; component styles override it */
+:where(a, button, summary, [role='button']):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 /* Night mode: images stay grayscale until hovered or their link is focused */
 body.app-theme-dark :is(img, [data-photo]) {
   filter: grayscale(1);
@@ -161,6 +172,14 @@ body.app-theme-dark :is(img, [data-photo]) {
 body.app-theme-dark :is(img, [data-photo]):hover,
 body.app-theme-dark :is(a:hover, a:focus-visible, [data-photo]:hover) img {
   filter: grayscale(0);
+}
+
+/* Stronger lines and text for people who ask for more contrast */
+@media (prefers-contrast: more) {
+  body[class] {
+    --border: color-mix(in srgb, var(--text) 65%, transparent);
+    --muted: var(--text);
+  }
 }
 
 /* Scroll-in motion, driven by components/ScrollReveal */

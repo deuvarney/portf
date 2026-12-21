@@ -24,24 +24,6 @@ export type UpcomingGroup = {
 
 export const upcomingGroups: UpcomingGroup[] = [
     {
-        id: 'review',
-        title: 'In review',
-        blurb: 'Written, checked, and waiting for a merge.',
-        items: [
-            {
-                issue: 74,
-                title: 'Production readiness',
-                href: `${repo}/pull/74`,
-                details: [
-                    'Search and sharing metadata, a sitemap and robots.txt',
-                    'Security headers, and a build key so replaced pictures show after a deploy',
-                    'Accessibility: skip link, focus ring, contrast and error pages',
-                    'Lighter pictures, including the banners',
-                ],
-            },
-        ],
-    },
-    {
         id: 'visitors',
         title: 'Friendlier for visitors',
         blurb: 'Making the site easier to read, understand and use, whoever is visiting.',
@@ -289,6 +271,11 @@ export const upcomingGroups: UpcomingGroup[] = [
                 ],
             },
             { issue: 73, title: 'Lint and a production build on every pull request' },
+            {
+                issue: 80,
+                title: 'Build this page from labeled GitHub issues',
+                details: ['So the list stays current without a pull request and a deployment for each change'],
+            },
             { issue: 68, title: 'Move to Next.js 15.5 for the remaining security advisories' },
             { issue: 26, title: 'Dependabot', details: ['Settle on one package manager first'] },
             {
@@ -298,7 +285,7 @@ export const upcomingGroups: UpcomingGroup[] = [
                     'Keep one lockfile',
                     'Remove unused code and dependencies',
                     'Replace the default README',
-                    'Already done: the Next.js upgrade, in the pull request above',
+                    'Already done: the Next.js 14.2 upgrade',
                 ],
             },
             { issue: 21, title: 'Storybook', details: ['Stories for the shared components, in all three themes'] },

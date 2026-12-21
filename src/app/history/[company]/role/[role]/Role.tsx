@@ -7,6 +7,7 @@ import BreadCrumbs from '@/components/Breadcrumbs';
 import Chips from '@/components/Chips';
 import CompanyBanner from '@/components/CompanyBanner';
 import { WorkHistoryItem, WorkHistoryProject, WorkHistoryRole } from '@/types/types';
+import { asset } from '@/utils/asset';
 import { morphKey } from '@/utils/morph';
 import { skillsOf } from '@/utils/workHistory';
 import ui from '@/styles/ui.module.scss';
@@ -30,7 +31,7 @@ function CaseStudy({ project }: { project: WorkHistoryProject }) {
                     <Chips items={skillsOf([project])} />
                 </div>
                 <div className={styles.media} data-morph={morphKey.project(id)}>
-                    <Image src={tileImg} alt={`${name} preview`} fill sizes="(max-width: 800px) 100vw, 420px" className={logoTile ? ui.logo : undefined} />
+                    <Image src={asset(tileImg)} alt={`${name} preview`} fill sizes="(max-width: 800px) 100vw, 420px" className={logoTile ? ui.logo : undefined} />
                 </div>
             </header>
 
@@ -58,7 +59,7 @@ function CaseStudy({ project }: { project: WorkHistoryProject }) {
                 <div className={ui.actions}>
                     {links.map((link) => (
                         <a key={link.id} className={ui.button} href={link.link} target="_blank" rel="noopener noreferrer" title={link.summary}>
-                            {link.linkText || link.title} <OpenInNew />
+                            {link.linkText || link.title} <OpenInNew /><span className={ui.srOnly}> (opens in a new tab)</span>
                         </a>
                     ))}
                 </div>
@@ -81,7 +82,7 @@ export default function Role({ company, role }: { company: WorkHistoryItem, role
                 titleMorph={morphKey.role(company.urlPath, role.urlPath)}
                 details={[company.name, company.location, role.dates]}
             />
-            <main className={ui.page}>
+            <main id="main" className={ui.page}>
                 <h2 className={ui.sectionTitle} data-reveal>Responsibilities</h2>
                 <div className={ui.card} data-reveal>
                     <List items={role.resumeTasks} />

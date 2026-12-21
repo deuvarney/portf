@@ -8,6 +8,7 @@ import Chips from "@/components/Chips";
 import CompanyBanner from "@/components/CompanyBanner";
 import RoleCard from "@/components/RoleCard";
 import { morphKey } from "@/utils/morph";
+import { describe } from "@/utils/site";
 import { findCompany, isCurrentRole } from "@/utils/workHistory";
 import ui from "@/styles/ui.module.scss";
 import styles from "./styles.module.scss";
@@ -32,7 +33,7 @@ function Company({ params }: Props) {
                 titleMorph={morphKey.company(company.urlPath)}
                 details={[company.location, company.dates]}
             />
-            <main className={ui.page}>
+            <main id="main" className={ui.page}>
                 <section data-reveal>
                     <h2 className={ui.sectionTitle}>About the company</h2>
                     <p className={ui.lead}>{company.summary}</p>
@@ -75,7 +76,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     if (company) {
         return {
             title: `${company.name} - Work History`,
-            description: company.summary,
+            description: describe(company.summary),
+            alternates: { canonical: `/history/${company.urlPath}` },
         };
     }
     return {

@@ -181,6 +181,29 @@ Animation notes:
 - A `Bubble` takes its next line on `animationiteration`, so its keyframes must start invisible.
 - Artwork is an `<object>`, not an `<img>`, so its built-in SVG animation can be paused for reduced motion.
 
+## Search, sharing and metadata
+
+- Titles are short: the root template in `app/layout.tsx` adds "| Deuvarney". Only the homepage uses an absolute title, with the headline from `utils/site.ts`.
+- Every indexable page sets a description and `alternates.canonical`. Descriptions are at most 160 characters; use `describe()` for long text.
+- A new indexable page goes into `pagePaths` in `utils/site.ts`, which feeds the sitemap. Company and role pages are added from the work history by themselves.
+- Every unlinked or prototype page (`*Beta`) sets `robots: { index: false }`. Never disallow them in `robots.ts`: crawlers must be able to read the `noindex`.
+- `/` is a temporary redirect to `/home`, on purpose, so the homepage can still move.
+- The link preview card is drawn in `app/socialImage.tsx` (twilight sky, setting sun, name, current role). Restyle it there, not in the two image files.
+- The site address comes from Vercel's production domain (`utils/site.ts`). Don't write the domain in components.
+- The homepage heading has a screen-reader-only line with the name and role; the rotating words are `aria-hidden` decoration.
+- `generateViewport` sets `theme-color` and `color-scheme` from the theme cookie. A new theme needs its color in `constants/themes.ts`.
+- Use `ui.srOnly` for text that is only for screen readers and search engines.
+
+## Accessibility basics
+
+- Every page has one `<main id="main">`: the skip link in `layout.tsx` depends on it.
+- A link that opens a new tab ends with `<span className={ui.srOnly}> (opens in a new tab)</span>`.
+- `color-scheme` is set on `html` (a new theme that is light needs a `:has()` rule next to the light one). The body is the wrong place: it doesn't change the scroll bars.
+- Elements with no focus style of their own get the accent ring from `globals.css`. Give a component its own `:focus-visible` only when it needs a different one.
+- `prefers-contrast: more` is handled by tokens. A new color token should survive it.
+- `error.tsx` and `global-error.tsx` are the failure pages. The second can't use the theme or the stylesheets, so keep it plain.
+- Still open: a visible way to pause the sky and the rotating words (#67).
+
 ## Header name
 
 Clicking it plays `components/Appbar/Wordmark`: the dot leaps back to the "D", hops along the letters (each dips and flashes the accent), takes five shrinking bounces past the end and rolls home. Timings are the constants and the `bounces` list at the top of the file. Check 320px: the bounces must not reach the header buttons.
@@ -197,11 +220,17 @@ Each of these broke something once.
 - In a list with chips inside, style the items with `> li`, or chip `<li>`s inherit the styles.
 - The global `*` reset has no specificity, so class rules don't need `!important`. Use it only to beat another class or MUI.
 - `Banner` uses `min-height` so long titles on phones aren't clipped.
+- The banner picture is a `next/image` inside the parallax `div`, not a CSS background. Give a banner `priority` when it is the first thing on the page, and keep the load-event fade: a picture that finished before hydration needs the check on mount.
+- Compress pictures before adding them: JPEG quality 78 (progressive) or WebP quality 86, at most 1600px wide for tiles. Nothing in `public/` should be over about 300 KB.
 - An element has one `animation`. Put a looping effect on a child of anything with `data-enter` or `data-reveal`.
 - `navigator.clipboard` doesn't exist over plain `http` on a network address (testing from a phone). Copy with `saveToClipboard`, which falls back.
 - Chrome keeps the `cqw` values in a moving `translate` or `transform` from when the animation started. If the container is still growing, the distance stays short. Use a percentage of the moving element instead.
 - Computed styles showed the right distance while the screen didn't. Check motion with screenshots taken during normal playback.
 - In a CSS module, one class name used for two things styles both. `.phone` on the handset and on the box around it made the two shake on top of each other.
+
+- The security headers in `next.config.js` allow framing by the site itself (`SAMEORIGIN`, `frame-ancestors 'self'`). An `<object>` is a frame, so `DENY` hides the contact page's artwork. After touching headers, load `/contactBeta` and watch the console for "Framing ... violates".
+- Draw every picture in `public/` with `asset()` from `utils/asset.ts`. It adds this build's random key, which lets browsers keep the picture for a year and still get a replaced one after a deployment. A picture drawn without it is cached for a day, so a replacement can look old for that long. Don't use it for addresses given to other sites.
+- The build key must be the same on the server and in the browser. `next.config.js` keeps it in `process.env.BUILD_KEY` because Next loads the file more than once per build.
 
 ## Checking a change
 
@@ -218,3 +247,5 @@ So far only Chrome has been tested. Say so when Safari, Firefox or a real phone 
 ## Open follow-ups
 
 Look at the GitHub issues before proposing something new. Among them: flashlight (#19), Storybook (#21), documentation (#22), image placeholders and sizes (#25), Dependabot (#26), clickable work history images (#31), a sliding nav highlight (#32), using the Speed Insights results (#11, #35), accelerometer support (#36), a 404 page animation (#40).
+
+From the production-readiness review: static pages without the theme cookie (#69), Next.js 15.5 (#68), scroll-driven reveal (#71), native details for project info (#72), a popover mobile menu (#70), content-visibility (#65), a pause control for the sky (#67), CI (#73). Decided against a service worker for now (#66).
