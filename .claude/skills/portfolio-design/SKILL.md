@@ -184,6 +184,16 @@ Animation notes:
 - `generateViewport` sets `theme-color` and `color-scheme` from the theme cookie. A new theme needs its color in `constants/themes.ts`.
 - Use `ui.srOnly` for text that is only for screen readers and search engines.
 
+## Accessibility basics
+
+- Every page has one `<main id="main">`: the skip link in `layout.tsx` depends on it.
+- A link that opens a new tab ends with `<span className={ui.srOnly}> (opens in a new tab)</span>`.
+- `color-scheme` is set on `html` (a new theme that is light needs a `:has()` rule next to the light one). The body is the wrong place: it doesn't change the scroll bars.
+- Elements with no focus style of their own get the accent ring from `globals.css`. Give a component its own `:focus-visible` only when it needs a different one.
+- `prefers-contrast: more` is handled by tokens. A new color token should survive it.
+- `error.tsx` and `global-error.tsx` are the failure pages. The second can't use the theme or the stylesheets, so keep it plain.
+- Still open: a visible way to pause the sky and the rotating words (see the follow-up issues).
+
 ## Header name
 
 Clicking it plays `components/Appbar/Wordmark`: the dot leaps back to the "D", hops along the letters (each dips and flashes the accent), takes five shrinking bounces past the end and rolls home. Timings are the constants and the `bounces` list at the top of the file. Check 320px: the bounces must not reach the header buttons.

@@ -58,7 +58,7 @@ function CaseStudy({ project }: { project: WorkHistoryProject }) {
                 <div className={ui.actions}>
                     {links.map((link) => (
                         <a key={link.id} className={ui.button} href={link.link} target="_blank" rel="noopener noreferrer" title={link.summary}>
-                            {link.linkText || link.title} <OpenInNew />
+                            {link.linkText || link.title} <OpenInNew /><span className={ui.srOnly}> (opens in a new tab)</span>
                         </a>
                     ))}
                 </div>
@@ -81,7 +81,7 @@ export default function Role({ company, role }: { company: WorkHistoryItem, role
                 titleMorph={morphKey.role(company.urlPath, role.urlPath)}
                 details={[company.name, company.location, role.dates]}
             />
-            <main className={ui.page}>
+            <main id="main" className={ui.page}>
                 <h2 className={ui.sectionTitle} data-reveal>Responsibilities</h2>
                 <div className={ui.card} data-reveal>
                     <List items={role.resumeTasks} />

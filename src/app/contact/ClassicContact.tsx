@@ -17,7 +17,7 @@ const links = [
 
 export default function ClassicContact() {
     return (
-        <main className={`${ui.page} ${styles.page}`}>
+        <main id="main" className={`${ui.page} ${styles.page}`}>
             {/* the entrance is on the outer element, so it doesn't replace the glow */}
             <aside aria-label="New contact page" data-enter="1">
                 <div className={styles.preview}>
@@ -72,6 +72,7 @@ export default function ClassicContact() {
                             <h2 className={ui.cardTitle}>{name}</h2>
                             <p className={ui.muted}>{handle}</p>
                             <p className={`${ui.body} ${styles.linkDescription}`}>{description}</p>
+                            <span className={ui.srOnly}> (opens in a new tab)</span>
                         </a>
                     </li>
                 ))}

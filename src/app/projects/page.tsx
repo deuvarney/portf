@@ -23,9 +23,9 @@ function ProjectCard({ project }: { project: PersonalProject }) {
 				<Chips items={tools.slice(0, 4)} />
 				<div className={ui.actions}>
 					{externalLink && (
-						<a className={ui.buttonPrimary} href={externalLink} target="_blank" rel="noopener noreferrer"><OpenInNew /> Try it</a>
+						<a className={ui.buttonPrimary} href={externalLink} target="_blank" rel="noopener noreferrer"><OpenInNew /> Try it <span className={ui.srOnly}> (opens in a new tab)</span></a>
 					)}
-					<a className={ui.button} href={githubLink} target="_blank" rel="noopener noreferrer"><GitHub /> Code</a>
+					<a className={ui.button} href={githubLink} target="_blank" rel="noopener noreferrer"><GitHub /> Code <span className={ui.srOnly}> (opens in a new tab)</span></a>
 				</div>
 				<ProjectDetails>
 					<p className={ui.body}>{fullSummary}</p>
@@ -47,7 +47,7 @@ export default function Page() {
 	const ordered = [...personalProjectsData].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 
 	return (
-		<main className={ui.page}>
+		<main id="main" className={ui.page}>
 			<h1 className={ui.pageTitle} data-enter="1">Personal Projects</h1>
 			<p className={ui.lead} data-enter="2">Things I build outside of work, from full-stack apps to arcade classics.</p>
 			<div className={`${ui.grid} ${ui.section}`}>

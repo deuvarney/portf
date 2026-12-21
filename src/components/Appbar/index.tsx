@@ -46,7 +46,7 @@ function ThemeToggle() {
   return (
     <Nudge id="theme" acts={themeActs} payoff={themePayoffs[theme]} enabled={onHome}>
       <Tooltip title={label}>
-        <IconButton onClick={() => toggleTheme()} color="inherit" aria-label="switch theme">
+        <IconButton onClick={() => toggleTheme()} color="inherit" aria-label={`Switch theme, now ${label}`}>
           <Icon key={theme} className={styles.themeIcon} />
         </IconButton>
       </Tooltip>

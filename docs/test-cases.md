@@ -265,6 +265,14 @@ Automate with the clock and `Math.random` controlled, or force a scene on `/scen
 | N14 | A file in `public/` | `Cache-Control` of a day plus stale-while-revalidate; `_next/static` stays immutable | ✓ (local) / ○ (on Vercel) |
 | N15 | Another site embedding this one in a frame | Refused | ○ |
 
+| N16 | Tab once on any page, then Enter | The first stop is "Skip to content", visible; Enter lands on the one `<main id="main">` | ✓ |
+| N17 | Light theme, then the others | `html` `color-scheme` is `light`, then `dark`; scroll bars match | ✓ (computed) / ○ (by eye on Windows) |
+| N18 | Tab through the header | A clear accent ring on each link and button | ✓ |
+| N19 | `prefers-contrast: more`, and forced colors | Borders clearly visible; nothing disappears | ✓ (emulated) |
+| N20 | Theme button | Its name includes the current theme | ✓ |
+| N21 | Links that open a new tab | Their name ends "(opens in a new tab)" for screen readers, with no visual change | ✓ |
+| N22 | A page that throws | The styled "That one's on me" page with "Try again", status 500 | ✓ |
+
 ## Where to start
 
 1. B1 to B3, I1 and the console-error check: cheap, and they cover every page.

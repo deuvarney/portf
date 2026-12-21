@@ -74,7 +74,7 @@ export default function Home() {
     const flipWords = addTextToEveryNth(shuffleArray([...attributes]), 'Deuvarney', 5);
 
     return (
-        <main>
+        <main id="main">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJson }} />
             <section className={styles.hero}>
                 <Sky />

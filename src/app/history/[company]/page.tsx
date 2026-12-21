@@ -33,7 +33,7 @@ function Company({ params }: Props) {
                 titleMorph={morphKey.company(company.urlPath)}
                 details={[company.location, company.dates]}
             />
-            <main className={ui.page}>
+            <main id="main" className={ui.page}>
                 <section data-reveal>
                     <h2 className={ui.sectionTitle}>About the company</h2>
                     <p className={ui.lead}>{company.summary}</p>

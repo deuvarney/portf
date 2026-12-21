@@ -157,6 +157,16 @@ A review of the deployed site for SEO, accessibility, security and speed. One se
 - `dangerouslyAllowSVG` now comes with the content policy Next recommends for it. The unused `placehold.co` remote pattern is gone.
 - Checked on a production build with `curl -I` on a page, a public picture (flat and in a folder), `_next/static` CSS and font, `_next/image`, and the icon routes; and in Chrome on every page type for policy violations. The only ones left are the two `/_vercel/` scripts, which don't exist outside Vercel.
 
+### Accessibility and error pages (#11)
+
+- **Skip link.** First in `layout.tsx`, hidden until focused, and jumps to `#main`. Every page's `<main>` has `id="main"`. It is a plain `<a>`, so `PageTransitions` leaves it to the browser. The prototype pages (`*Beta`) have no `<main>`, so it does nothing there.
+- **`color-scheme`.** Set on `html` (`dark`, or `light` when the body has the light theme class, via `:has()`), because the root element decides the scroll bar and form controls and the theme class is on the body. The server sets the matching `<meta>` and the theme button keeps it current.
+- **Focus.** A fallback ring in the accent color for links, buttons and summaries that have none of their own; component rules still win (the zero-specificity `:where()`).
+- **Contrast.** `prefers-contrast: more` strengthens `--border` and makes `--muted` the full text color. Forced-colors mode was looked at in Chrome and the existing borders already carry it, so nothing was added.
+- **Smaller fixes.** The theme button says which theme is showing ("Switch theme, now Twilight Mode"). Links that open a new tab say so to screen readers (`ui.srOnly`). Titles use `text-wrap: balance` and the lead paragraph `pretty`.
+- **Error pages.** `error.tsx` keeps the header and theme and offers "Try again"; `global-error.tsx` is the last resort when the layout itself breaks, so it uses plain inline styles and the twilight colors.
+- Checked in headless Chrome on a production build: Tab then Enter on every page type (focus and `#main`), the three themes' `color-scheme`, the skip link and focus ring (screenshots), forced-colors and more-contrast emulation (screenshots), and a deliberately throwing page, only in the scratch copy, giving a 500 with the styled page. A real screen reader wasn't used.
+
 ## How changes were checked
 
 There are no automated tests yet (#24), so these were throwaway scripts driving headless Chrome through its DevTools protocol.

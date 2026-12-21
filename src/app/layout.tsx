@@ -4,6 +4,7 @@ import { cookies } from 'next/headers'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import './globals.css'
+import ui from '@/styles/ui.module.scss'
 import AppHeaders from '@/components/AppHeaders'
 import PageTransitions from '@/components/PageTransitions'
 import ScrollReveal from '@/components/ScrollReveal'
@@ -44,6 +45,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.className} ${inter.variable} ${heading.variable} app-theme-${theme}`}>
+        <a href="#main" className={ui.skipLink}>Skip to content</a>
         <ThemeProvider serverTheme={theme}>
             <AppHeaders>
               {children}

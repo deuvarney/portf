@@ -48,7 +48,7 @@ function School({ duration, name, location, awards, groups, images, degree }: Sc
 
 export default function Education() {
     return (
-        <main>
+        <main id="main">
             {schoolHistory.map((school) => <School key={school.name} {...school} />)}
         </main>
     );

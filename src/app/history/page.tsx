@@ -11,7 +11,7 @@ import styles from './styles.module.scss';
 
 export default function WorkHistory() {
     return (
-        <main className={ui.page}>
+        <main id="main" className={ui.page}>
             <h1 className={`${ui.pageTitle} ${styles.heading}`} data-enter="1">Professional Experience</h1>
             <ol className={`${styles.timeline} ${ui.section}`}>
                 {workHistoryData.map((company) => (

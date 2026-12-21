@@ -142,7 +142,7 @@ function Panel({ contact, open, onOpen }: { contact: Contact, open: boolean, onO
                             onClick={() => play(payoff)}
                             {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
                         >
-                            {external ? <OpenInNew /> : <Icon />} {action}
+                            {external ? <OpenInNew /> : <Icon />} {action}{external && <span className={ui.srOnly}> (opens in a new tab)</span>}
                         </a>
                         <CopyButton {...copy} onCopy={() => play('copied')} />
                     </div>
@@ -165,7 +165,7 @@ export default function ContactPanels({ switcher }: { switcher?: ReactNode }) {
     const [openId, setOpenId] = useState(contacts[0].id);
 
     return (
-        <main className={`${styles.page} ${switcher ? styles.switchable : ''}`}>
+        <main id="main" className={`${styles.page} ${switcher ? styles.switchable : ''}`}>
             <div className={styles.top} data-enter="1">
                 <h1 className={styles.title}>Let&apos;s talk</h1>
                 {switcher}
