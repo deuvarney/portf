@@ -59,5 +59,6 @@ export default function Page() {
 
 export const metadata: Metadata = {
 	title: 'Personal Projects',
-	description: 'Cool projects by Deuvarney',
+	description: 'Things Deuvarney builds outside of work, from full-stack apps to arcade classics, each with a live demo and the code.',
+	alternates: { canonical: '/projects' },
 };

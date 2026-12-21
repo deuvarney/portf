@@ -34,7 +34,7 @@ The repo has no automated tests yet. These cases describe how the site behaves a
 | B1 | Crawl every internal link from the top pages | 18 pages, all 200 | ✓ |
 | B2 | `GET /` | 307 to `/home` | ✓ |
 | B3 | `/nope`, `/history/nope`, `/history/aol/role/nope` | 404 with the styled page and both buttons | ✓ |
-| B4 | Page titles | "Home", "Work History", "`<Company>` - Work History", "`<Company>` - `<Role>` Role", "Education", "Personal Projects", "Contact Me" | ✓ |
+| B4 | Page titles | Home: "Deuvarney \| `<Role>` at `<Company>`". Others end in " \| Deuvarney": "Work History", "`<Company>` - Work History", "`<Role>` at `<Company>`", "Education", "Personal Projects", "Contact" | ✓ |
 | B5 | Company page order | "About the company", "My roles", then "Awards" if any | ✓ |
 | B6 | Current role | Exactly one "Current role" badge, on MicroStrategy's Principal role | ✓ |
 | B7 | Lessard Design dates | "May 2012 - February 2013" | ✓ |
@@ -243,6 +243,21 @@ Automate with the clock and `Math.random` controlled, or force a scene on `/scen
 | M24 | Press again mid-song; change scene; leave the page | The singing stops | ✓ |
 | M25 | Stay on the tree scene | The character leaves and returns, greeting only once; Santa passes more than once at Twilight and Night | ✓ |
 | M26 | Light theme, December 1 to January 6, any scene; then another date | No lens flare over the holidays; it is back outside them | ✓ |
+
+## N. Production readiness
+
+| ID | Case | Expected | Status |
+| --- | --- | --- | --- |
+| N1 | `GET /robots.txt` | Allows everything and names the sitemap | ✓ |
+| N2 | `GET /sitemap.xml` | The five pages, every company and every role; not `/`, `/contactBeta` or the `*Beta` pages | ✓ |
+| N3 | Every indexable page | One canonical link to its own address; `/home` for the homepage | ✓ |
+| N4 | `/contactBeta` and the `*Beta` prototypes | `noindex`, and not disallowed in robots | ✓ |
+| N5 | Any page | `og:image` and `twitter:image` resolve to a 1200 x 630 PNG | ✓ |
+| N6 | `/home` | One `Person` JSON-LD block, parsable, with the current role | ✓ |
+| N7 | `/manifest.webmanifest` | Name, `/home` start, and both icons load | ✓ (served) / ○ (install on a phone) |
+| N8 | `theme-color` and `color-scheme` per theme cookie | Match the theme's page color | ○ |
+| N9 | Add a company or role to the data | It appears in the sitemap with no other change | ○ |
+| N10 | `/home` heading as read by a screen reader | "Hi there, I am Deuvarney, `<Role>`", not the rotating words | ○ |
 
 ## Where to start
 

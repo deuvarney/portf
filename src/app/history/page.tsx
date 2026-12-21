@@ -4,6 +4,7 @@ import Link from 'next/link';
 
 import RoleCard from '@/components/RoleCard';
 import { morphKey } from '@/utils/morph';
+import { describe } from '@/utils/site';
 import { workHistoryData } from '@/utils/workHistory';
 import ui from '@/styles/ui.module.scss';
 import styles from './styles.module.scss';
@@ -38,5 +39,6 @@ export default function WorkHistory() {
 
 export const metadata: Metadata = {
   title: 'Work History',
-  description: 'The tremendous tales of Deuvarney\'s work history.',
+  description: describe(`Roles, projects and awards at ${new Intl.ListFormat('en', { type: 'conjunction' }).format(workHistoryData.map((company) => company.name))}.`),
+  alternates: { canonical: '/history' },
 }

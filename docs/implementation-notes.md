@@ -134,6 +134,20 @@ A review of the deployed site for SEO, accessibility, security and speed. One se
 - Going to 15 would touch the back/forward replay in `PageTransitions`, which relies on Next 14 internals, so it was left for its own change.
 - Checked on a production build in headless Chrome: link navigation, back and forward (including two back steps), theme cookie, no console errors.
 
+### Search and sharing metadata (#10)
+
+- `utils/site.ts` holds the site address, the current headline (taken from the work history, so it never goes stale), `describe()` for descriptions of at most 160 characters, and `pagePaths`, the list of indexable pages.
+- The address comes from `VERCEL_PROJECT_PRODUCTION_URL`, which Vercel provides at build time, so previews and local builds still point at the real site. Without it, it falls back to the live address.
+- `layout.tsx` sets `metadataBase`, a title template (`%s | Deuvarney`) and the default Open Graph and Twitter tags. Each page sets a short title, a description and `alternates.canonical`. The homepage uses an absolute title with the headline.
+- `/` stays a 307 to `/home`; `/home` is the canonical address. A permanent redirect would be cached by browsers for good, which makes it hard to move the homepage to `/` later.
+- `sitemap.ts` is built from `pagePaths` (so from the work history), with no modified dates. `robots.ts` allows everything and names the sitemap. `/contactBeta` and the `*Beta` prototypes carry `noindex`, which only works if crawlers may read them, so they are not disallowed.
+- `manifest.ts` serves `/manifest.webmanifest`, in twilight colors, with the two Android icons moved from `src/app` (where nothing served them) to `public/`. The unfinished `src/app/site.webmanifest` is the owner's and was left alone; it can go.
+- The preview card is drawn by `app/socialImage.tsx` with `next/og` and used by `opengraph-image.tsx` and `twitter-image.tsx`. It is static: generated at build, and uses the current role.
+- `generateViewport` reads the theme cookie for `theme-color` and `color-scheme`.
+- The homepage has `Person` structured data. The profile links are shared with both contact pages through `utils/contactInfo.ts`.
+- The homepage `h1` now holds a screen-reader-only line with the name and role. The rotating words stay as decoration (`aria-hidden`), so search engines and screen readers no longer get a random adjective.
+- Checked on a production build: `/robots.txt`, `/sitemap.xml` (every company and role), `/manifest.webmanifest`, the head tags of every page type, the JSON-LD, the preview image (viewed), and `noindex` on the unlinked pages. Nothing can be checked as indexed or previewed until deployed.
+
 ## How changes were checked
 
 There are no automated tests yet (#24), so these were throwaway scripts driving headless Chrome through its DevTools protocol.

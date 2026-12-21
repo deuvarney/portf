@@ -5,7 +5,7 @@ import { Email, GitHub, LinkedIn, OpenInNew, Phone, Refresh, SvgIconComponent } 
 
 import CopyButton from '@/app/contact/CopyButton';
 import ui from '@/styles/ui.module.scss';
-import { email, phone } from '@/utils/contactInfo';
+import { email, github, linkedin, phone } from '@/utils/contactInfo';
 import { prefersReducedMotion } from '@/utils/browserUtils';
 
 import Hero, { HeroKind } from './Hero';
@@ -45,13 +45,13 @@ const contacts: Contact[] = [
     },
     {
         id: 'linkedin', name: 'LinkedIn', Icon: LinkedIn, art: artwork('linkedin'), lines: linkedinLines,
-        value: 'in/deuvarney', href: 'https://www.linkedin.com/in/deuvarney', action: 'Connect',
-        copy: { value: 'https://www.linkedin.com/in/deuvarney', label: 'LinkedIn link' }, payoff: 'fly', external: true,
+        value: linkedin.handle, href: linkedin.url, action: 'Connect',
+        copy: { value: linkedin.url, label: 'LinkedIn link' }, payoff: 'fly', external: true,
     },
     {
         id: 'github', name: 'GitHub', Icon: GitHub, art: artwork('github'), lines: githubLines,
-        value: '@deuvarney', href: 'https://github.com/deuvarney', action: 'View code',
-        copy: { value: 'https://github.com/deuvarney', label: 'GitHub link' }, payoff: 'fly', external: true,
+        value: github.handle, href: github.url, action: 'View code',
+        copy: { value: github.url, label: 'GitHub link' }, payoff: 'fly', external: true,
     },
 ];
 

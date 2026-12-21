@@ -171,6 +171,19 @@ Animation notes:
 - A `Bubble` takes its next line on `animationiteration`, so its keyframes must start invisible.
 - Artwork is an `<object>`, not an `<img>`, so its built-in SVG animation can be paused for reduced motion.
 
+## Search, sharing and metadata
+
+- Titles are short: the root template in `app/layout.tsx` adds "| Deuvarney". Only the homepage uses an absolute title, with the headline from `utils/site.ts`.
+- Every indexable page sets a description and `alternates.canonical`. Descriptions are at most 160 characters; use `describe()` for long text.
+- A new indexable page goes into `pagePaths` in `utils/site.ts`, which feeds the sitemap. Company and role pages are added from the work history by themselves.
+- Every unlinked or prototype page (`*Beta`) sets `robots: { index: false }`. Never disallow them in `robots.ts`: crawlers must be able to read the `noindex`.
+- `/` is a temporary redirect to `/home`, on purpose, so the homepage can still move.
+- The link preview card is drawn in `app/socialImage.tsx` (twilight sky, setting sun, name, current role). Restyle it there, not in the two image files.
+- The site address comes from Vercel's production domain (`utils/site.ts`). Don't write the domain in components.
+- The homepage heading has a screen-reader-only line with the name and role; the rotating words are `aria-hidden` decoration.
+- `generateViewport` sets `theme-color` and `color-scheme` from the theme cookie. A new theme needs its color in `constants/themes.ts`.
+- Use `ui.srOnly` for text that is only for screen readers and search engines.
+
 ## Header name
 
 Clicking it plays `components/Appbar/Wordmark`: the dot leaps back to the "D", hops along the letters (each dips and flashes the accent), takes five shrinking bounces past the end and rolls home. Timings are the constants and the `bounces` list at the top of the file. Check 320px: the bounces must not reach the header buttons.

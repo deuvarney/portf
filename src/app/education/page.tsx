@@ -56,5 +56,6 @@ export default function Education() {
 
 export const metadata: Metadata = {
   title: 'Education',
-  description: 'Education information for Deuvarney.',
+  description: 'Degrees, schools and activities from Deuvarney\'s education.',
+  alternates: { canonical: '/education' },
 }
