@@ -15,6 +15,7 @@ function School({ duration, name, location, awards, groups, images, degree }: Sc
                 positionX={images.largePositionFocus}
                 logo={images.largeLogo}
                 details={[degree, location, duration]}
+                priority
             />
             <div className={ui.page}>
                 <h2 className={ui.sectionTitle} data-reveal>Awards</h2>

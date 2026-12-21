@@ -210,6 +210,8 @@ Each of these broke something once.
 - In a list with chips inside, style the items with `> li`, or chip `<li>`s inherit the styles.
 - The global `*` reset has no specificity, so class rules don't need `!important`. Use it only to beat another class or MUI.
 - `Banner` uses `min-height` so long titles on phones aren't clipped.
+- The banner picture is a `next/image` inside the parallax `div`, not a CSS background. Give a banner `priority` when it is the first thing on the page, and keep the load-event fade: a picture that finished before hydration needs the check on mount.
+- Compress pictures before adding them: JPEG quality 78 (progressive) or WebP quality 86, at most 1600px wide for tiles. Nothing in `public/` should be over about 300 KB.
 - An element has one `animation`. Put a looping effect on a child of anything with `data-enter` or `data-reveal`.
 - `navigator.clipboard` doesn't exist over plain `http` on a network address (testing from a phone). Copy with `saveToClipboard`, which falls back.
 - Chrome keeps the `cqw` values in a moving `translate` or `transform` from when the animation started. If the container is still growing, the distance stays short. Use a percentage of the moving element instead.

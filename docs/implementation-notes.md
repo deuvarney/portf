@@ -175,6 +175,16 @@ A review of the deployed site for SEO, accessibility, security and speed. One se
 - Tiles already went through `next/image`, so visitors were getting resized WebP; the gain there is mostly a lighter repository and less work for the image optimizer. The photo mattered more; see the next section.
 - The made-with-sharp script isn't in the repository. Re-encoding a picture later: JPEG quality 78 (mozjpeg, progressive), WebP quality 86.
 
+### Banner pictures through `next/image` (#25, #11)
+
+- The banner photo was a CSS background that a script fetched after the page loaded (`new Image()` in an effect), so the browser could not find it in the page, every screen got the original file and nothing sized it. `ParallaxImage` now renders a `next/image` with `fill`, `sizes="100vw"`, `object-fit: cover` and `object-position` from the same focus value.
+- Company, role and education banners pass `priority`: the server page has a preload link and `fetchpriority="high"` for it.
+- Same behavior as before, on purpose: the fade-in (`data-loaded`, driven by the image's load event, and a check on mount for a picture that finished before the page was interactive), the parallax, the night-mode grayscale and its hover (the global rule already covers `img`), and the picture gliding with its banner between pages.
+- Bytes the banner picture cost at 1200px wide: education 1371 KB to 146 KB, AOL 252 KB to 80 KB, Lessard Design 216 KB to 96 KB, MicroStrategy 149 KB to 64 KB. At 390px, education is 52 KB.
+- Checked in Chrome against screenshots of the earlier build: six banners (education, three companies, Lessard, a role), three themes, 1200px and 390px, 36 pairs. Mean difference 1 to 4 out of 255, from recompression only; crop and position match. Also: the preload and `fetchpriority` in the server HTML, the parallax moving 72px after 300px of scrolling, fade state, grayscale and hover in the dark theme, link navigation and back/forward.
+- Not measured: whether the largest-contentful-paint time improved. The fade starts after the page is interactive, so the picture still appears then. Speed Insights (#35) will show it.
+- Not done from #25: placeholders while loading, and sizes for the project and logo images.
+
 ## How changes were checked
 
 There are no automated tests yet (#24), so these were throwaway scripts driving headless Chrome through its DevTools protocol.

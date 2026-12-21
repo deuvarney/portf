@@ -275,6 +275,12 @@ Automate with the clock and `Math.random` controlled, or force a scene on `/scen
 
 | N23 | The Gathr and MDA project tiles (home page, role pages) | Show the same pictures as before, in WebP | ✓ |
 
+| N24 | A company, role or education banner | Looks as before in every theme; the server page has a preload link for its picture | ✓ |
+| N25 | Scroll a banner | The picture lags behind the page (parallax); reduced motion keeps it still | ✓ (scroll) / ○ (reduced motion) |
+| N26 | Night theme banner | Grayscale until hovered, then in color | ✓ |
+| N27 | Open a banner page, go back and forward | The picture is shown each time, never stuck invisible | ✓ |
+| N28 | A narrow phone screen | The banner picture downloaded is a small size (about 50 KB for education) | ✓ |
+
 ## Where to start
 
 1. B1 to B3, I1 and the console-error check: cheap, and they cover every page.

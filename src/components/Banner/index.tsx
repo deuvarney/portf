@@ -14,12 +14,14 @@ type BannerProps = {
     // data-morph values shared with the pages that lead here
     morph?: string;
     titleMorph?: string;
+    // the picture is the first thing on the page: fetch it early
+    priority?: boolean;
 };
 
-export default function Banner({ title, image, positionX = '50', details, logo, tile, logoMorph, morph, titleMorph }: BannerProps) {
+export default function Banner({ title, image, positionX = '50', details, logo, tile, logoMorph, morph, titleMorph, priority }: BannerProps) {
     return (
         <div data-photo data-morph={morph} className={styles.banner}>
-            <ParallaxImage className={styles.image} src={image} positionX={positionX} />
+            <ParallaxImage className={styles.image} src={image} positionX={positionX} priority={priority} />
             {logo && (
                 <div className={styles.logoRow} data-enter="1">
                     <img className={styles.logo} src={logo} alt={`${title} logo`} />
