@@ -12,6 +12,37 @@ export type PersonalProject = {
 
 export const personalProjectsData: PersonalProject[] = [
 	{
+		name: 'Asteroids',
+		featured: true,
+		imageLink: '/personalProjectImages/asteroid_field_bg.svg',
+		description: 'Pew pew! Classic space rocks meet modern Python in this retro arcade revival.',
+		fullSummary: 'A faithful recreation of the 1979 Atari classic built with Python and Pygame. Implements vector-based graphics rendering, realistic physics with momentum and rotation, and collision detection using pygame.mask for pixel-perfect accuracy. Features include procedural asteroid generation with fractal-like breaking patterns, particle systems for explosions, wrapped screen boundaries, and progressive difficulty scaling. The game uses object-oriented design with separate classes for game entities, event handling, and state management. Sound effects are managed through pygame.mixer with spatial audio positioning.',
+		tools: ['Python 3.9+', 'Pygame', 'NumPy', 'Math', 'Random', 'GitHub Pages'],
+		upcommingChanges: ['Persistent Local Scoreboard', 'Gamepad/Joystick Support', 'Multi-stage Asteroid Breaking', 'Power-up System', 'Enhanced Weapon Types', 'Shield Mechanics', 'Particle Trail Effects', 'Background Starfield Animation'],
+		githubLink: 'https://github.com/deuvarney/Asteroids_Python',
+		externalLink: 'https://deuvarney.github.io/Asteroids_Python'
+	},
+	{
+		name: 'Fake Snake',
+		imageLink: '/personalProjectImages/snake_game_bg.svg',
+		description: 'The OG mobile game before smartphones existed - now with 100% more Python!',
+		fullSummary: 'A modern interpretation of the classic Snake game built with Python and Pygame, featuring smooth 60fps gameplay and responsive controls. Implements efficient collision detection using coordinate-based algorithms, dynamic snake growth with linked-list-like body segments, and intelligent food spawning that avoids current snake positions. The game features customizable grid systems, color-coded difficulty levels, and smooth directional transitions. Uses pygame\'s event system for precise input handling and implements game loop architecture with fixed timesteps for consistent gameplay across different hardware.',
+		tools: ['Python 3.9+', 'Pygame', 'Collections', 'Random', 'Time'],
+		upcommingChanges: ['Enhanced Graphics & Themes', 'Gamepad/Joystick Support', 'High Score Persistence', 'Multiple Game Modes', 'Speed Progression System', 'Power-ups & Special Foods', 'Background Music & SFX'],
+		githubLink: 'https://github.com/deuvarney/snake_game_python',
+		externalLink: 'https://deuvarney.github.io/snake_game_python/'
+	},
+	{
+		name: 'Blackjack',
+		imageLink: '/personalProjectImages/blackjack_bg.svg',
+		description: 'Hit me! A digital casino experience where the house edge is just good programming.',
+		fullSummary: 'A comprehensive digital implementation of Blackjack featuring authentic casino rules and intelligent dealer AI. Built with Python and Pygame for rich graphics and smooth animations. Implements a complete card deck system with Fisher-Yates shuffling algorithm, hand evaluation logic for soft/hard aces, and split/double-down mechanics. The game features object-oriented design with separate classes for Card, Deck, Hand, Player, and Dealer entities. Includes betting systems with chip animations, game state persistence, and statistical tracking of wins/losses. The dealer AI follows standard casino rules (hit on soft 17, etc.).',
+		tools: ['Python 3.9+', 'Pygame', 'JSON', 'Random', 'GitHub Pages'],
+		upcommingChanges: ['Enhanced GUI with Card Animations', 'Multiple Deck Support (4-8 decks)', 'Advanced Betting System', 'Statistics & Analytics Dashboard', 'Sound Effects & Music', 'Tournament Mode', 'AI Difficulty Levels', 'Save/Load Game State'],
+		githubLink: 'https://github.com/deuvarney/Blackjack_Python',
+		externalLink: 'https://deuvarney.github.io/Blackjack_Python'
+	},
+	{
 		name: 'Portfolio Website',
 		imageLink: '/personalProjectImages/coding_background.svg',
 		description: 'The very website you\'re browsing right now - meta, right?',
@@ -47,37 +78,6 @@ export const personalProjectsData: PersonalProject[] = [
 		tools: ['TypeScript', 'Next.js 14', 'NestJS', 'Redis', 'PostgreSQL', 'TailwindCSS', 'TurboRepo', 'TypeORM', 'JWT', 'Docker', 'Jest'],
 		upcommingChanges: ['User Authentication & Profiles', 'Favorites & Watchlists', 'Real-time Episode Release Notifications', 'Show Homepage Previews', 'Recommendation Engine', 'Social Features & Reviews', 'API Rate Limiting Dashboard', 'Elasticsearch Integration'],
 		githubLink: 'https://github.com/deuvarney/yatw-microservices',
-		// externalLink: 'https://deuvarney.github.io/yet-another-tv-website'
-	},
-		{
-		name: 'Asteroids',
-		featured: true,
-		imageLink: '/personalProjectImages/asteroid_field_bg.svg',
-		description: 'Pew pew! Classic space rocks meet modern Python in this retro arcade revival.',
-		fullSummary: 'A faithful recreation of the 1979 Atari classic built with Python and Pygame. Implements vector-based graphics rendering, realistic physics with momentum and rotation, and collision detection using pygame.mask for pixel-perfect accuracy. Features include procedural asteroid generation with fractal-like breaking patterns, particle systems for explosions, wrapped screen boundaries, and progressive difficulty scaling. The game uses object-oriented design with separate classes for game entities, event handling, and state management. Sound effects are managed through pygame.mixer with spatial audio positioning.',
-		tools: ['Python 3.9+', 'Pygame', 'NumPy', 'Math', 'Random', 'GitHub Pages'],
-		upcommingChanges: ['Persistent Local Scoreboard', 'Gamepad/Joystick Support', 'Multi-stage Asteroid Breaking', 'Power-up System', 'Enhanced Weapon Types', 'Shield Mechanics', 'Particle Trail Effects', 'Background Starfield Animation'],
-		githubLink: 'https://github.com/deuvarney/Asteroids_Python',
-		externalLink: 'https://deuvarney.github.io/Asteroids_Python'
-	},
-		{
-		name: 'Blackjack',
-		imageLink: '/personalProjectImages/blackjack_bg.svg',
-		description: 'Hit me! A digital casino experience where the house edge is just good programming.',
-		fullSummary: 'A comprehensive digital implementation of Blackjack featuring authentic casino rules and intelligent dealer AI. Built with Python and Pygame for rich graphics and smooth animations. Implements a complete card deck system with Fisher-Yates shuffling algorithm, hand evaluation logic for soft/hard aces, and split/double-down mechanics. The game features object-oriented design with separate classes for Card, Deck, Hand, Player, and Dealer entities. Includes betting systems with chip animations, game state persistence, and statistical tracking of wins/losses. The dealer AI follows standard casino rules (hit on soft 17, etc.).',
-		tools: ['Python 3.9+', 'Pygame', 'JSON', 'Random', 'GitHub Pages'],
-		upcommingChanges: ['Enhanced GUI with Card Animations', 'Multiple Deck Support (4-8 decks)', 'Advanced Betting System', 'Statistics & Analytics Dashboard', 'Sound Effects & Music', 'Tournament Mode', 'AI Difficulty Levels', 'Save/Load Game State'],
-		githubLink: 'https://github.com/deuvarney/Blackjack_Python',
-		externalLink: 'https://deuvarney.github.io/Blackjack_Python'
-	},
-		{
-		name: 'Snake',
-		imageLink: '/personalProjectImages/snake_game_bg.svg',
-		description: 'The OG mobile game before smartphones existed - now with 100% more Python!',
-		fullSummary: 'A modern interpretation of the classic Snake game built with Python and Pygame, featuring smooth 60fps gameplay and responsive controls. Implements efficient collision detection using coordinate-based algorithms, dynamic snake growth with linked-list-like body segments, and intelligent food spawning that avoids current snake positions. The game features customizable grid systems, color-coded difficulty levels, and smooth directional transitions. Uses pygame\'s event system for precise input handling and implements game loop architecture with fixed timesteps for consistent gameplay across different hardware.',
-		tools: ['Python 3.9+', 'Pygame', 'Collections', 'Random', 'Time'],
-		upcommingChanges: ['Enhanced Graphics & Themes', 'Gamepad/Joystick Support', 'High Score Persistence', 'Multiple Game Modes', 'Speed Progression System', 'Power-ups & Special Foods', 'Background Music & SFX'],
-		githubLink: 'https://github.com/deuvarney/snake_game_python',
 		// externalLink: 'https://deuvarney.github.io/yet-another-tv-website'
 	},
 	{

@@ -107,7 +107,7 @@ The repo has no automated tests yet. These cases describe how the site behaves a
 | F6a | Copy over plain `http` on a network address | Still copies (no `navigator.clipboard` there) | ✓ |
 | F7 | Email and phone links | `mailto:` and `tel:`; "Send email" and "Call" are filled, "Copy" outlined | ✓ |
 | F8 | Phone number | The stand-in `+1 (123) 456-7890` | ✓ |
-| F9 | Projects list | 8 projects, Asteroids featured first | ✓ |
+| F9 | Projects list | 8 projects: Asteroids (featured) first, then Fake Snake and Blackjack. Fake Snake has "Try it" to its GitHub Pages game | ✓ |
 | F10 | "More about this project" | Height animates open and closed; `aria-expanded` follows; open card gets an accent border | ✓ |
 | F11 | Scroll with featured details open (desktop) | Artwork sticks 80px from the top | ✓ |
 | F12 | Project artwork | SVGs animate | ✓ |
