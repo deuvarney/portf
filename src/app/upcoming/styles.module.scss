@@ -1,0 +1,78 @@
+.blurb { margin: -8px 0 16px; }
+
+.inline {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.list {
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+
+    > li + li { border-top: 1px solid var(--border); }
+}
+
+.item {
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+    padding: 14px 20px;
+    transition: background-color .2s;
+
+    &:hover, &:focus-visible { background: var(--surface-2); }
+    &:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+}
+
+// the issue number, as a fixed-width label so the titles line up
+.number {
+    flex: none;
+    min-width: 3.2ch;
+    color: var(--accent);
+    font-family: var(--font-heading), sans-serif;
+    font-weight: 700;
+    font-size: .9rem;
+}
+
+.title { line-height: 1.4; }
+
+// what is left, as a tree under the title: a line down the side and a tick to each point
+.details {
+    // clearer than the card borders, which are too faint for a thin line
+    --tree: color-mix(in srgb, var(--muted) 55%, transparent);
+    list-style: none;
+    // lines up under the title: the item's side padding, the number and the gap
+    margin: -6px 20px 0 calc(20px + 3.2ch + 16px);
+    padding: 0 0 12px;
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.5;
+
+    > li {
+        position: relative;
+        padding: 3px 0 3px 22px;
+
+        // the line down the side; it stops at the last tick
+        &::before {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 0;
+            bottom: 0;
+            border-left: 1.5px solid var(--tree);
+        }
+        // the tick across to the text
+        &::after {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: calc(.5em + 5px);
+            width: 12px;
+            border-top: 1.5px solid var(--tree);
+        }
+        &:last-child::before { bottom: auto; height: calc(.5em + 5px); }
+    }
+}

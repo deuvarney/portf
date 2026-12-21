@@ -286,6 +286,18 @@ Automate with the clock and `Math.random` controlled, or force a scene on `/scen
 | N31 | A picture asked for with `?v=` | `public, max-age=31536000, immutable`; one `Cache-Control` header only, also for `/icon.png`, `/apple-icon.png` and `/favicon.ico` | ✓ (local) / ○ (on Vercel) |
 | N32 | Replace a file in `public/`, build and reload | The new picture shows with no hard refresh | ○ |
 
+## O. Upcoming page
+
+| ID | Case | Expected | Status |
+| --- | --- | --- | --- |
+| O1 | `GET /upcoming` | 200, one `h1`, one `main`, `noindex` | ✓ |
+| O2 | Every issue number on the page | It is an open issue (or the pull request in review); no duplicates | ✓ (by script, once) |
+| O3 | Every open "Follow-up" issue with work left | It is on the page, naming only what is left | ✓ (once; keep in step) |
+| O7 | An item with details | The points show under the title as a tree, lined up with the title, ending in a corner; the link's name is just the title | ✓ |
+| O4 | Links | New tab, `rel="noopener noreferrer"`, to the right issue | ✓ |
+| O5 | Three themes, 390px and 1200px | Readable, no sideways scroll | ✓ |
+| O6 | The page is not in the navigation or any sitemap | True | ✓ |
+
 ## Where to start
 
 1. B1 to B3, I1 and the console-error check: cheap, and they cover every page.

@@ -113,6 +113,16 @@ Keep one big effect to a scene: the northern lights over the North Pole was too 
 - To reuse it, wrap the element in `<Nudge id acts>`. An act without a `move` gets a random one; `order="random"` shuffles the lines. Elements wider than 80px tilt and swell less.
 - The lines are in `components/Appbar/themeNudge.ts` and `app/contact/inviteNudge.ts`. Each target keeps its own memory.
 
+## Upcoming page
+
+`/upcoming` lists what is planned (`app/upcoming/items.ts`, drawn by `page.tsx`). It is unlinked, unindexed and written by hand.
+
+- When a "Follow-up" issue is opened, add a line for it. When the change is merged, remove the line.
+- Before adding or keeping a line, check the issue's ticked boxes and the code, and list only what is left. Keep the title short and put what is left under it as `details` (they draw as a tree). Say what is already done in a detail that starts "Already done:", not in the title. A finished parent issue gets no line.
+- Put it in the group that fits. "Friendlier for visitors" is for anything that makes the site easier to read, understand or use.
+- One line is the issue number and a plain-words title, with a few short points under it when there is more than one thing to do.
+- Keep it in the site's voice, but never promise dates.
+
 ## Theming
 
 - Tokens are set on `body` in `globals.css`: `--bg`, `--surface`, `--surface-2`, `--border`, `--text`, `--muted`, `--accent`, `--on-accent`, `--sky-1..3` (combined as `--sky`). Use tokens, not hex values. The banner's white-on-dark overlay is the exception, since it sits on a photo.
