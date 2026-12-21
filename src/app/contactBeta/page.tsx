@@ -8,8 +8,8 @@ export default function Page() {
 }
 
 export const metadata: Metadata = {
-    title: 'Contact Me',
-    description: 'Contact information for Deuvarney',
+    title: 'Contact',
+    description: 'How to reach Deuvarney: email, LinkedIn and GitHub.',
     // the same content as /contact, so keep it out of search results
     robots: { index: false },
 }

@@ -15,6 +15,7 @@ function School({ duration, name, location, awards, groups, images, degree }: Sc
                 positionX={images.largePositionFocus}
                 logo={images.largeLogo}
                 details={[degree, location, duration]}
+                priority
             />
             <div className={ui.page}>
                 <h2 className={ui.sectionTitle} data-reveal>Awards</h2>
@@ -48,7 +49,7 @@ function School({ duration, name, location, awards, groups, images, degree }: Sc
 
 export default function Education() {
     return (
-        <main>
+        <main id="main">
             {schoolHistory.map((school) => <School key={school.name} {...school} />)}
         </main>
     );
@@ -56,5 +57,6 @@ export default function Education() {
 
 export const metadata: Metadata = {
   title: 'Education',
-  description: 'Education information for Deuvarney.',
+  description: 'Degrees, schools and activities from Deuvarney\'s education.',
+  alternates: { canonical: '/education' },
 }

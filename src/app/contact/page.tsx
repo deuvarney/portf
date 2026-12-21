@@ -14,6 +14,7 @@ export default function Page() {
 }
 
 export const metadata: Metadata = {
-    title: 'Contact Me',
-    description: 'Contact information for Deuvarney',
+    title: 'Contact',
+    description: 'How to reach Deuvarney: email, LinkedIn and GitHub.',
+    alternates: { canonical: '/contact' },
 }

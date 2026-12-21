@@ -22,6 +22,7 @@ export default function CompanyBanner({ company, ...heading }: CompanyBannerProp
             tile={logo}
             logoMorph={morphKey.logo(urlPath)}
             morph={morphKey.banner(urlPath)}
+            priority
         />
     );
 }

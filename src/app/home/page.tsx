@@ -7,6 +7,9 @@ import { CardBody, CardContainer } from '@/components/ui/3d-card-efffect';
 import { FlipWords } from '@/components/ui/flip-words';
 import { shuffleArray } from '@/utils/dataStrucUtils';
 import { morphKey } from '@/utils/morph';
+import { asset } from '@/utils/asset';
+import { github, linkedin } from '@/utils/contactInfo';
+import { currentCompany, headline, siteName, siteUrl } from '@/utils/site';
 import { workHistoryData } from '@/utils/workHistory';
 import ui from '@/styles/ui.module.scss';
 import Sky from './sky/Sky';
@@ -54,19 +57,35 @@ function getFeaturedWork() {
     });
 }
 
+// Tells search engines who this site is about. `<` is escaped so no text could close the script.
+const person = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: siteName,
+    url: `${siteUrl}/home`,
+    image: `${siteUrl}/avatarPic1.jpeg`,
+    jobTitle: workHistoryData[0].roles[0].name,
+    worksFor: { '@type': 'Organization', name: currentCompany },
+    sameAs: [linkedin.url, github.url],
+};
+const personJson = JSON.stringify(person).replace(/</g, '\\u003c');
+
 export default function Home() {
     const current = workHistoryData[0];
     const flipWords = addTextToEveryNth(shuffleArray([...attributes]), 'Deuvarney', 5);
 
     return (
-        <main>
+        <main id="main">
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJson }} />
             <section className={styles.hero}>
                 <Sky />
                 <SceneLoader />
                 <div className={styles.heroInner}>
                     <div>
                         <p className={ui.eyebrow} data-enter="1">{current.roles[0].name} · {current.name}</p>
-                        <h1 className={styles.name} data-enter="2" aria-label="Hi there, I am Deuvarney">
+                        <h1 className={styles.name} data-enter="2">
+                            {/* the words below rotate, so this is what search engines and screen readers get */}
+                            <span className={ui.srOnly}>Hi there, I am {siteName}, {current.roles[0].name}</span>
                             <span aria-hidden="true">Hi There, I am</span>
                             <span className={styles.words} aria-hidden="true">
                                 <FlipWords words={flipWords} />
@@ -85,7 +104,7 @@ export default function Home() {
                     </div>
                     <CardContainer rotationStrength={10} containerClassName={styles.avatarContainer}>
                         <CardBody className={styles.avatarBody}>
-                            <Image data-enter="3" className={styles.avatar} src="/avatarPic1.jpeg" alt="Illustrated portrait of Deuvarney" width={512} height={512} priority />
+                            <Image data-enter="3" className={styles.avatar} src={asset('/avatarPic1.jpeg')} alt="Illustrated portrait of Deuvarney" width={512} height={512} priority />
                         </CardBody>
                     </CardContainer>
                 </div>
@@ -97,7 +116,7 @@ export default function Home() {
                     {getFeaturedWork().map(({ company, project, url }) => (
                         <Link key={project.id} href={url} className={ui.cardLink} data-reveal>
                             <div className={styles.tile} data-morph={morphKey.project(project.id)}>
-                                <Image src={project.tileImg} alt="" fill sizes="(max-width: 700px) 100vw, 370px" className={project.logoTile ? ui.logo : undefined} />
+                                <Image src={asset(project.tileImg)} alt="" fill sizes="(max-width: 700px) 100vw, 370px" className={project.logoTile ? ui.logo : undefined} />
                             </div>
                             <p className={ui.eyebrow}>{company.name}</p>
                             <h3 className={ui.cardTitle}>{project.name}</h3>
@@ -111,6 +130,8 @@ export default function Home() {
 }
 
 export const metadata: Metadata = {
-    title: 'Home',
-    description: 'Homepage for Deuvarney\'s portfolio.',
+    // the homepage is the one page that leads with the full headline
+    title: { absolute: `${siteName} | ${headline}` },
+    description: 'I design and build scalable web and desktop applications, lead architecture across teams and mentor engineers. See my work history, education and projects.',
+    alternates: { canonical: '/home' },
 }

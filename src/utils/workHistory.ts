@@ -5,7 +5,7 @@ const MDAProject: WorkHistoryProject= {
     summary: "The MicroStrategy Desktop Application was a software program that allowed users to access, interact with, and analyze data from the MicroStrategy platform on their local computers. It provided features like offline data access, report viewing and editing, and dashboard exploration. This enabled users to work with data even without an internet connection, and offered data filtering, sorting, and drilling down for in-depth analysis.",
     tools: ['Electron','Jenkins', 'Service Workers', 'IndexedDB'],
     languages: ['Ruby', 'TypeScript'],
-    tileImg: '/projectImages/mdaProjectTile.gif',
+    tileImg: '/projectImages/mdaProjectTile.webp',
     contributions: [
         'Orchestrated and led the engineering efforts in architecting middleware layers.',
         'Spearheaded the implementation of Service Workers for efficient request intercepts.',
@@ -400,7 +400,7 @@ export const workHistoryData: WorkHistoryItem[] = [
                 contributions: [
 
                 ],
-                tileImg: '/projectImages/gathrProjectTile.png',
+                tileImg: '/projectImages/gathrProjectTile.webp',
                 // links: [
                 //     {
                 //         title: 'Check It Out',

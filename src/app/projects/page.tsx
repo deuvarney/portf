@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { GitHub, OpenInNew } from '@mui/icons-material';
 
 import Chips from '@/components/Chips';
+import { asset } from '@/utils/asset';
 import { PersonalProject, personalProjectsData } from '@/utils/personalProjects';
 import ProjectDetails from './ProjectDetails';
 import ui from '@/styles/ui.module.scss';
@@ -14,7 +15,7 @@ function ProjectCard({ project }: { project: PersonalProject }) {
 	return (
 		<article className={`${ui.card} ${styles.card} ${featured ? styles.featured : ''}`} data-reveal>
 			<div className={styles.media}>
-				<Image src={imageLink} alt={`${name} preview`} fill unoptimized />
+				<Image src={asset(imageLink)} alt={`${name} preview`} fill unoptimized />
 			</div>
 			<div className={styles.content}>
 				{featured && <p className={ui.eyebrow}>Featured</p>}
@@ -23,9 +24,9 @@ function ProjectCard({ project }: { project: PersonalProject }) {
 				<Chips items={tools.slice(0, 4)} />
 				<div className={ui.actions}>
 					{externalLink && (
-						<a className={ui.buttonPrimary} href={externalLink} target="_blank" rel="noopener noreferrer"><OpenInNew /> Try it</a>
+						<a className={ui.buttonPrimary} href={externalLink} target="_blank" rel="noopener noreferrer"><OpenInNew /> Try it <span className={ui.srOnly}> (opens in a new tab)</span></a>
 					)}
-					<a className={ui.button} href={githubLink} target="_blank" rel="noopener noreferrer"><GitHub /> Code</a>
+					<a className={ui.button} href={githubLink} target="_blank" rel="noopener noreferrer"><GitHub /> Code <span className={ui.srOnly}> (opens in a new tab)</span></a>
 				</div>
 				<ProjectDetails>
 					<p className={ui.body}>{fullSummary}</p>
@@ -47,7 +48,7 @@ export default function Page() {
 	const ordered = [...personalProjectsData].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 
 	return (
-		<main className={ui.page}>
+		<main id="main" className={ui.page}>
 			<h1 className={ui.pageTitle} data-enter="1">Personal Projects</h1>
 			<p className={ui.lead} data-enter="2">Things I build outside of work, from full-stack apps to arcade classics.</p>
 			<div className={`${ui.grid} ${ui.section}`}>
@@ -59,5 +60,6 @@ export default function Page() {
 
 export const metadata: Metadata = {
 	title: 'Personal Projects',
-	description: 'Cool projects by Deuvarney',
+	description: 'Things Deuvarney builds outside of work, from full-stack apps to arcade classics, each with a live demo and the code.',
+	alternates: { canonical: '/projects' },
 };

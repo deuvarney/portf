@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Metadata } from "next/types";
 
+import { describe } from "@/utils/site";
 import { findCompany, findRole } from "@/utils/workHistory";
 import Role from './Role';
 
@@ -23,8 +24,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (company && role) {
     return {
-      title: `${company.name} - ${role.name} Role`,
-      description: role.summary || 'Role details for Deuvarney\'s portfolio.',
+      title: `${role.name} at ${company.name}`,
+      description: describe(role.summary || `${role.name} at ${company.name}, ${role.dates}.`),
+      alternates: { canonical: `/history/${company.urlPath}/role/${role.urlPath}` },
     };
   }
 

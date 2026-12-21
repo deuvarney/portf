@@ -20,8 +20,6 @@
 .image {
     position: absolute;
     inset: -120px 0 0;
-    background-size: cover;
-    background-position-y: center;
 
     // hidden until loaded, but only where scripts can reveal it
     @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {

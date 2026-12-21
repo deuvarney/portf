@@ -124,6 +124,82 @@ A fourth scene, added beside the others. `Carols.tsx` draws the tree, presents a
 - `next dev` loads debug versions from `va.vercel-scripts.com` instead.
 - Checked on a local production build: a page view is queued for each navigation, back included. Nothing can be checked as received until deployed.
 
+## Production readiness (#10, #11, #12, #25, #26)
+
+A review of the deployed site for SEO, accessibility, security and speed. One section per concern, in the order they were committed.
+
+### Next.js 14.2.35
+
+- Moved from 14.0.4, the last release of the 14 line. `yarn audit` went from 108 findings to 97. Every `next` advisory still listed needs 15.5.x, and the rest are build tools (`tar`, `postcss`, `@babel/runtime`).
+- Going to 15 would touch the back/forward replay in `PageTransitions`, which relies on Next 14 internals, so it was left for its own change.
+- Checked on a production build in headless Chrome: link navigation, back and forward (including two back steps), theme cookie, no console errors.
+
+### Search and sharing metadata (#10)
+
+- `utils/site.ts` holds the site address, the current headline (taken from the work history, so it never goes stale), `describe()` for descriptions of at most 160 characters, and `pagePaths`, the list of indexable pages.
+- The address comes from `VERCEL_PROJECT_PRODUCTION_URL`, which Vercel provides at build time, so previews and local builds still point at the real site. Without it, it falls back to the live address.
+- `layout.tsx` sets `metadataBase`, a title template (`%s | Deuvarney`) and the default Open Graph and Twitter tags. Each page sets a short title, a description and `alternates.canonical`. The homepage uses an absolute title with the headline.
+- `/` stays a 307 to `/home`; `/home` is the canonical address. A permanent redirect would be cached by browsers for good, which makes it hard to move the homepage to `/` later.
+- `sitemap.ts` is built from `pagePaths` (so from the work history), with no modified dates. `robots.ts` allows everything and names the sitemap. `/contactBeta` and the `*Beta` prototypes carry `noindex`, which only works if crawlers may read them, so they are not disallowed.
+- `manifest.ts` serves `/manifest.webmanifest`, in twilight colors, with the two Android icons moved from `src/app` (where nothing served them) to `public/`. The unfinished `src/app/site.webmanifest` is the owner's and was left alone; it can go.
+- The preview card is drawn by `app/socialImage.tsx` with `next/og` and used by `opengraph-image.tsx` and `twitter-image.tsx`. It is static: generated at build, and uses the current role.
+- `generateViewport` reads the theme cookie for `theme-color` and `color-scheme`.
+- The homepage has `Person` structured data. The profile links are shared with both contact pages through `utils/contactInfo.ts`.
+- The homepage `h1` now holds a screen-reader-only line with the name and role. The rotating words stay as decoration (`aria-hidden`), so search engines and screen readers no longer get a random adjective.
+- Checked on a production build: `/robots.txt`, `/sitemap.xml` (every company and role), `/manifest.webmanifest`, the head tags of every page type, the JSON-LD, the preview image (viewed), and `noindex` on the unlinked pages. Nothing can be checked as indexed or previewed until deployed.
+
+### Security headers and caching (#11)
+
+- `next.config.js` sends `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options: SAMEORIGIN` and a content policy with `frame-ancestors 'self'`, `base-uri`, `form-action` and `object-src` on every response. It has no script rules: Next's inline scripts and the Vercel analytics would need a per-request nonce, which would also turn the static pages dynamic. `poweredByHeader` is off. Vercel already sends HSTS.
+- **First version used `DENY` and `frame-ancestors 'none'`.** That blocked the contact page's artwork, because an `<object>` is a frame and the SVG itself carried the header. Found by listening for the console's "Framing ... violates" message while loading every page, and fixed by allowing the site's own address.
+- Pictures in `public/` get `max-age=1 day` with a week of stale-while-revalidate. Their names don't change when the picture does, so they can't be cached for good. `_next/static` keeps Next's immutable year, and the rule skips `_next/`. Locally that was 0 before.
+- `minimumCacheTTL` is a day (it was a minute), so resized pictures last as long.
+- `dangerouslyAllowSVG` now comes with the content policy Next recommends for it. The unused `placehold.co` remote pattern is gone.
+- Checked on a production build with `curl -I` on a page, a public picture (flat and in a folder), `_next/static` CSS and font, `_next/image`, and the icon routes; and in Chrome on every page type for policy violations. The only ones left are the two `/_vercel/` scripts, which don't exist outside Vercel.
+
+### Accessibility and error pages (#11)
+
+- **Skip link.** First in `layout.tsx`, hidden until focused, and jumps to `#main`. Every page's `<main>` has `id="main"`. It is a plain `<a>`, so `PageTransitions` leaves it to the browser. The prototype pages (`*Beta`) have no `<main>`, so it does nothing there.
+- **`color-scheme`.** Set on `html` (`dark`, or `light` when the body has the light theme class, via `:has()`), because the root element decides the scroll bar and form controls and the theme class is on the body. The server sets the matching `<meta>` and the theme button keeps it current.
+- **Focus.** A fallback ring in the accent color for links, buttons and summaries that have none of their own; component rules still win (the zero-specificity `:where()`).
+- **Contrast.** `prefers-contrast: more` strengthens `--border` and makes `--muted` the full text color. Forced-colors mode was looked at in Chrome and the existing borders already carry it, so nothing was added.
+- **Smaller fixes.** The theme button says which theme is showing ("Switch theme, now Twilight Mode"). Links that open a new tab say so to screen readers (`ui.srOnly`). Titles use `text-wrap: balance` and the lead paragraph `pretty`.
+- **Error pages.** `error.tsx` keeps the header and theme and offers "Try again"; `global-error.tsx` is the last resort when the layout itself breaks, so it uses plain inline styles and the twilight colors.
+- Checked in headless Chrome on a production build: Tab then Enter on every page type (focus and `#main`), the three themes' `color-scheme`, the skip link and focus ring (screenshots), forced-colors and more-contrast emulation (screenshots), and a deliberately throwing page, only in the scratch copy, giving a 500 with the styled page. A real screen reader wasn't used.
+
+### Smaller pictures (#11, #25)
+
+- Three files were far larger than their use: the St. John's photo (1371 KB to 260 KB, same file name, re-encoded as a progressive JPEG), the Gathr tile (1227 KB PNG to 64 KB WebP) and the MDA tile (898 KB GIF to 163 KB WebP). The tiles were also cut to 1600px wide, since they are shown about 420px wide. The data in `workHistory.ts` points at the new files and the old ones are deleted.
+- The MDA GIF turned out to be a single frame, not an animation.
+- Checked side by side against the originals at display size: no visible difference.
+- Tiles already went through `next/image`, so visitors were getting resized WebP; the gain there is mostly a lighter repository and less work for the image optimizer. The photo mattered more; see the next section.
+- The made-with-sharp script isn't in the repository. Re-encoding a picture later: JPEG quality 78 (mozjpeg, progressive), WebP quality 86.
+
+### Banner pictures through `next/image` (#25, #11)
+
+- The banner photo was a CSS background that a script fetched after the page loaded (`new Image()` in an effect), so the browser could not find it in the page, every screen got the original file and nothing sized it. `ParallaxImage` now renders a `next/image` with `fill`, `sizes="100vw"`, `object-fit: cover` and `object-position` from the same focus value.
+- Company, role and education banners pass `priority`: the server page has a preload link and `fetchpriority="high"` for it.
+- Same behavior as before, on purpose: the fade-in (`data-loaded`, driven by the image's load event, and a check on mount for a picture that finished before the page was interactive), the parallax, the night-mode grayscale and its hover (the global rule already covers `img`), and the picture gliding with its banner between pages.
+- Bytes the banner picture cost at 1200px wide: education 1371 KB to 146 KB, AOL 252 KB to 80 KB, Lessard Design 216 KB to 96 KB, MicroStrategy 149 KB to 64 KB. At 390px, education is 52 KB.
+- Checked in Chrome against screenshots of the earlier build: six banners (education, three companies, Lessard, a role), three themes, 1200px and 390px, 36 pairs. Mean difference 1 to 4 out of 255, from recompression only; crop and position match. Also: the preload and `fetchpriority` in the server HTML, the parallax moving 72px after 300px of scrolling, fade state, grayscale and hover in the dark theme, link navigation and back/forward.
+- Not measured: whether the largest-contentful-paint time improved. The fade starts after the page is interactive, so the picture still appears then. Speed Insights (#35) will show it.
+- Not done from #25: placeholders while loading, and sizes for the project and logo images.
+
+### Build key for pictures
+
+- `next.config.js` makes a random 8-character key for each build and exposes it as `NEXT_PUBLIC_BUILD_KEY`. `utils/asset.ts` adds it to a picture's address: `/avatarPic1.jpeg?v=3fa9c1d2`. It is used where pictures are drawn: the homepage, projects, history, role pages, the banner (photo, logo and tile) and the contact artwork.
+- Because the address changes with every build, a picture asked for with `?v=` is cached for a year and marked immutable (a `has: query v` header rule), and a replaced picture appears right after a deployment. Plain addresses (the structured data, the manifest icons) keep the one-day cache.
+- **Next loads the config file several times in one build**, and the server and browser code were compiled with different random keys (found by comparing the key in the server HTML and in a browser chunk). The first load now stores the key in `process.env.BUILD_KEY` and later loads reuse it. Setting `BUILD_KEY` yourself fixes the key.
+- The generated icons and `favicon.ico` are left out of the picture cache rules. Next sets their caching itself, and a second `Cache-Control` header was appearing next to it.
+- Cost: every deployment changes every picture's address, so visitors download the pictures again after each deployment. The alternative, a key from each file's contents, would only refetch pictures that changed; say if that is preferred.
+- Checked on a production build: the same key in the server HTML, a browser chunk and the server bundles; a different key on a second and a third build; every picture request on four page types has the key and answers 200 (the contact artwork's too); the `Cache-Control` of versioned, plain, icon and favicon addresses (one header each); the full 108-check sweep, banner behavior and the contact artwork again.
+
+### Tried but not shipped (#69 and others)
+
+- **Static pages.** In a scratch copy, removing the cookie read from `layout.tsx` and adding `generateStaticParams` to the company and role pages made every route static except `/contact`. Responses changed from `no-store` to `s-maxage=31536000, stale-while-revalidate`; unknown companies still gave 404. What it needs before shipping is a theme applied before the first paint and a theme provider that starts from the cookie, so there is no flash and no hydration warning. Written up in #69.
+- **Ideas left as issues, not built:** scroll-driven reveal (#71), native `<details>` for project info (#72), a popover mobile menu (#70), `content-visibility` (#65), a pause control for the sky (#67), CI (#73), and the Next 15.5 upgrade (#68). A service worker was judged not worth it (#66).
+- **Checking the whole branch:** 108 page checks (nine page types, 320, 390 and 1200px, three themes, plus reduced motion): no sideways scroll, one `h1` and one `main` each, no console or hydration errors, no banner left invisible. Lint warnings are unchanged at 11, all in files this work didn't add.
+
 ## How changes were checked
 
 There are no automated tests yet (#24), so these were throwaway scripts driving headless Chrome through its DevTools protocol.
