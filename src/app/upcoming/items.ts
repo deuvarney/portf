@@ -1,18 +1,18 @@
-// What is planned for the site, shown on /upcoming. Each item is a GitHub issue (or the pull
-// request in review). Keep it in step with the issues: add a line when a "Follow-up" issue is
-// opened, and remove it when the change is merged.
+// What is planned for the site, shown on /upcoming. The page reads the open GitHub issues
+// labeled `upcoming` (see fromIssues.ts). This file is what it falls back to when GitHub can't
+// be reached, and it holds the groups: their order, titles and blurbs. A group is chosen with a
+// `group: <id>` label. Refresh the lines now and then so the fallback doesn't go stale.
 //
 // An item has a short title and, under it, what is left to do as sub-bullets (`details`).
 // Say what is already done in a detail that starts "Already done:".
 
-export const repo = 'https://github.com/deuvarney/portf';
+export const repoSlug = 'deuvarney/portf';
+export const repo = `https://github.com/${repoSlug}`;
 
 export type UpcomingItem = {
     issue: number;
     title: string;
     details?: string[];
-    // for something that isn't an issue, such as a pull request
-    href?: string;
 };
 
 export type UpcomingGroup = {

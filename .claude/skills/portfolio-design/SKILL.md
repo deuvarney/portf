@@ -115,13 +115,16 @@ Keep one big effect to a scene: the northern lights over the North Pole was too 
 
 ## Upcoming page
 
-`/upcoming` lists what is planned (`app/upcoming/items.ts`, drawn by `page.tsx`). It is unlinked, unindexed and written by hand.
+`/upcoming` lists what is planned. It is unlinked and unindexed. The lines come from GitHub: `app/upcoming/fromIssues.ts` reads the open issues labeled `upcoming` (cached for an hour) and `page.tsx` draws them. `app/upcoming/items.ts` holds the groups (order, titles, blurbs) and a copy of the lines, which the page shows if GitHub can't be reached.
 
-- When a "Follow-up" issue is opened, add a line for it. When the change is merged, remove the line.
-- Before adding or keeping a line, check the issue's ticked boxes and the code, and list only what is left. Keep the title short and put what is left under it as `details` (they draw as a tree). Say what is already done in a detail that starts "Already done:", not in the title. A finished parent issue gets no line.
-- Put it in the group that fits. "Friendlier for visitors" is for anything that makes the site easier to read, understand or use.
-- One line is the issue number and a plain-words title, with a few short points under it when there is more than one thing to do.
+- To put an idea on the page, open an issue with the `upcoming` label and a `group: <id>` label (`visitors`, `sky`, `pages`, `speed`, `under-the-hood`, `content`). With no group label it lands in "Also planned". Closing the issue removes it.
+- The issue body has an `## Upcoming` section. An optional `Title: ...` line is the short title (otherwise it is the issue title without "Follow-up:"), and the bullets are what is left, drawn as a tree. Say what is already done in a bullet that starts "Already done:", not in the title.
+- Before adding or keeping a line, check the issue's ticked boxes and the code, and list only what is left. A finished parent issue gets no label.
+- "Friendlier for visitors" is for anything that makes the site easier to read, understand or use.
+- Plain text only: links, bold and code marks are stripped, and at most 8 bullets of 220 characters show.
 - Keep it in the site's voice, but never promise dates.
+- A new group needs an entry in `items.ts`. Refresh the lines there now and then so the fallback doesn't go stale.
+- GitHub allows 60 unauthenticated reads an hour per address, and shared hosting addresses can run out. If the page keeps showing the fallback, set `GITHUB_TOKEN` (no scopes needed) in Vercel.
 
 ## Theming
 

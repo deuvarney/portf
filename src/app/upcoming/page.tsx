@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 
 import ui from '@/styles/ui.module.scss';
-import { repo, upcomingGroups } from './items';
+import { getUpcomingGroups } from './fromIssues';
+import { repo } from './items';
 import styles from './styles.module.scss';
 
-export default function Upcoming() {
+export default async function Upcoming() {
+    const upcomingGroups = await getUpcomingGroups();
     return (
         <main id="main" className={ui.page}>
             <p className={ui.eyebrow} data-enter="1">Work in progress</p>
@@ -18,11 +20,11 @@ export default function Upcoming() {
                     <h2 id={`upcoming-${group.id}`} className={ui.sectionTitle} data-reveal>{group.title}</h2>
                     <p className={`${ui.body} ${styles.blurb}`} data-reveal>{group.blurb}</p>
                     <ul className={styles.list} data-reveal>
-                        {group.items.map(({ issue, title, details, href }) => (
+                        {group.items.map(({ issue, title, details }) => (
                             <li key={issue}>
                                 <a
                                     className={styles.item}
-                                    href={href ?? `${repo}/issues/${issue}`}
+                                    href={`${repo}/issues/${issue}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     aria-label={`${title}, number ${issue} on GitHub (opens in a new tab)`}

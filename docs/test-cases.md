@@ -291,12 +291,18 @@ Automate with the clock and `Math.random` controlled, or force a scene on `/scen
 | ID | Case | Expected | Status |
 | --- | --- | --- | --- |
 | O1 | `GET /upcoming` | 200, one `h1`, one `main`, `noindex` | ✓ |
-| O2 | Every issue number on the page | It is an open issue (or the pull request in review); no duplicates | ✓ (by script, once) |
-| O3 | Every open "Follow-up" issue with work left | It is on the page, naming only what is left | ✓ (once; keep in step) |
+| O2 | Every issue number on the page | It is an open issue with the `upcoming` label; no duplicates | ✓ |
+| O3 | Open an issue with the `upcoming` label, a `group:` label and an `## Upcoming` section | It shows within an hour, in its group, with the bullets as a tree; closing it removes it | ✓ (parsing) / ○ (live, after the cache expires) |
 | O7 | An item with details | The points show under the title as a tree, lined up with the title, ending in a corner; the link's name is just the title | ✓ |
 | O4 | Links | New tab, `rel="noopener noreferrer"`, to the right issue | ✓ |
 | O5 | Three themes, 390px and 1200px | Readable, no sideways scroll | ✓ |
 | O6 | The page is not in the navigation or any sitemap | True | ✓ |
+| O8 | GitHub unreachable, a 403, a reply that is not a list, no labeled issues, or only pull requests | The lines in `items.ts` show; no error | ✓ (mocked) |
+| O9 | An issue with no `group:` label, or an unknown one | It shows under "Also planned" | ✓ |
+| O10 | Markup in a title or bullet (`<script>`, bold, links, code marks) | Shown as plain text; links, bold and code marks are stripped | ✓ |
+| O11 | A bullet after the next heading in the body, a body with Windows line endings, more than 8 bullets, a very long bullet | Only the `## Upcoming` section is used; 8 bullets of at most 220 characters | ✓ |
+| O12 | Known and new issues in one group | Known ones in the `items.ts` order, new ones after, by number | ✓ |
+| O13 | The live page against `items.ts` | Same groups, titles and bullets | ✓ (once; the fallback drifts, refresh it now and then) |
 
 ## Where to start
 

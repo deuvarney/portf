@@ -22,7 +22,7 @@ yarn check:scenes  # after changing what the homepage scenes may show
 
 - Commit or push only when asked. Work on a branch and open pull requests against `dev_v1`, the default branch.
 - Say so before removing or replacing anything visual. Effects and logos that looked optional have turned out to matter.
-- Ideas for "later" become GitHub issues titled `Follow-up: ...`, and a line on the upcoming page (`src/app/upcoming/items.ts`).
+- Ideas for "later" become GitHub issues titled `Follow-up: ...`. Give each the `upcoming` label, a `group: <id>` label and an `## Upcoming` section (see the skill), and the upcoming page shows it with no code change. Closing the issue removes it.
 - Update the docs with each change, before moving on to the next: rules in the skill, how it was built in `docs/implementation-notes.md`, behavior to protect in `docs/test-cases.md`.
 - When asked what you think, give a recommendation and wait before building.
 - The repository is public. Keep personal details out of code comments, docs and issues.
@@ -60,7 +60,7 @@ yarn check:scenes  # after changing what the homepage scenes may show
 | The character, holiday scenes and their art (previewed at `/sceneBeta`) | `src/app/home/sky/Character.tsx`, `src/app/home/scenes` |
 | What may appear in a scene, and what goes with what | `src/app/home/scenes/rules.ts` |
 | 404 page (animation planned, #40) | `src/app/not-found.tsx` |
-| What is planned (the `/upcoming` page, unlinked) | `src/app/upcoming/items.ts` |
+| What is planned (the `/upcoming` page, unlinked) | The open issues labeled `upcoming`, read by `src/app/upcoming/fromIssues.ts`; `items.ts` holds the groups and the fallback |
 | How past changes were built / behavior to test | `docs/implementation-notes.md`, `docs/test-cases.md` |
 | Page transitions / scroll reveal | `src/components/PageTransitions`, `src/components/ScrollReveal` |
 
