@@ -1,0 +1,54 @@
+// New Year's fireworks and the countdown to midnight. Colors are artwork
+
+.fireworks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+// A scoreboard, not a button: flat, dark and with no hover, over the hills at the bottom of the hero
+.countdown {
+    position: absolute;
+    left: 50%;
+    bottom: 6px;
+    z-index: 2;
+    translate: -50% 0;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 3px 12px;
+    border-radius: 8px;
+    background: rgba(12, 16, 34, 0.78);
+    color: #ffe9a8;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    pointer-events: none;
+    cursor: default;
+
+    small {
+        color: rgba(255, 255, 255, 0.72);
+        font-family: var(--font-body);
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0;
+    }
+}
+
+.big {
+    padding: 2px 18px;
+    font-size: 1.7rem;
+    text-shadow: 0 0 12px rgba(255, 211, 77, 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    // each number lands with a pop; the span is new for each number
+    .big span { display: inline-block; animation: pop 0.45s var(--ease-out) both; }
+}
+
+@keyframes pop { from { scale: 1.45; opacity: 0.2; } }

@@ -11,11 +11,13 @@ import type { Hat, Outfit } from '../sky/Figure';
 import { auroraLines } from '../sky/auroraLines';
 import { auroraSights } from '../sky/auroraSights';
 import type { Sight } from '../sky/useGestures';
-import { greeting, northPoleLines, palmLines, santaLines, treeLines, visitLines } from './lines';
+import { greeting, newYearLines, northPoleLines, palmLines, santaLines, treeLines, visitLines } from './lines';
 import { drawVisit, ItemId, SceneId, Time, Visit, Wanted } from './rules';
 import useCarol from './useCarol';
 import useCarollers from './useCarollers';
+import useMidnight from './useMidnight';
 import carolStyles from './carols.module.scss';
+import newYearStyles from './newYear.module.scss';
 import styles from './scenes.module.scss';
 
 // each downloads only if this visit needs it
@@ -29,6 +31,7 @@ const PalmTree = dynamic(() => import('./PalmTree'), { ssr: false });
 const NorthPole = dynamic(() => import('./NorthPole'), { ssr: false });
 const Flurry = dynamic(() => import('./Flurry'), { ssr: false });
 const Carols = dynamic(() => import('./Carols'), { ssr: false });
+const Fireworks = dynamic(() => import('./Fireworks'), { ssr: false });
 
 const EVENT = 'scene:set';
 const DRAWN = 'scene:drawn';
@@ -50,8 +53,8 @@ export function onDrawn(listener: (visit: Visit) => void) {
 
 /** Each theme is a time of day. */
 export const TIMES: Record<Themes, Time> = { [Themes.LIGHT]: 'day', [Themes.TWILIGHT]: 'dusk', [Themes.DARK]: 'night' };
-const OUTFITS: Partial<Record<ItemId, Outfit>> = { jacket: 'jacket', winterCoat: 'winter', santaSuit: 'santa', elfSuit: 'elf', beachShirt: 'beach' };
-const HATS: Partial<Record<ItemId, Hat>> = { santaHat: 'santa', elfHat: 'elf' };
+const OUTFITS: Partial<Record<ItemId, Outfit>> = { jacket: 'jacket', winterCoat: 'winter', santaSuit: 'santa', elfSuit: 'elf', beachShirt: 'beach', partySuit: 'party' };
+const HATS: Partial<Record<ItemId, Hat>> = { santaHat: 'santa', elfHat: 'elf', partyHat: 'party' };
 
 const noSights: Sight[] = [];
 const treeSights: Sight[] = [{
@@ -82,6 +85,7 @@ const sceneSettings: Record<SceneId, Settings> = {
     northpole: { ...visitSettings, lines: 3, arrive: 4 },
     // comes out to look, goes, and is back again before long
     carols: { ...visitSettings, lines: 2, stay: 4, gap: 2, arrive: 4, back: 20, eyes: 'sights', watch: ['tree'] },
+    fireworks: { ...visitSettings, lines: 3, arrive: 5 },
 };
 
 function draw(date: Date, theme: Themes, want: Wanted): Visit {
@@ -109,6 +113,7 @@ export default function SceneStage({ onReady }: { onReady: () => void }) {
     const carollers = useCarollers();
     const { stop: quieten } = carollers;
     const [greeted, setGreeted] = React.useState(-1); // the run whose greeting has been said
+    const midnight = useMidnight(plan?.scene === 'fireworks' ? plan.date : undefined, plan?.run);
 
     React.useEffect(() => {
         setSlot(anchor.current!.closest('section')!.querySelector('[data-scene-slot]'));
@@ -197,6 +202,7 @@ export default function SceneStage({ onReady }: { onReady: () => void }) {
         if (scene === 'palm') return palmLines;
         if (scene === 'northpole') return northPoleLines;
         if (scene === 'carols') return treeLines;
+        if (scene === 'fireworks') return newYearLines;
         if (santaStory) return santaLines;
         return visitLines(theme as Themes, festive, snowing);
     }, [scene, theme, festive, snowing, santaStory]);
@@ -223,6 +229,8 @@ export default function SceneStage({ onReady }: { onReady: () => void }) {
                     {flying && <SantaFlight onDone={() => setFlying(false)} />}
                     {place === 'hills' && <Village things={plan.things} snowmanAt={scene === 'carols' ? '9%' : undefined} />}
                     {scene === 'carols' && <Carols things={plan.things} note={carollers.note} />}
+                    {/* nothing to see by day. Reduced motion gets a still picture of it */}
+                    {plan.things.includes('fireworks') && theme !== Themes.LIGHT && <Fireworks show={midnight.show} still={prefersReducedMotion()} />}
                     {plan.things.includes('flurry') && <Flurry left={away || scene === 'carols' ? '9%' : '22%'} quiet={speaking || !!carol.line} />}
                     {plan.things.includes('palm') && <PalmTree lit={carol.lit} />}
                     <Character
@@ -235,12 +243,19 @@ export default function SceneStage({ onReady }: { onReady: () => void }) {
                         spot={scene === 'carols' ? 'calc(50% - 150px)' : away ? 'calc(50% - 90px)' : company ? '34%' : '25%'}
                         side={away || scene === 'carols' ? 'left' : 'right'}
                         walkMs={away || scene === 'carols' ? 4500 : 3200}
-                        say={carol.line}
+                        say={carol.line || (midnight.cheer ? 'Happy New Year!' : '')}
                         greeting={greeted === plan.run ? '' : greeting(plan.date)}
                         onPhase={onPhase}
                     />
                 </React.Fragment>,
                 slot,
+            )}
+            {plan && scene === 'fireworks' && midnight.label && (
+                // a scoreboard that counts down by the visitor's clock: not a button, and read out once, not every second
+                <div className={`${newYearStyles.countdown} ${midnight.label.big ? newYearStyles.big : ''}`} role="timer" aria-label="Time until the New Year">
+                    <span key={midnight.label.text}>{midnight.label.text}</span>
+                    {!midnight.label.big && <small>to the New Year</small>}
+                </div>
             )}
             {plan && scene === 'palm' && (
                 // browsers only make sound when asked, and so should we

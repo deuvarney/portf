@@ -3,8 +3,8 @@ import styles from './character.module.scss';
 // hair as locks standing up from the head
 const hair = 'M17 29 L12 21 L18 18 L12 11 L21 12 L19 2 L27 8 L30 -2 L35 7 L43 1 L43 10 L51 11 L45 18 L49 23 L43 28 Q43 18 35 17 Q25 15 20 20 Z';
 
-export type Outfit = 'jacket' | 'winter' | 'santa' | 'elf' | 'beach';
-export type Hat = 'none' | 'santa' | 'elf';
+export type Outfit = 'jacket' | 'winter' | 'santa' | 'elf' | 'beach' | 'party';
+export type Hat = 'none' | 'santa' | 'elf' | 'party';
 
 export const OUTFITS: Record<Outfit, { coat: string; trim: string; sleeve: string; cuff: string; legs: string }> = {
     jacket: { coat: '#7b5236', trim: '#5d3c28', sleeve: '#6d472e', cuff: '#c3c4ca', legs: '#2f3a57' },
@@ -12,6 +12,7 @@ export const OUTFITS: Record<Outfit, { coat: string; trim: string; sleeve: strin
     santa: { coat: '#c0392b', trim: '#f4f4f6', sleeve: '#a92f27', cuff: '#f4f4f6', legs: '#8f2720' },
     elf: { coat: '#2e8b57', trim: '#c0392b', sleeve: '#27704a', cuff: '#c0392b', legs: '#245c3d' },
     beach: { coat: '#e4572e', trim: '#f6c453', sleeve: '#c9482a', cuff: '#c98a5e', legs: '#2a9d8f' },
+    party: { coat: '#2b2f4a', trim: '#1c1f35', sleeve: '#232640', cuff: '#c3c4ca', legs: '#1c1f35' },
 };
 
 // A small cartoon of the site's owner, seen from the front. The poses are all in the styles, so any
@@ -21,6 +22,7 @@ export default function Figure({ outfit = 'jacket', hat = 'none' }: { outfit?: O
     const santa = outfit === 'santa';
     const elf = outfit === 'elf';
     const beach = outfit === 'beach';
+    const party = outfit === 'party';
     const beardColor = santa ? '#f4f4f6' : '#3a2416';
 
     return (
@@ -83,6 +85,16 @@ export default function Figure({ outfit = 'jacket', hat = 'none' }: { outfit?: O
                         <path d="M15 76 Q30 80 45 76" fill="none" stroke="#f4f4f6" strokeWidth="4" />
                         <path d="M16 66 Q30 69 44 66" fill="none" stroke="#1f1a18" strokeWidth="4" />
                         <rect x="27" y="64.5" width="6" height="6" rx="1" fill="none" stroke="#e8c24a" strokeWidth="1.5" />
+                    </g>
+                )}
+                {party && (
+                    <g>
+                        {/* a bow tie and gold buttons */}
+                        <path d="M30 45 L24 41.5 V48.5 Z M30 45 L36 41.5 V48.5 Z" fill="#e8c24a" />
+                        <circle cx="30" cy="45" r="1.8" fill="#c9482a" />
+                        <circle cx="30" cy="58" r="1.2" fill="#e8c24a" />
+                        <circle cx="30" cy="66" r="1.2" fill="#e8c24a" />
+                        <circle cx="30" cy="74" r="1.2" fill="#e8c24a" />
                     </g>
                 )}
                 {elf && <path d="M17 45 L21 53 L25 46 L30 55 L35 46 L39 53 L43 45 Q30 39 17 45 Z" fill="#c0392b" />}
@@ -150,6 +162,15 @@ export default function Figure({ outfit = 'jacket', hat = 'none' }: { outfit?: O
                             <path d="M17 17 Q21 -3 39 0 Q52 2 53 17 L47 14 Q45 8 42 10 L43 17 Z" fill="#c0392b" />
                             <rect x="15.5" y="13.5" width="29" height="6" rx="3" fill="#f4f4f6" />
                             <circle cx="51" cy="18" r="3.6" fill="#f4f4f6" />
+                        </g>
+                    )}
+                    {hat === 'party' && (
+                        <g>
+                            {/* a striped cone with a pom-pom, tilted a little */}
+                            <path d="M20 17 L34 -9 L45 15 Z" fill="#e8c24a" />
+                            <path d="M25 11 L31 3 L39 9 Z M31.5 -2 L36 3 L41 -1 Z" fill="#c9482a" />
+                            <path d="M18 16.5 Q32 21 47 15.5" fill="none" stroke="#c9482a" strokeWidth="2.4" strokeLinecap="round" />
+                            <circle cx="34" cy="-9.5" r="3.4" fill="#f4f4f6" />
                         </g>
                     )}
                     {hat === 'elf' && (

@@ -23,11 +23,16 @@ const never = {
     'carols without snow on the ground or presents': ({ scene, facts, things }) => scene === 'carols' && (facts.ground !== 'snow' || !things.includes('presents')),
     'sun glare over Christmas': ({ facts, things }) => things.includes('sunGlare') !== (facts.occasion === 'none'),
     'birds at the Christmas tree': ({ scene, things }) => scene === 'carols' && things.includes('birds'),
+    'fireworks outside their scene, by day or off New Year\'s days': ({ scene, facts, things }) => things.includes('fireworks') !== (scene === 'fireworks') || (things.includes('fireworks') && (facts.time === 'day' || facts.event !== 'newyear')),
+    'party clothes away from New Year\'s days or off the hills': ({ facts, body, hat }) => (body === 'partySuit' || hat === 'partyHat') && (facts.event !== 'newyear' || (body === 'partySuit' && facts.place !== 'hills')),
+    'Santa or elf costumes on New Year\'s days': ({ facts, body, hat }) => facts.event === 'newyear' && (['santaSuit', 'elfSuit'].includes(body) || ['santaHat', 'elfHat'].includes(hat)),
+    'a New Year hat that isn\'t a party hat': ({ facts, hat }) => facts.event === 'newyear' && hat !== 'partyHat',
+    'the fireworks with birds, or without party clothes': ({ scene, body, things }) => scene === 'fireworks' && (things.includes('birds') || body !== 'partySuit'),
     'something standing where the big tree is': ({ things }) => things.includes('bigTree') && ['cabin', 'sign', 'canes'].some((id) => things.includes(id)),
 };
 
-const dates = ['2026-06-15', '2026-11-30', '2026-12-01', '2026-12-19', '2026-12-24', '2026-12-25', '2026-12-26', '2027-01-06', '2027-01-07'];
-const scenes = [undefined, 'visit', 'aurora', 'palm', 'northpole', 'carols'];
+const dates = ['2026-06-15', '2026-11-30', '2026-12-01', '2026-12-19', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-30', '2026-12-31', '2027-01-01', '2027-01-02', '2027-01-06', '2027-01-07'];
+const scenes = [undefined, 'visit', 'aurora', 'palm', 'northpole', 'carols', 'fireworks'];
 let draws = 0;
 const broken = new Map();
 
@@ -41,6 +46,7 @@ for (const date of dates) {
                     if (!fits(visit.scene, new Date(`${date}T12:00`), time) && !broken.has('a scene outside its date or time')) {
                         broken.set('a scene outside its date or time', { date, time, scene, weather, visit });
                     }
+                    if (!weather && visit.scene === 'fireworks' && visit.facts.weather !== 'clear') broken.set('snow falling on the fireworks', { date, time, visit });
                     if (!weather && visit.scene === 'carols' && visit.facts.weather !== 'snow') broken.set('no snow falling on the carols', { date, time, visit });
                     for (const [name, happens] of Object.entries(never)) {
                         if (happens(visit) && !broken.has(name)) broken.set(name, { date, time, scene, weather, visit });

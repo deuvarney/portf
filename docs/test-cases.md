@@ -243,6 +243,14 @@ Automate with the clock and `Math.random` controlled, or force a scene on `/scen
 | M24 | Press again mid-song; change scene; leave the page | The singing stops | ✓ |
 | M25 | Stay on the tree scene | The character leaves and returns, greeting only once; Santa passes more than once at Twilight and Night | ✓ |
 | M26 | Light theme, December 1 to January 6, any scene; then another date | No lens flare over the holidays; it is back outside them | ✓ |
+| M27 | December 31 and January 1, Twilight or Night, the fireworks scene | Bursts over the hills, party suit and hat, no birds, owls stay; the first line is the greeting | ✓ |
+| M28 | December 31 in the browser's clock, the fireworks scene | A countdown to local midnight at the bottom of the hero; the last ten seconds are big numbers; then "Happy New Year!" for 5s and a 15s finale; then calm, and the label is gone | ✓ |
+| M29 | January 1, or any date but the 31st | Fireworks without a countdown | ✓ |
+| M30 | Reduced motion | One still picture of bursts, nothing moves; the countdown text still updates | ✓ |
+| M31 | Light theme on December 31; switch to Light during the fireworks | The scene can't be played by day; switching to Light takes the fireworks away | ✓ (rules) / ○ (live switch) |
+| M32 | Scroll the sky off screen; hide the tab | No drawing until it is back | ○ |
+| M33 | Any visit on December 31 or January 1 | No Santa or elf costume; a party hat; any other date has no party clothes | ✓ (`yarn check:scenes`) |
+| M34 | The countdown | Not a button: no hover, no pointer cursor, not focusable; read out as a timer with one fixed label | ✓ (markup) / ○ (screen reader) |
 
 ## N. Production readiness
 
@@ -301,5 +309,5 @@ Automate with the clock and `Math.random` controlled, or force a scene on `/scen
 ## Where to start
 
 1. B1 to B3, I1 and the console-error check: cheap, and they cover every page.
-2. D3 to D6, G4, G5 and H9: these guard bugs that actually happened.
+2. D3 to D6, G4, G5, H9 and M28: these guard bugs that actually happened.
 3. I4 in CI for WebKit and Firefox: the biggest untested area.

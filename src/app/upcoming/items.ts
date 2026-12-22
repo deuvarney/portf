@@ -97,16 +97,6 @@ export const upcomingGroups: UpcomingGroup[] = [
         blurb: 'More weather, more characters, more reasons to leave the tab open.',
         items: [
             {
-                issue: 52,
-                title: 'New Year\u2019s fireworks and countdown',
-                details: [
-                    'Fireworks around New Year\u2019s Eve',
-                    'A countdown to midnight, by the visitor\u2019s clock',
-                    'A New Year line and outfit',
-                    'Wanted before December 31',
-                ],
-            },
-            {
                 issue: 45,
                 title: 'More sky scenes',
                 details: [

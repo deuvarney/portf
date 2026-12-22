@@ -8,8 +8,8 @@ import { fits, SCENES, SceneId, Visit, Weather } from '../home/scenes/rules';
 import type { Hat, Outfit } from '../home/sky/Figure';
 import styles from '../auroraBeta/styles.module.scss';
 
-const OUTFITS: Record<Outfit, string> = { jacket: 'Jacket', winter: 'Coat and scarf', santa: 'Santa suit', elf: 'Elf suit', beach: 'Holiday shirt' };
-const HATS: Record<Hat, string> = { none: 'No hat', santa: 'Santa hat', elf: 'Elf hat' };
+const OUTFITS: Record<Outfit, string> = { jacket: 'Jacket', winter: 'Coat and scarf', santa: 'Santa suit', elf: 'Elf suit', beach: 'Holiday shirt', party: 'Party suit' };
+const HATS: Record<Hat, string> = { none: 'No hat', santa: 'Santa hat', elf: 'Elf hat', party: 'Party hat' };
 const WEATHER: Record<Weather, string> = { clear: 'Clear', snow: 'Snow' };
 const TURNS_UP = { yes: 'Yes', no: 'No' };
 type TurnsUp = keyof typeof TURNS_UP;
@@ -36,13 +36,15 @@ export default function Playground() {
     const [hat, setHat] = React.useState<Hat | ''>('');
     const [weather, setWeather] = React.useState<Weather | ''>('');
     const [date, setDate] = React.useState('');
+    const [time, setTime] = React.useState('');
     const [santa, setSanta] = React.useState<TurnsUp | ''>('');
     const [flurry, setFlurry] = React.useState<TurnsUp | ''>('');
     const [drawn, setDrawn] = React.useState<Visit | null>(null);
 
     React.useEffect(() => onDrawn(setDrawn), []);
 
-    const on = () => (date ? new Date(`${date}T12:00`) : new Date());
+    // a date alone is noon; with a time, the countdown to midnight can be tried from just before it
+    const on = () => (date ? new Date(`${date}T${time || '12:00'}`) : new Date());
     const ids = Object.keys(SCENES) as SceneId[];
     const off = ids.filter((id) => !fits(id, on(), TIMES[theme as Themes]));
 
@@ -71,6 +73,10 @@ export default function Playground() {
                 <label className={styles.choice}>
                     <span>Pretend it is</span>
                     <input type="date" name="date" value={date} onChange={(event) => setDate(event.target.value)} />
+                </label>
+                <label className={styles.choice}>
+                    <span>At</span>
+                    <input type="time" step="1" name="time" value={time} onChange={(event) => setTime(event.target.value)} />
                 </label>
                 <Choice label="Santa flies by" name="santa" any="By chance" options={TURNS_UP} value={santa} onChange={setSanta} />
                 <Choice label="Flurry" name="flurry" any="By chance" options={TURNS_UP} value={flurry} onChange={setFlurry} />

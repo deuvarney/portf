@@ -13,10 +13,12 @@ export type Ground = 'bare' | 'snow' | 'sand'; // what is underfoot
 export type Time = 'day' | 'dusk' | 'night'; // the theme
 export type Occasion = 'christmas' | 'holidays' | 'none'; // December 1 to 25, then on to January 6
 
-export type Facts = { place: Place; weather: Weather; climate: Climate; ground: Ground; time: Time; occasion: Occasion };
+export type Event = 'newyear' | 'none'; // December 31 and January 1, within the holidays
+
+export type Facts = { place: Place; weather: Weather; climate: Climate; ground: Ground; time: Time; occasion: Occasion; event: Event };
 
 // every fact listed has to match
-type Needs = { place?: Place[]; weather?: Weather[]; climate?: Climate[]; ground?: Ground[]; time?: Time[]; occasion?: Occasion[] };
+type Needs = { place?: Place[]; weather?: Weather[]; climate?: Climate[]; ground?: Ground[]; time?: Time[]; occasion?: Occasion[]; event?: Event[] };
 
 type Item = {
     slot: 'body' | 'hat' | 'thing'; // one body and at most one hat; any number of things
@@ -45,6 +47,11 @@ export function occasionOf(date: Date): Occasion {
     return date.getMonth() === 0 && date.getDate() <= 6 ? 'holidays' : 'none';
 }
 
+// New Year's Eve and New Year's Day: the clothes change and the fireworks start
+export function eventOf(date: Date): Event {
+    return (date.getMonth() === 11 && date.getDate() === 31) || (date.getMonth() === 0 && date.getDate() === 1) ? 'newyear' : 'none';
+}
+
 /* ---- weather ---- */
 
 // how often it snows in each place
@@ -71,9 +78,9 @@ function groundOf(place: Place, weather: Weather): Ground {
 /* ---- items ---- */
 
 export type ItemId =
-    | 'jacket' | 'winterCoat' | 'santaSuit' | 'elfSuit' | 'beachShirt'
-    | 'santaHat' | 'elfHat'
-    | 'owlTrees' | 'birds' | 'santaFlight' | 'flurry' | 'aurora' | 'palm' | 'presents' | 'beachBall'
+    | 'jacket' | 'winterCoat' | 'santaSuit' | 'elfSuit' | 'beachShirt' | 'partySuit'
+    | 'santaHat' | 'elfHat' | 'partyHat'
+    | 'owlTrees' | 'birds' | 'santaFlight' | 'flurry' | 'aurora' | 'palm' | 'presents' | 'beachBall' | 'fireworks'
     | 'snowman' | 'cabin' | 'sign' | 'canes' | 'workshop' | 'reindeer' | 'bigTree' | 'carollers' | 'sunGlare';
 
 // drawn in this order, so `not` can look back at what is already there
@@ -89,13 +96,16 @@ export const ITEMS: Record<ItemId, Item> = {
 
     jacket: { slot: 'body', needs: { climate: ['mild'] }, share: 1 },
     winterCoat: { slot: 'body', needs: { climate: ['cold'] }, share: 0.7 },
-    // can't be amazed to see Santa while dressed as him
-    santaSuit: { slot: 'body', needs: { climate: ['cold'], occasion: HOLIDAYS }, share: 0.15, hat: 'santaHat', not: ['santaFlight'] },
-    elfSuit: { slot: 'body', needs: { climate: ['cold'], occasion: HOLIDAYS }, share: 0.15, hat: 'elfHat' },
+    // can't be amazed to see Santa while dressed as him. By New Year's Eve the costumes are put away
+    santaSuit: { slot: 'body', needs: { climate: ['cold'], occasion: HOLIDAYS, event: ['none'] }, share: 0.15, hat: 'santaHat', not: ['santaFlight'] },
+    elfSuit: { slot: 'body', needs: { climate: ['cold'], occasion: HOLIDAYS, event: ['none'] }, share: 0.15, hat: 'elfHat' },
     beachShirt: { slot: 'body', needs: { climate: ['warm'] }, share: 1 },
+    // dressed up for the night, on the hills. It brings its own hat
+    partySuit: { slot: 'body', needs: { place: ['hills'], event: ['newyear'] }, share: 4, hat: 'partyHat' },
 
-    santaHat: { slot: 'hat', needs: { occasion: HOLIDAYS }, share: 0.85 },
-    elfHat: { slot: 'hat', needs: { occasion: HOLIDAYS }, share: 0.15 },
+    santaHat: { slot: 'hat', needs: { occasion: HOLIDAYS, event: ['none'] }, share: 0.85 },
+    elfHat: { slot: 'hat', needs: { occasion: HOLIDAYS, event: ['none'] }, share: 0.15 },
+    partyHat: { slot: 'hat', needs: { event: ['newyear'] }, share: 1 },
 
     // only the scene that is about them has the northern lights
     aurora: { slot: 'thing', needs: { place: [] } },
@@ -112,6 +122,8 @@ export const ITEMS: Record<ItemId, Item> = {
     canes: { slot: 'thing', needs: { ground: ['snow'], occasion: HOLIDAYS } },
     workshop: { slot: 'thing', needs: { place: ['northpole'] } },
     reindeer: { slot: 'thing', needs: { place: ['northpole'] } },
+    // like the northern lights, only their own scene has them
+    fireworks: { slot: 'thing', needs: { place: [] } },
     // like the northern lights, only their own scene has these
     bigTree: { slot: 'thing', needs: { place: [] } },
     carollers: { slot: 'thing', needs: { place: [] } },
@@ -119,7 +131,7 @@ export const ITEMS: Record<ItemId, Item> = {
 
 /* ---- scenes ---- */
 
-export type SceneId = 'visit' | 'aurora' | 'palm' | 'northpole' | 'carols';
+export type SceneId = 'visit' | 'aurora' | 'palm' | 'northpole' | 'carols' | 'fireworks';
 
 type Scene = {
     label: string;
@@ -127,6 +139,7 @@ type Scene = {
     place: Place;
     time?: Time[]; // only then
     occasion?: Occasion[]; // only then
+    event?: Event[]; // only then
     weather?: Weather; // unless another is asked for
     ground?: Ground; // underfoot whatever the weather is doing
     share: (date: Date) => number; // of the draw
@@ -142,12 +155,14 @@ export const SCENES: Record<SceneId, Scene> = {
     // the big tree stands where the cabin, sign and canes would. The owls and birds aren't part of
     // Christmas, and it snows
     carols: { label: 'Carols by the tree', when: 'December to January 6', place: 'hills', occasion: HOLIDAYS, weather: 'snow', ground: 'snow', share: (date) => runUp(date) || 1, always: ['bigTree', 'carollers', 'presents'], never: ['cabin', 'sign', 'canes', 'owlTrees', 'birds'] },
+    // clear skies, so the fireworks can be seen. The birds have gone, the owls stay, and the party clothes are on. Likeliest on the night itself
+    fireworks: { label: 'New Year’s fireworks', when: 'December 31 and January 1, at dusk or night', place: 'hills', time: ['dusk', 'night'], event: ['newyear'], weather: 'clear', share: (date) => (date.getDate() === 31 ? 4 : 2), always: ['fireworks'], never: ['birds', 'winterCoat'] },
 };
 
 /** Whether a scene can happen at all on this date, at this time of day. Asking for it by name doesn't change that. */
 export function fits(id: SceneId, date: Date, time: Time) {
-    const { time: times, occasion } = SCENES[id];
-    return (!times || times.includes(time)) && (!occasion || occasion.includes(occasionOf(date)));
+    const { time: times, occasion, event } = SCENES[id];
+    return (!times || times.includes(time)) && (!occasion || occasion.includes(occasionOf(date))) && (!event || event.includes(eventOf(date)));
 }
 
 /* ---- drawing a visit ---- */
@@ -194,7 +209,7 @@ export function drawVisit({ date, time, last, still = false, want = {} }: Circum
     const { place, ground, weather: usual } = SCENES[scene];
     const occasion = occasionOf(date);
     const weather: Weather = !snows(place) ? 'clear' : want.weather || usual || (random() < SNOW[place](date) ? 'snow' : 'clear');
-    const facts: Facts = { place, weather, climate: climateOf(place, weather, occasion), ground: ground || groundOf(place, weather), time, occasion };
+    const facts: Facts = { place, weather, climate: climateOf(place, weather, occasion), ground: ground || groundOf(place, weather), time, occasion, event: eventOf(date) };
 
     const ids = Object.keys(ITEMS) as ItemId[];
     const things: ItemId[] = [];

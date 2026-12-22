@@ -77,6 +77,7 @@ Don't revisit these unless the owner brings them up.
 | Tropical Christmas: a whistled "O Christmas Tree" and a palm in lights | beach | December up to the 25th, Twilight and Night |
 | North Pole: mountains, the pole, Santa's workshop, a reindeer | North Pole | December and up to January 6 |
 | Carols by the tree: a big lit tree, presents and three carollers | hills | December and up to January 6 |
+| New Year's fireworks, with a countdown on December 31 | hills | December 31 and January 1, Twilight and Night |
 
 Keep one big effect to a scene: the northern lights over the North Pole was too much.
 
@@ -85,6 +86,9 @@ Keep one big effect to a scene: the northern lights over the North Pole was too 
 - **Carols by the tree** always has snow falling and lying, and **no owls or birds**: they aren't part of Christmas there. The character comes out to look, leaves and is back about 20 seconds later, greeting only the first time. Santa goes by at random times, more than once.
 - **The carollers sing only when "Listen" is pressed**, one carol of about 15 seconds each press, in turn from a random starting point. A new carol needs a vowel for every note and lines short enough for the button (36 characters at most). The button then shows the words, a line at a time. Carols are traditional, public domain ones (`songs.ts`), synthesized, with no recordings: the voices sing vowels, not words.
 - **Weather:** it snows on some holiday visits to the hills (most on December 24 and 25, always at the Christmas tree), usually at the North Pole, never on the beach. Snow lies on the ground too, and the birds stay down.
+- **New Year's** (`eventOf` in `rules.ts`, December 31 and January 1) is a fact of its own, inside the holidays. The Santa and elf costumes are put away, and the character wears the party suit and hat. The fireworks scene has clear skies, no birds and the owls stay; its fireworks are the scene's own, never turning up elsewhere.
+- **Fireworks** (`scenes/Fireworks.tsx`) are one canvas over the sky: rockets climb and burst into peonies, rings and gold willows. They need Twilight or Night, and a switch to Light takes them away. How busy they are follows the countdown (`useMidnight.ts`): calm on the day, busier in the last minute, a 15 second finale at midnight, then calm. Nothing is drawn while the sky is off screen or the tab is hidden. Reduced motion gets one still picture of bursts. They are silent: sound plays only when asked for.
+- **The countdown** is a flat dark scoreboard at the bottom of the hero, with no hover and no pointer: it is not a button (#79). It counts down to local midnight by the visitor's clock, then down to 10 as big numbers, says "Happy New Year!" for 5 seconds and goes. It is a `role="timer"` with a fixed label, so it isn't read out every second. It shows only on December 31. `/sceneBeta` has an "At" time to start it from just before midnight.
 - **Santa flies over** at Twilight and Night, December 1 to 25, likelier each day, on any scene that draws him. He is silent. On a plain visit the character can't believe he is real.
 - **Flurry** is an original snowman who comes to life on about a third of holiday visits with snow on the ground, standing in for the ordinary one. He leans, turns, waves, taps his head and talks, but never over the character.
 - **A scene somewhere else has to look like it all the way through:** its own ground and horizon in place of the hills and owl trees, clothes that suit it, and large centrepieces (the palm is about twice the character's height).

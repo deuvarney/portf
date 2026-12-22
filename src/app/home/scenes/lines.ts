@@ -8,6 +8,7 @@ export function greeting(date: Date) {
     const day = date.getDate();
     if (month === 0) return day <= 6 ? 'Happy New Year!' : '';
     if (month !== 11) return '';
+    if (day === 31) return 'Happy New Year’s Eve!';
     if (day > 25) return 'Hope you had a merry Christmas!';
     if (day >= 24) return 'Merry Christmas!';
     return `Christmas is coming! ${25 - day} days to go.`;
@@ -115,4 +116,19 @@ export const treeLines: Lines = {
         'This tree has zero bugs. I looked.',
     ],
     bye: ['Back in a bit. Cocoa run.', 'Save my spot by the tree.', 'I should stop staring at the presents.'],
+};
+
+export const newYearLines: Lines = {
+    ...shared,
+    chat: [
+        'Is it midnight yet? Asking for the whole sky.',
+        'My resolution: zero console errors.',
+        'New year, new branch.',
+        'I packed earplugs. For the owls.',
+        'Every burst is a successful deploy.',
+        'I rendered every one of those sparks.',
+        'Resolution two: read my own TODOs.',
+        'Fireworks: the only thing I ship with a bang.',
+    ],
+    bye: ['Back before midnight. Probably.', 'See you in the next release.'],
 };
