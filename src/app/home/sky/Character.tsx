@@ -61,6 +61,7 @@ type Props = {
     settings: Settings;
     outfit?: Outfit;
     hat?: Hat;
+    year?: string; // wears the party glasses for this year
     spot?: string; // where it stands, from the left
     side?: 'left' | 'right'; // which side of it the bubble goes
     walkMs?: number;
@@ -71,7 +72,7 @@ type Props = {
 
 // Walks in, looks up, remarks on the scene and wanders off. The scene decides when (`on`), what is said
 // and what there is to look at
-export default function Character({ on, lines, sights, settings, outfit = 'jacket', hat = 'none', spot: stand = '25%', side = 'right', walkMs = 3200, say = '', greeting = '', onPhase }: Props) {
+export default function Character({ on, lines, sights, settings, outfit = 'jacket', hat = 'none', year, spot: stand = '25%', side = 'right', walkMs = 3200, say = '', greeting = '', onPhase }: Props) {
     const [waits, setWaits] = React.useState(0);
     const [phase, setPhase] = React.useState<Phase>('away');
     const [said, setSaid] = React.useState(0);
@@ -222,7 +223,7 @@ export default function Character({ on, lines, sights, settings, outfit = 'jacke
             {/* where the character stands */}
             <div ref={spot} className={styles.spot} />
             <div ref={body} className={styles.character} data-phase={phase} data-side={side} data-talking={speech ? '' : undefined}>
-                <Figure outfit={outfit} hat={hat} />
+                <Figure outfit={outfit} hat={hat} year={year} />
                 {speech && <p key={speech} className={styles.bubble}>{speech}</p>}
             </div>
         </div>

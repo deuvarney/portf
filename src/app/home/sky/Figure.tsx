@@ -17,7 +17,8 @@ export const OUTFITS: Record<Outfit, { coat: string; trim: string; sleeve: strin
 
 // A small cartoon of the site's owner, seen from the front. The poses are all in the styles, so any
 // scene can use them. Colors are artwork
-export default function Figure({ outfit = 'jacket', hat = 'none' }: { outfit?: Outfit; hat?: Hat }) {
+// `year` puts on the party glasses for it, four digits
+export default function Figure({ outfit = 'jacket', hat = 'none', year }: { outfit?: Outfit; hat?: Hat; year?: string }) {
     const wear = OUTFITS[outfit];
     const santa = outfit === 'santa';
     const elf = outfit === 'elf';
@@ -145,12 +146,30 @@ export default function Figure({ outfit = 'jacket', hat = 'none' }: { outfit?: O
                         <ellipse cx="35.2" cy="26" rx="2.3" ry="1.9" fill="#fff" />
                         <circle className={styles.pupil} cx="24.8" cy="26" r="1.3" fill="#241409" />
                         <circle className={styles.pupil} cx="35.2" cy="26" r="1.3" fill="#241409" />
-                        {/* rectangular glasses */}
-                        <g fill="rgba(190, 225, 255, 0.14)" stroke="#8d7a5c" strokeWidth="1">
-                            <rect x="20.2" y="23" width="9" height="6.4" rx="1.4" />
-                            <rect x="30.8" y="23" width="9" height="6.4" rx="1.4" />
-                        </g>
-                        <path d="M29.2 25 Q30 24.2 30.8 25 M20.2 25 L17.5 24.5 M39.8 25 L42.5 24.5" fill="none" stroke="#8d7a5c" strokeWidth="1" />
+                        {year ? (
+                            <g>
+                                {/* party glasses: each digit is a frame, and the eyes look through the two in the middle. Red, so they can be told from far off against a bright day sky */}
+                                <g fill="rgba(255, 255, 255, 0.3)" stroke="#c4162a" strokeWidth="1.2">
+                                    <circle cx="24.8" cy="26" r="4.6" />
+                                    <circle cx="35.2" cy="26" r="4.6" />
+                                </g>
+                                <path d="M29.2 25.5 H30.8" stroke="#c4162a" strokeWidth="1.4" />
+                                {year.slice(0, 4).split('').map((digit, i) => (
+                                    <text key={i} x={14.4 + i * 10.3} y={30.4} className={i === 1 || i === 2 ? styles.lensDigit : styles.glassDigit} textAnchor="middle" fontSize="11.5" fontWeight="900" stroke="#fff" strokeWidth="1.1" fill="#e5192e" paintOrder="stroke">
+                                        {digit}
+                                    </text>
+                                ))}
+                            </g>
+                        ) : (
+                            <g>
+                                {/* rectangular glasses */}
+                                <g fill="rgba(190, 225, 255, 0.14)" stroke="#8d7a5c" strokeWidth="1">
+                                    <rect x="20.2" y="23" width="9" height="6.4" rx="1.4" />
+                                    <rect x="30.8" y="23" width="9" height="6.4" rx="1.4" />
+                                </g>
+                                <path d="M29.2 25 Q30 24.2 30.8 25 M20.2 25 L17.5 24.5 M39.8 25 L42.5 24.5" fill="none" stroke="#8d7a5c" strokeWidth="1" />
+                            </g>
+                        )}
                         <path d="M30 28 Q28.6 31.5 30.8 32" fill="none" stroke="#9c6540" strokeWidth="1" strokeLinecap="round" />
                         <path d="M25 34.6 Q30 32.6 35 34.6" fill="none" stroke={beardColor} strokeWidth={santa ? 3 : 1.6} strokeLinecap="round" />
                         <path className={styles.mouth} d="M26.5 35.6 Q30 39 33.5 35.6 Z" fill="#fff" stroke="#6e3326" strokeWidth="0.8" />

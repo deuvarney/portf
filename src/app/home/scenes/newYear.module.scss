@@ -52,3 +52,127 @@
 }
 
 @keyframes pop { from { scale: 1.45; opacity: 0.2; } }
+
+/* ---- confetti, the banner and the resolutions ---- */
+
+.confetti {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+
+    // paper falling, drifting sideways and tumbling
+    i {
+        position: absolute;
+        top: -16px;
+        border-radius: 1px;
+        opacity: 0.9;
+        animation: confetti linear infinite;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .confetti { display: none; }
+}
+
+.bannerLayer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+// in the open sky above the heading, from the left edge of the page's content
+.banner {
+    position: absolute;
+    top: 6px;
+    left: max(12px, calc(50% - 540px));
+    width: min(700px, 58%);
+    overflow: visible;
+}
+
+.sway { transform-origin: 400px 0; }
+.bannerText {
+    font: 800 50px var(--font-heading), sans-serif;
+    letter-spacing: 0.02em;
+    fill: #ffd34d;
+    stroke: #0d1240;
+    stroke-width: 3px;
+    paint-order: stroke;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .sway { animation: sway 7s ease-in-out infinite alternate; }
+    .balloon { animation: bob 3.4s ease-in-out infinite alternate; }
+    .sparkle { animation: twinkle 2.4s ease-in-out infinite; }
+}
+
+.sparkle { transform-box: view-box; }
+
+// a terminal on the hill, under the portrait. The same dark as the countdown
+.board {
+    position: absolute;
+    // clear of the scoreboard in the middle, which has the same bottom edge
+    left: calc(50% + 110px);
+    bottom: 14px;
+    width: 252px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    background: rgba(12, 16, 34, 0.9);
+    color: #d6e2ff;
+    font: 500 0.72rem/1.45 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    pointer-events: none;
+
+    ul {
+        margin: 0;
+        padding: 6px 10px 0;
+        list-style: none;
+        // room for all four, so the box doesn't grow
+        min-height: calc(4 * 1.45em + 6px);
+    }
+
+    li { white-space: nowrap; }
+    p { margin: 0; padding: 0 10px 7px; color: #8da2d6; }
+    p em {
+        display: inline-block;
+        width: 0.5em;
+        height: 1em;
+        margin-left: 2px;
+        vertical-align: -0.15em;
+        background: #d6e2ff;
+    }
+
+    b { font-weight: 700; color: #8da2d6; }
+    li[data-mark='x'] b { color: #69db7c; }
+    li[data-mark='!'] b { color: #ff6b6b; }
+    li[data-mark='~'] b { color: #ffd34d; }
+}
+
+.boardBar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    background: rgba(255, 255, 255, 0.07);
+
+    i { width: 7px; height: 7px; border-radius: 50%; background: #ff6b6b; }
+    i:nth-child(2) { background: #ffd34d; }
+    i:nth-child(3) { background: #69db7c; }
+    span { margin-left: 6px; color: rgba(255, 255, 255, 0.6); font-size: 0.66rem; }
+}
+
+.typed { display: inline-block; vertical-align: bottom; color: #d6e2ff; }
+
+@media (prefers-reduced-motion: no-preference) {
+    // each line is typed out: uncovered a few letters at a time
+    .board li span, .typed { animation: typed 0.8s steps(24) both; }
+    .board p em { animation: caret 1s steps(1) infinite; }
+}
+
+@keyframes confetti { to { translate: var(--drift) calc(100cqh + 40px); rotate: var(--spin); } }
+@keyframes sway { from { rotate: -1.4deg; } to { rotate: 1.4deg; } }
+@keyframes bob { to { translate: 0 -6px; } }
+@keyframes twinkle { 0%, 100% { scale: 0.2; opacity: 0; } 50% { scale: 1; opacity: 1; } }
+@keyframes typed { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes caret { 50% { opacity: 0; } }
