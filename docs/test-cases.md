@@ -243,6 +243,36 @@ Automate with the clock and `Math.random` controlled, or force a scene on `/scen
 | M24 | Press again mid-song; change scene; leave the page | The singing stops | ✓ |
 | M25 | Stay on the tree scene | The character leaves and returns, greeting only once; Santa passes more than once at Twilight and Night | ✓ |
 | M26 | Light theme, December 1 to January 6, any scene; then another date | No lens flare over the holidays; it is back outside them | ✓ |
+| M27 | December 31 and January 1, Twilight or Night, the fireworks scene | Bursts over the hills, party suit and hat, no birds, owls stay; the first line is the greeting | ✓ |
+| M28 | December 31 in the browser's clock, the fireworks scene | A countdown to local midnight at the bottom of the hero; the last ten seconds are big numbers; then "Happy New Year!" for 5s and a 15s finale; then calm, and the label is gone | ✓ |
+| M29 | January 1, or any date but the 31st | Fireworks without a countdown | ✓ |
+| M30 | Reduced motion | One still picture of bursts, nothing moves; the countdown text still updates | ✓ |
+| M31 | Light theme on December 31; switch to Light during the fireworks | The scene can't be played by day; switching to Light takes the fireworks away | ✓ (rules) / ○ (live switch) |
+| M32 | Scroll the sky off screen; hide the tab | No drawing until it is back | ○ |
+| M33 | A New Year's scene, December 28 to January 7 | No Santa or elf costume; a party hat; no party clothes outside the week | ✓ (`yarn check:scenes`) |
+| M34 | The countdown | Not a button: no hover, no pointer cursor, not focusable; read out as a timer with one fixed label | ✓ (markup) / ○ (screen reader) |
+| M35 | December 28 to January 1, Twilight or Night, any scene, many visits | All four New Year's scenes turn up (fireworks, ball drop, banner, resolutions), always in the party suit; 2027 glasses on about two visits in five, on any scene | ✓ (`yarn check:scenes`) |
+| M36 | The ball drop on December 31, browser clock at 23:59:00 | Ball at the top of the pole, then sliding down over the last minute with the countdown; lands at midnight, numerals light, confetti for 15s, the character says "Happy New Year!" | ✓ |
+| M37 | The ball drop on January 1 | Ball on the roof, numerals lit, no countdown | ✓ |
+| M37a | The ball drop on December 28 to 30 | Ball waits at the top of the pole, no countdown, numerals dark; the button still drops it | ✓ |
+| M38 | Press "Bring in the New Year" on any day | The tune plays, the ball drops and lands on its last note (about 30s), the button shows the words; at the end the ball goes back to where it really is. Pressing again mid-song stops it and puts the ball back | ✓ / ○ (heard on a real device) |
+| M39 | Open the ball drop and don't press anything | No sound | ✓ |
+| M40 | The banner, any theme | Reads "HAPPY NEW YEAR" and the right year; clear of the heading at 1000px, 1280px and 1920px; no confetti or sway with reduced motion | ✓ |
+| M41 | Resolutions on December 31, then January 1 | Four lines said in order, "Resolution one" to "four" on the 31st, status reports on the 1st; the board writes each as it is said, then a commit (31st) or a stash (1st) | ✓ |
+| M42 | The fireworks for a minute or two at Night | At least one burst spells the year in gold, legible, above the heading; reduced motion has it in the still picture | ✓ |
+| M43 | The character with the year glasses, December 31 and January 1 | The digits are the year (2027 from December 31, 2026 to January 1, 2027) | ✓ |
+| M45 | The ball landing (real midnight or the button), Twilight or Night | Fireworks burst close about the ball for the 15 second finale, then stop; none in Light or with reduced motion | ✓ |
+| M46 | December 28 to 30, a scene with the scoreboard | It says "4 days", "3 days" or "2 days" to the New Year, never a clock; the fireworks and ball drop always have it, the banner and resolutions about half the time | ✓ |
+| M49 | `/sceneBeta`, January 4 and January 7, Occasion "New Year's" | The scenes are on (banner, resolutions, ball drop at night; the ball rests on the roof, no countdown); the greeting is "Happy New Year!"; the resolutions say "Day 4" / "Day 7" | ✓ |
+| M50 | Draw many visits, December 31 at dusk, then January 7, then June | New Year's scenes about 85% of visits on the 31st, 15% on January 7, none in June; the numbers match `OCCASION_CHANCE` | ✓ (`yarn check:scenes`) |
+| M51 | The carols or the North Pole on December 29 or January 4 | Christmas clothes only, never party clothes, glasses or a scoreboard; the ball drop and the fireworks never have Santa, his flight or his clothes | ✓ (`yarn check:scenes`) |
+| M52 | The ball drop, wait a few seconds without touching the button | It hops now and then and a ring spreads from it; hovering or focusing it stops that; after one press it never does again in that visit; with reduced motion it never does | ✓ |
+| M53 | The ball drop on December 31, in view at 30.5 seconds before midnight, a browser that lets the page make sound | The tune starts by itself, the button shows the words, the ball keeps its real drop, and the last note and the landing come with midnight | ✓ (Chrome; not heard) |
+| M54 | The same, but the visitor pressed the button earlier, the tab is hidden, the page joined later, or the browser blocks sound | No tune starts by itself (and none starts late); the button works | ✓ (blocked case simulated) |
+| M55 | Press the button on December 31, wait for the demo to end | The countdown carries on from the real time, not from when the page loaded | ✓ |
+| M47 | `/sceneBeta`, Occasion dropdown | Only that occasion's scenes are listed; picking one moves the date to a day it happens on | ✓ |
+| M48 | The year glasses in Light | Red and outlined in white, readable at the avatar's size | ✓ |
+| M44 | Scenes with a countdown or a ball, and the carol "Auld Lang Syne" | The melody is F G A C D, without an E | ✓ (notes written out) / ○ (heard) |
 
 ## N. Production readiness
 
@@ -301,5 +331,5 @@ Automate with the clock and `Math.random` controlled, or force a scene on `/scen
 ## Where to start
 
 1. B1 to B3, I1 and the console-error check: cheap, and they cover every page.
-2. D3 to D6, G4, G5 and H9: these guard bugs that actually happened.
+2. D3 to D6, G4, G5, H9 and M28: these guard bugs that actually happened.
 3. I4 in CI for WebKit and Firefox: the biggest untested area.

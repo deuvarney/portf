@@ -42,6 +42,10 @@
     overflow: visible;
 }
 
+// the digits of the party glasses sit just in front of the face
+.glassDigit, .lensDigit { font-family: var(--font-heading), sans-serif; }
+.lensDigit { fill-opacity: 0.92; }
+
 .leg { transform-origin: 30px 74px; }
 .leftArm { transform-origin: 19px 49px; }
 .rightArm { transform-origin: 41px 49px; }

@@ -3,8 +3,8 @@ import styles from './character.module.scss';
 // hair as locks standing up from the head
 const hair = 'M17 29 L12 21 L18 18 L12 11 L21 12 L19 2 L27 8 L30 -2 L35 7 L43 1 L43 10 L51 11 L45 18 L49 23 L43 28 Q43 18 35 17 Q25 15 20 20 Z';
 
-export type Outfit = 'jacket' | 'winter' | 'santa' | 'elf' | 'beach';
-export type Hat = 'none' | 'santa' | 'elf';
+export type Outfit = 'jacket' | 'winter' | 'santa' | 'elf' | 'beach' | 'party';
+export type Hat = 'none' | 'santa' | 'elf' | 'party';
 
 export const OUTFITS: Record<Outfit, { coat: string; trim: string; sleeve: string; cuff: string; legs: string }> = {
     jacket: { coat: '#7b5236', trim: '#5d3c28', sleeve: '#6d472e', cuff: '#c3c4ca', legs: '#2f3a57' },
@@ -12,15 +12,18 @@ export const OUTFITS: Record<Outfit, { coat: string; trim: string; sleeve: strin
     santa: { coat: '#c0392b', trim: '#f4f4f6', sleeve: '#a92f27', cuff: '#f4f4f6', legs: '#8f2720' },
     elf: { coat: '#2e8b57', trim: '#c0392b', sleeve: '#27704a', cuff: '#c0392b', legs: '#245c3d' },
     beach: { coat: '#e4572e', trim: '#f6c453', sleeve: '#c9482a', cuff: '#c98a5e', legs: '#2a9d8f' },
+    party: { coat: '#2b2f4a', trim: '#1c1f35', sleeve: '#232640', cuff: '#c3c4ca', legs: '#1c1f35' },
 };
 
 // A small cartoon of the site's owner, seen from the front. The poses are all in the styles, so any
 // scene can use them. Colors are artwork
-export default function Figure({ outfit = 'jacket', hat = 'none' }: { outfit?: Outfit; hat?: Hat }) {
+// `year` puts on the party glasses for it, four digits
+export default function Figure({ outfit = 'jacket', hat = 'none', year }: { outfit?: Outfit; hat?: Hat; year?: string }) {
     const wear = OUTFITS[outfit];
     const santa = outfit === 'santa';
     const elf = outfit === 'elf';
     const beach = outfit === 'beach';
+    const party = outfit === 'party';
     const beardColor = santa ? '#f4f4f6' : '#3a2416';
 
     return (
@@ -85,6 +88,16 @@ export default function Figure({ outfit = 'jacket', hat = 'none' }: { outfit?: O
                         <rect x="27" y="64.5" width="6" height="6" rx="1" fill="none" stroke="#e8c24a" strokeWidth="1.5" />
                     </g>
                 )}
+                {party && (
+                    <g>
+                        {/* a bow tie and gold buttons */}
+                        <path d="M30 45 L24 41.5 V48.5 Z M30 45 L36 41.5 V48.5 Z" fill="#e8c24a" />
+                        <circle cx="30" cy="45" r="1.8" fill="#c9482a" />
+                        <circle cx="30" cy="58" r="1.2" fill="#e8c24a" />
+                        <circle cx="30" cy="66" r="1.2" fill="#e8c24a" />
+                        <circle cx="30" cy="74" r="1.2" fill="#e8c24a" />
+                    </g>
+                )}
                 {elf && <path d="M17 45 L21 53 L25 46 L30 55 L35 46 L39 53 L43 45 Q30 39 17 45 Z" fill="#c0392b" />}
                 <rect x="27" y="36" width="6" height="8" fill="#b97c52" />
 
@@ -133,12 +146,30 @@ export default function Figure({ outfit = 'jacket', hat = 'none' }: { outfit?: O
                         <ellipse cx="35.2" cy="26" rx="2.3" ry="1.9" fill="#fff" />
                         <circle className={styles.pupil} cx="24.8" cy="26" r="1.3" fill="#241409" />
                         <circle className={styles.pupil} cx="35.2" cy="26" r="1.3" fill="#241409" />
-                        {/* rectangular glasses */}
-                        <g fill="rgba(190, 225, 255, 0.14)" stroke="#8d7a5c" strokeWidth="1">
-                            <rect x="20.2" y="23" width="9" height="6.4" rx="1.4" />
-                            <rect x="30.8" y="23" width="9" height="6.4" rx="1.4" />
-                        </g>
-                        <path d="M29.2 25 Q30 24.2 30.8 25 M20.2 25 L17.5 24.5 M39.8 25 L42.5 24.5" fill="none" stroke="#8d7a5c" strokeWidth="1" />
+                        {year ? (
+                            <g>
+                                {/* party glasses: each digit is a frame, and the eyes look through the two in the middle. Red, so they can be told from far off against a bright day sky */}
+                                <g fill="rgba(255, 255, 255, 0.3)" stroke="#c4162a" strokeWidth="1.2">
+                                    <circle cx="24.8" cy="26" r="4.6" />
+                                    <circle cx="35.2" cy="26" r="4.6" />
+                                </g>
+                                <path d="M29.2 25.5 H30.8" stroke="#c4162a" strokeWidth="1.4" />
+                                {year.slice(0, 4).split('').map((digit, i) => (
+                                    <text key={i} x={14.4 + i * 10.3} y={30.4} className={i === 1 || i === 2 ? styles.lensDigit : styles.glassDigit} textAnchor="middle" fontSize="11.5" fontWeight="900" stroke="#fff" strokeWidth="1.1" fill="#e5192e" paintOrder="stroke">
+                                        {digit}
+                                    </text>
+                                ))}
+                            </g>
+                        ) : (
+                            <g>
+                                {/* rectangular glasses */}
+                                <g fill="rgba(190, 225, 255, 0.14)" stroke="#8d7a5c" strokeWidth="1">
+                                    <rect x="20.2" y="23" width="9" height="6.4" rx="1.4" />
+                                    <rect x="30.8" y="23" width="9" height="6.4" rx="1.4" />
+                                </g>
+                                <path d="M29.2 25 Q30 24.2 30.8 25 M20.2 25 L17.5 24.5 M39.8 25 L42.5 24.5" fill="none" stroke="#8d7a5c" strokeWidth="1" />
+                            </g>
+                        )}
                         <path d="M30 28 Q28.6 31.5 30.8 32" fill="none" stroke="#9c6540" strokeWidth="1" strokeLinecap="round" />
                         <path d="M25 34.6 Q30 32.6 35 34.6" fill="none" stroke={beardColor} strokeWidth={santa ? 3 : 1.6} strokeLinecap="round" />
                         <path className={styles.mouth} d="M26.5 35.6 Q30 39 33.5 35.6 Z" fill="#fff" stroke="#6e3326" strokeWidth="0.8" />
@@ -150,6 +181,15 @@ export default function Figure({ outfit = 'jacket', hat = 'none' }: { outfit?: O
                             <path d="M17 17 Q21 -3 39 0 Q52 2 53 17 L47 14 Q45 8 42 10 L43 17 Z" fill="#c0392b" />
                             <rect x="15.5" y="13.5" width="29" height="6" rx="3" fill="#f4f4f6" />
                             <circle cx="51" cy="18" r="3.6" fill="#f4f4f6" />
+                        </g>
+                    )}
+                    {hat === 'party' && (
+                        <g>
+                            {/* a striped cone with a pom-pom, tilted a little */}
+                            <path d="M20 17 L34 -9 L45 15 Z" fill="#e8c24a" />
+                            <path d="M25 11 L31 3 L39 9 Z M31.5 -2 L36 3 L41 -1 Z" fill="#c9482a" />
+                            <path d="M18 16.5 Q32 21 47 15.5" fill="none" stroke="#c9482a" strokeWidth="2.4" strokeLinecap="round" />
+                            <circle cx="34" cy="-9.5" r="3.4" fill="#f4f4f6" />
                         </g>
                     )}
                     {hat === 'elf' && (

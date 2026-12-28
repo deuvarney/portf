@@ -41,7 +41,7 @@ const SINGERS = [
 ];
 
 // the sound of a church hall: noise dying away
-function hall(context: BaseAudioContext) {
+export function hall(context: BaseAudioContext) {
     const length = Math.round(context.sampleRate * 1.6);
     const buffer = context.createBuffer(2, length, context.sampleRate);
     for (let channel = 0; channel < 2; channel++) {

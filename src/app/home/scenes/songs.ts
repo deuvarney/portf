@@ -176,9 +176,9 @@ export const SONGS: Song[] = [
         name: 'Auld Lang Syne',
         beat: 0.47,
         lines: [
-            ['C4:1 F4:1.5 E4:.5 F4:1 A4:1 G4:1.5 F4:.5 G4:1', 'u o a a a i o o', 'Should auld acquaintance be forgot'],
+            ['C4:1 F4:1.5 F4:.5 F4:1 A4:1 G4:1.5 F4:.5 G4:1', 'u o a a a i o o', 'Should auld acquaintance be forgot'],
             ['A4:1 F4:1.5 F4:.5 A4:1 C5:1 D5:3', 'a e e o u a', 'and never brought to mind?'],
-            ['D5:1 C5:1.5 A4:.5 A4:1 F4:1 G4:1.5 F4:.5 G4:1', 'u o a a a i o o', 'Should auld acquaintance be forgot'],
+            ['C5:1 F5:1.5 D5:.5 D5:1 C5:1 A4:1.5 F4:.5 G4:1', 'u o a a a i o o', 'Should auld acquaintance be forgot'],
             ['A4:1 F4:1.5 D4:.5 D4:1 C4:1 F4:3', 'a a o o a a', 'and days of auld lang syne?'],
         ],
     },

@@ -114,6 +114,31 @@
     &:hover { background: var(--accent); color: var(--on-accent); }
 }
 
+// a hint that it can be pressed, until it has been: the button hops now and then and a ring spreads from it.
+// Still while hovered or focused, and under reduced motion
+.invite {
+    animation: hop 3.2s ease-in-out 1.5s infinite;
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset: -2px;
+        border: 1.5px solid var(--accent);
+        border-radius: inherit;
+        pointer-events: none;
+        animation: ring 3.2s ease-out 1.5s infinite;
+    }
+
+    &:hover, &:focus-visible { animation: none; &::after { animation: none; opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+        &::after { display: none; }
+    }
+}
+
+@keyframes hop { 0%, 22%, 100% { translate: 0 0; } 7% { translate: 0 -5px; } 14% { translate: 0 0; } 18% { translate: 0 -2px; } }
+@keyframes ring { 0%, 5% { opacity: 0.9; scale: 1; } 40%, 100% { opacity: 0; scale: 1.35 1.9; } }
 @keyframes palm-in { from { opacity: 0; } }
 @keyframes fall { to { translate: 0 var(--tile); } }
 @keyframes cross-sleigh { to { left: -300px; } }
