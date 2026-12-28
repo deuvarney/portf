@@ -59,6 +59,7 @@ export const personalProjectsData: PersonalProject[] = [
 		fullSummary: 'A Python monorepo of small packages for tailoring resumes and cover letters and finding jobs worth applying to. A core package defines the plugin contracts, two engines handle job watching and document rendering, and plugins can be added, removed or combined per run. The job watcher reads public company job boards (Greenhouse, Ashby and Lever), checks each opening and scores it on things like salary, skills and level. Resumes render to HTML, PDF, PNG, Markdown or Word, with a built-in resume checker. Personal data stays in a git-ignored folder, protected by a privacy guard in the pre-commit hook.',
 		tools: ['Python 3.11+', 'uv', 'pytest', 'Ruff', 'mypy', 'Headless Chrome', 'GitHub Actions'],
 		githubLink: 'https://github.com/deuvarney/resume-toolkit',
+		externalLink: 'https://deuvarney.github.io/resume-toolkit',
 	},
 	{
 		name: 'Yet Another TV Website',
